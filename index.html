@@ -1322,12 +1322,19 @@
           <div class="form-group">
             <label class="label" for="adminGasInput">Google Apps Script Web App URL</label>
             <input type="url" id="adminGasInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;" />
-            <div class="grid-2" style="margin-top:8px;">
-              <button type="button" class="btn btn-success btn-sm" style="width:100%; min-height:44px;" onclick="saveGasWebhook()">儲存 Webhook 網址</button>
-              <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" onclick="toggleGasCode()">📄 檢視 GAS 範本程式</button>
+            <div class="grid-3" style="margin-top:8px;">
+              <button type="button" class="btn btn-success btn-sm" style="width:100%; min-height:44px;" onclick="saveGasWebhook()">儲存網址</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%; min-height:44px;" onclick="testGasConnection()">📡 測試雲端連線</button>
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" onclick="toggleGasCode()">📄 GAS 程式</button>
             </div>
             <div id="gasCodeBox" class="hidden" style="margin-top:10px;">
-              <pre id="gasCodePre" style="background:#0f172a; color:#34d399; padding:12px; border-radius:10px; font-size:11px; overflow-x:auto; white-space:pre-wrap; line-height:1.45;">function doPost(e) {
+              <pre id="gasCodePre" style="background:#0f172a; color:#34d399; padding:12px; border-radius:10px; font-size:11px; overflow-x:auto; white-space:pre-wrap; line-height:1.45;">function authorizeApp() {
+  SpreadsheetApp.getActiveSpreadsheet();
+  DriveApp.getRootFolder();
+  Logger.log("試算表與雲端硬碟權限授權成功");
+}
+
+function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var payload = JSON.parse(e.postData.contents);
   var sheet = ss.getSheetByName('週末戰情總表') || ss.insertSheet('週末戰情總表');
@@ -1509,7 +1516,7 @@
     // ==================== 2. 預設設定常數 (DEFAULT_CONFIG) ====================
     const STORE_KEY = 'dealership_weekend_tracker_v3';
     const MAX_PHOTOS = 5;
-
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxnuV-ji5Bk4YU-E-PtAIpKPdN1dfGhc542IWMhVUpnRE3sSaCRKZ2rcUg27TMl4QRF/exec';
     const DEFAULT_UNIT_NAMES = {
       appTitle: '展間週末邀約與戰情追蹤系統',
       appSubtitle: '週末戰情',
@@ -1604,7 +1611,7 @@
       units: { ...DEFAULT_UNIT_NAMES },
       system: {
         managerPass: '1234',
-        gasWebhook: '',
+        gasWebhook: DEFAULT_GAS_URL,
         lastRep: ''
       }
     };
@@ -1700,7 +1707,7 @@
         units: Object.assign({}, DEFAULT_UNIT_NAMES, srcUnits),
         system: {
           managerPass: typeof srcSys.managerPass === 'string' && srcSys.managerPass ? srcSys.managerPass : '1234',
-          gasWebhook: typeof srcSys.gasWebhook === 'string' ? srcSys.gasWebhook : '',
+          gasWebhook: (typeof srcSys.gasWebhook === 'string' && srcSys.gasWebhook.trim()) ? srcSys.gasWebhook.trim() : DEFAULT_GAS_URL,
           lastRep: typeof srcSys.lastRep === 'string' ? srcSys.lastRep : ''
         }
       };
@@ -2954,7 +2961,7 @@
     }
 
     function sendWebhook(type, rep, target, contact, modelOrActivity, photos, detail) {
-      const url = db.config.system.gasWebhook;
+      const url = db.config.system.gasWebhook || DEFAULT_GAS_URL;
       if (!url) return;
       try {
         fetch(url, {
@@ -2966,50 +2973,38 @@
       } catch (e) {}
     }
 
-    function syncAllToGoogleSheet() {
-      const url = db.config.system.gasWebhook;
+    function testGasConnection() {
+      const inp = $('adminGasInput');
+      const url = (inp && inp.value.trim()) ? inp.value.trim() : (db.config.system.gasWebhook || DEFAULT_GAS_URL);
       if (!url) {
-        showToast(`請先至「${db.config.units.tabAdmin}」設定 Google Apps Script URL`, true);
+        showToast('請先輸入 Google Apps Script 網址', true);
         return;
       }
-      sendWebhook('全店戰報整批同步', db.config.units.roleManager, '全店彙整', '-', '批次同步', [], {
-        appts: db.appts,
-        fields: db.fields.map(f => ({ ...f, photos: [] })),
-        tracks: db.tracks
-      });
-      showToast('☁️ 已發送整批戰報至 Google 試算表！');
-    }
-
-    // ==================== 單元四：後台管理 (完整自訂人物/品項/單元名稱) ====================
-    function setAdminSubTab(subIdx) {
-      ui.adminSubTab = subIdx;
-      for (let i = 1; i <= 4; i++) {
-        const btn = $('adminSubBtn' + i);
-        const box = $('adminSub' + i);
-        if (btn) btn.className = 'seg-btn' + (i === subIdx ? ' active' : '');
-        if (box) {
-          if (i === subIdx) box.classList.remove('hidden');
-          else box.classList.add('hidden');
-        }
-      }
-      renderTab4();
-    }
-
-    function renderTab4() {
-      if (!ui.isManager) return;
-
-      if (ui.adminSubTab === 1) {
-        renderPersonList('reps', 'adminRepList');
-        renderPersonList('honorifics', 'adminHonorificList');
-      } else if (ui.adminSubTab === 2) {
-        renderAdminOptionsSubTab();
-      } else if (ui.adminSubTab === 3) {
-        renderAdminUnitNamesSubTab();
-      } else if (ui.adminSubTab === 4) {
-        const pInp = $('adminPassInput');
-        if (pInp) pInp.value = db.config.system.managerPass;
-        const gInp = $('adminGasInput');
-        if (gInp) gInp.value = db.config.system.gasWebhook;
+      db.config.system.gasWebhook = url;
+      saveDB();
+      try {
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: '系統連線測試 (Ping)',
+            rep: db.config.units.roleManager || '主管',
+            target: '連線測試封包',
+            contact: '連線正常',
+            modelOrActivity: '系統測試',
+            photos: [],
+            detail: { pingAt: new Date().toISOString() }
+          })
+        })
+        .then(() => {
+          showToast('📡 已送出測試封包！請查看試算表「週末戰情總表」是否新增測試列');
+        })
+        .catch(() => {
+          showToast('連線發送異常，請檢查網路或網址是否正確', true);
+        });
+      } catch (e) {
+        showToast('連線測試發生錯誤', true);
       }
     }
 
@@ -3263,9 +3258,11 @@
 
     function saveGasWebhook() {
       const inp = $('adminGasInput');
-      db.config.system.gasWebhook = inp ? inp.value.trim() : '';
+      const val = inp ? inp.value.trim() : '';
+      db.config.system.gasWebhook = val || DEFAULT_GAS_URL;
+      if (inp && !val) inp.value = DEFAULT_GAS_URL;
       saveDB();
-      showToast(db.config.system.gasWebhook ? '✅ 已儲存 Google Webhook 網址' : '已清除 Webhook 設定');
+      showToast('✅ 已儲存 Google Webhook 網址');
     }
 
     function toggleGasCode() {
