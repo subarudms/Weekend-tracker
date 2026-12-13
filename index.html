@@ -41,7 +41,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
       user-select: none;
     }
 
@@ -52,15 +52,20 @@
 
     .hidden { display: none !important; }
 
-    /* 儲存安全備援提示條 */
-    .mem-banner {
+    /* 儲存與錯誤邊界提示條 */
+    .top-banner {
       background: #fef3c7;
       color: #92400e;
       font-size: 12px;
       font-weight: 800;
       text-align: center;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-bottom: 1px solid #fde68a;
+    }
+    .top-banner.error {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-bottom-color: #fecdd3;
     }
 
     /* 頂部固定導覽列 */
@@ -120,9 +125,9 @@
     }
 
     .role-btn {
-      min-height: 40px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.1);
+      min-height: 42px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.12);
       color: #fff;
       font-size: 12px;
       font-weight: 800;
@@ -131,6 +136,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .role-btn.manager-active {
@@ -185,7 +191,7 @@
     .title-bar.green { background: var(--success); }
     .title-bar.red { background: var(--danger); }
 
-    /* 表單元件 (觸控高度 >= 44px) */
+    /* 表單元件 */
     .form-group { margin-bottom: 15px; }
     .form-group:last-child { margin-bottom: 0; }
 
@@ -210,7 +216,7 @@
       color: var(--text-main);
       background: #f8fafc;
       outline: none;
-      transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+      transition: border-color 0.15s, background-color 0.15s;
     }
 
     .input:focus, .select:focus, .textarea:focus {
@@ -238,7 +244,6 @@
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .checkbox-box.checked {
@@ -278,14 +283,14 @@
       min-height: 44px;
       border: none;
       background: transparent;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 800;
       color: #475569;
       cursor: pointer;
-      transition: all 0.15s;
       line-height: 1.25;
+      touch-action: manipulation;
     }
 
     .seg-btn.active {
@@ -334,7 +339,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.12s;
+      touch-action: manipulation;
     }
 
     .chip.selected {
@@ -372,6 +377,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      touch-action: manipulation;
     }
 
     .day-btn .d-name { font-size: 12px; font-weight: 700; color: #64748b; }
@@ -398,7 +404,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.1s, opacity 0.15s;
+      touch-action: manipulation;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -408,7 +414,7 @@
     .btn-amber { background: #f59e0b; color: #0f172a; }
     .btn-outline { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; }
     .btn-danger-soft { background: var(--danger-light); color: var(--danger); border: 1px solid #fecdd3; }
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12px; border-radius: 10px; width: auto; }
+    .btn-sm { min-height: 38px; padding: 6px 10px; font-size: 12px; border-radius: 10px; width: auto; }
 
     /* 試乘開關框 */
     .toggle-box {
@@ -421,6 +427,7 @@
       border: 2px solid #cbd5e1;
       background: #f8fafc;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .toggle-box.active {
@@ -437,7 +444,6 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      transition: background 0.15s;
     }
 
     .toggle-box.active .switch-pill {
@@ -514,13 +520,13 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: rgba(225, 29, 72, 0.94);
       color: #fff;
       border: none;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       display: flex;
@@ -539,8 +545,10 @@
     }
 
     .badge {
-      display: inline-block;
-      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: 800;
@@ -603,6 +611,7 @@
       cursor: pointer;
       position: relative;
       padding: 0 4px;
+      touch-action: manipulation;
     }
 
     .nav-item span {
@@ -641,15 +650,15 @@
     .admin-row:last-child { border-bottom: none; }
 
     .inline-input {
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       font-size: 14px;
       font-weight: 800;
       color: var(--text-main);
-      padding: 7px 9px;
+      padding: 7px 10px;
       border-radius: 8px;
       width: 100%;
-      min-height: 38px;
+      min-height: 40px;
     }
     .inline-input:focus {
       border-color: var(--primary);
@@ -665,8 +674,6 @@
       margin-bottom: 12px;
       -webkit-overflow-scrolling: touch;
     }
-    .cat-pill-scroll::-webkit-scrollbar { height: 4px; }
-    .cat-pill-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
 
     .unit-field-group {
       background: #f8fafc;
@@ -739,9 +746,13 @@
 </head>
 <body>
 
-  <!-- 儲存安全備援提示列 -->
-  <div id="memoryModeBanner" class="mem-banner hidden">
+  <!-- 儲存備援與錯誤邊界提示列 -->
+  <div id="memoryModeBanner" class="top-banner hidden">
     ⚠️ 目前處於「記憶體安全備援模式」（瀏覽器儲存空間受限或已滿，重新整理前資料皆可正常操作）
+  </div>
+  <div id="errorBoundaryBanner" class="top-banner error hidden">
+    ⚠️ 偵測到異常狀態，已自動啟用安全修復模式。
+    <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px; min-height:28px; padding:2px 8px;" data-action="recover-ui">點此重置畫面</button>
   </div>
 
   <!-- 頂部固定導覽列 -->
@@ -761,35 +772,32 @@
           <div class="brand-sub" id="headerPeriodText">載入週期中...</div>
         </div>
       </div>
-      <button type="button" id="btnRoleToggle" class="role-btn" onclick="onRoleBtnClick()">🔒 主管登入</button>
+      <button type="button" id="btnRoleToggle" class="role-btn" data-action="toggle-role">🔒 主管登入</button>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="appMain">
 
     <!-- ============================================================
          單元一：本週回報 (業務 / 主管皆可用)
     ============================================================ -->
     <section id="secTab1">
-      <!-- 週別選擇 -->
       <div class="seg-control">
-        <button type="button" id="btnWeek0" class="seg-btn active" onclick="setWeekOffset(0)">本週末</button>
-        <button type="button" id="btnWeek1" class="seg-btn" onclick="setWeekOffset(1)">下週末</button>
+        <button type="button" id="btnWeek0" class="seg-btn active" data-action="set-week" data-week="0">本週末</button>
+        <button type="button" id="btnWeek1" class="seg-btn" data-action="set-week" data-week="1">下週末</button>
       </div>
 
-      <!-- 擔當人員選擇 -->
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar"></span>擔當<span class="lbl-role-sales">業務</span>人員 <span class="req">*</span></div>
           <span style="font-size:11px; color:#64748b;">自動記憶選擇</span>
         </div>
-        <select id="t1RepSelect" class="select" onchange="onT1RepChange(this.value)"></select>
+        <select id="t1RepSelect" class="select"></select>
       </div>
 
-      <!-- 回報類型切換 -->
       <div class="seg-control">
-        <button type="button" id="btnModeAppt" class="seg-btn active" onclick="setReportMode('appt')">🏢 有邀約客戶</button>
-        <button type="button" id="btnModeField" class="seg-btn" onclick="setReportMode('field')">🚩 無邀約（外展 / DM）</button>
+        <button type="button" id="btnModeAppt" class="seg-btn active" data-action="set-report-mode" data-mode="appt">🏢 有邀約客戶</button>
+        <button type="button" id="btnModeField" class="seg-btn" data-action="set-report-mode" data-mode="field">🚩 無邀約（外展 / DM）</button>
       </div>
 
       <!-- 模式 A：有邀約客戶 -->
@@ -815,12 +823,11 @@
             <div id="honorificQuickGrid" class="chip-wrap" style="margin-top:8px;"></div>
           </div>
 
-          <!-- 客戶聯繫方式（電話輸入 + 無電話通訊軟體核取方塊） -->
           <div class="form-group">
             <label class="label" for="apptPhone">客戶聯繫電話 <span class="req">*</span></label>
-            <input type="tel" id="apptPhone" inputmode="numeric" class="input" placeholder="請輸入手機或市話，如 0912-345-678" oninput="onPhoneInput(this.value)" />
+            <input type="tel" id="apptPhone" inputmode="numeric" class="input" placeholder="請輸入手機或市話，如 0912-345-678" />
             <label class="checkbox-box" id="msgAppBox" for="chkMsgApp">
-              <input type="checkbox" id="chkMsgApp" onchange="onMsgAppToggle(this.checked)" />
+              <input type="checkbox" id="chkMsgApp" />
               <span>💬 無電話（僅用通訊軟體聯繫，如 LINE / FB）</span>
             </label>
           </div>
@@ -837,7 +844,7 @@
           </div>
 
           <div class="form-group">
-            <div id="apptTestDriveToggle" class="toggle-box active" onclick="toggleApptTestDrive()">
+            <div id="apptTestDriveToggle" class="toggle-box active" data-action="toggle-test-drive">
               <div>
                 <div style="font-size:14px; font-weight:800; color:#0f172a;">🚗 需要安排試乘體驗</div>
                 <div id="apptTestDriveDesc" style="font-size:12px; font-weight:700; color:#059669;">已勾選：請選擇下方試乘車型</div>
@@ -847,7 +854,7 @@
           </div>
 
           <div class="form-group" id="testDriveModelWrap">
-            <label class="label">指定試乘車型 <span class="req">*</span></label>
+            <label class="label" for="apptTestDriveModel">指定試乘車型 <span class="req">*</span></label>
             <select id="apptTestDriveModel" class="select"></select>
           </div>
 
@@ -868,8 +875,8 @@
         </div>
 
         <div class="grid-2">
-          <button type="button" class="btn btn-primary" onclick="submitAppt(false)">儲存本筆邀約</button>
-          <button type="button" class="btn btn-dark" onclick="submitAppt(true)">儲存並繼續新增</button>
+          <button type="button" class="btn btn-primary" data-action="submit-appt" data-keep="0">儲存本筆邀約</button>
+          <button type="button" class="btn btn-dark" data-action="submit-appt" data-keep="1">儲存並繼續新增</button>
         </div>
       </div>
 
@@ -904,14 +911,14 @@
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar amber"></span><span id="lblSecPhotos">現場執行照片（最多 5 張）</span></div>
-            <span style="font-size:12px; font-weight:800; color:var(--primary);"><span id="photoCountText">0</span> / 5 張</span>
+            <span style="font-size:12px; font-weight:800; color:var(--primary);">已選 <span id="photoCountText">0</span> / 5 張</span>
           </div>
 
           <div class="form-group">
-            <label class="photo-drop" id="photoUploadLabel">
+            <label class="photo-drop" id="photoUploadLabel" for="fieldFileInput">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               <span>拍照 / 選取現場照片（最多 5 張）</span>
-              <input type="file" id="fieldFileInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(event)" />
+              <input type="file" id="fieldFileInput" accept="image/*" multiple style="display:none;" />
             </label>
             <div id="fieldPhotoPreview" class="photo-grid-5"></div>
           </div>
@@ -922,7 +929,7 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-amber" onclick="submitField()">提交外展 / DM 執行回報</button>
+        <button type="button" class="btn btn-amber" data-action="submit-field">提交外展 / DM 執行回報</button>
       </div>
     </section>
 
@@ -933,12 +940,12 @@
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar"></span><span id="lblTab2Header">上週邀約客戶追蹤</span></div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="openImportModal()">📥 從歷史邀約帶入</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="open-import">📥 從歷史邀約帶入</button>
         </div>
 
         <div class="form-group">
           <label class="label" for="t2RepSelect">擔當<span class="lbl-role-sales">業務</span>人員 <span class="req">*</span></label>
-          <select id="t2RepSelect" class="select" onchange="onT2RepChange(this.value)"></select>
+          <select id="t2RepSelect" class="select"></select>
         </div>
 
         <div class="grid-2 form-group">
@@ -958,9 +965,9 @@
         </div>
 
         <div class="seg-control cols-3">
-          <button type="button" id="btnTrackOngoing" class="seg-btn active-amber" onclick="setTrackStatus('ongoing')">⏳ 持續追蹤中</button>
-          <button type="button" id="btnTrackLost" class="seg-btn" onclick="setTrackStatus('lost')">❌ 已戰敗/流失</button>
-          <button type="button" id="btnTrackWon" class="seg-btn" onclick="setTrackStatus('won')">🎉 已成交</button>
+          <button type="button" id="btnTrackOngoing" class="seg-btn active-amber" data-action="set-track-status" data-status="ongoing">⏳ 持續追蹤中</button>
+          <button type="button" id="btnTrackLost" class="seg-btn" data-action="set-track-status" data-status="lost">❌ 已戰敗/流失</button>
+          <button type="button" id="btnTrackWon" class="seg-btn" data-action="set-track-status" data-status="won">🎉 已成交</button>
         </div>
 
         <!-- 持續追蹤中（未成交） -->
@@ -1000,7 +1007,7 @@
           </div>
         </div>
 
-        <!-- 已成交（賀成交） -->
+        <!-- 已成交 -->
         <div id="panelTrackWon" class="hidden">
           <div class="form-group">
             <label class="label" for="t2WonNote">賀成交備註（顏色、交期、選配項目）</label>
@@ -1008,7 +1015,7 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-dark" onclick="submitTracking()">+ 儲存追蹤紀錄</button>
+        <button type="button" class="btn btn-dark" data-action="submit-tracking">+ 儲存追蹤紀錄</button>
       </div>
 
       <!-- 追蹤清單卡片 -->
@@ -1021,11 +1028,8 @@
           <span class="badge badge-dark" id="t2CountBadge">0 筆</span>
         </div>
 
-        <!-- 主管專屬：業務篩選器 -->
         <div id="t2ManagerFilterWrap" class="form-group hidden">
-          <select id="t2ManagerRepFilter" class="select" onchange="renderTrackList()">
-            <option value="ALL">👑 顯示全部人員追蹤紀錄</option>
-          </select>
+          <select id="t2ManagerRepFilter" class="select"></select>
         </div>
 
         <div id="t2PrivacyNote" style="font-size:12px; color:#475569; background:#f8fafc; padding:9px 11px; border-radius:10px; margin-bottom:10px; border:1px solid #e2e8f0;">
@@ -1041,11 +1045,10 @@
     ============================================================ -->
     <section id="secTab3" class="hidden">
       <div class="seg-control">
-        <button type="button" id="t3Week0" class="seg-btn active" onclick="setWeekOffset(0)">本週末戰情</button>
-        <button type="button" id="t3Week1" class="seg-btn" onclick="setWeekOffset(1)">下週末戰情</button>
+        <button type="button" id="t3Week0" class="seg-btn active" data-action="set-week" data-week="0">本週末戰情</button>
+        <button type="button" id="t3Week1" class="seg-btn" data-action="set-week" data-week="1">下週末戰情</button>
       </div>
 
-      <!-- 數據統計 KPI -->
       <div class="grid-2" style="margin-bottom:14px;">
         <div class="kpi-card">
           <div class="kpi-label">總邀約組數</div>
@@ -1069,7 +1072,6 @@
         </div>
       </div>
 
-      <!-- 試乘車型調度統計 -->
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar green"></span>試乘調度需求彙整</div>
@@ -1077,7 +1079,6 @@
         <div id="tdModelSummary" class="chip-wrap"></div>
       </div>
 
-      <!-- 全體有邀約客戶明細 -->
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar"></span>週末邀約客戶總表</div>
@@ -1086,7 +1087,6 @@
         <div id="t3ApptDetailList"></div>
       </div>
 
-      <!-- 外展 / DM 執行明細與照片檢視 -->
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar amber"></span>外展 / DM 執行與現場照片</div>
@@ -1095,7 +1095,6 @@
         <div id="t3FieldDetailList"></div>
       </div>
 
-      <!-- 上週追蹤結果彙整 -->
       <div class="card">
         <div class="card-title">
           <div class="card-title-left"><span class="title-bar red"></span>上週客戶追蹤與敗戰彙整</div>
@@ -1104,44 +1103,43 @@
         <div id="t3TrackDetailList"></div>
       </div>
 
-      <!-- LINE 群組戰報與匯出 -->
       <div class="card" style="background:#0f172a; color:#fff; border-color:#1e293b;">
         <div class="card-title" style="color:#34d399;">
           <div class="card-title-left"><span class="title-bar green"></span>LINE 群組戰報自動生成</div>
         </div>
         <textarea id="lineReportBox" class="textarea" rows="10" readonly style="background:#1e293b; color:#f8fafc; border-color:#334155; font-size:12px; font-family:monospace; margin-bottom:12px;"></textarea>
         <div class="grid-2" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-success" onclick="copyLineReport()">📋 複製 LINE 群組戰報</button>
-          <button type="button" class="btn btn-outline" onclick="exportCsv()">📥 匯出 CSV 報表</button>
+          <button type="button" class="btn btn-success" data-action="copy-line-report">📋 複製 LINE 戰報</button>
+          <button type="button" class="btn btn-outline" data-action="export-csv">📥 匯出 CSV 報表</button>
         </div>
-        <button type="button" class="btn btn-primary" onclick="syncAllToGoogleSheet()">☁️ 同步至 Google 試算表</button>
+        <button type="button" class="btn btn-primary" data-action="sync-all-cloud">☁️ 同步至 Google 試算表</button>
       </div>
     </section>
 
     <!-- ============================================================
-         單元四：後台管理 (僅主管模式可見) — 完整自訂人物/品項/單元名稱
+         單元四：後台管理 (僅主管模式可見 — 事件委派 + 注音輸入法友善架構)
     ============================================================ -->
     <section id="secTab4" class="hidden">
-      <!-- 後台 4 個子分頁切換 -->
-      <div class="seg-control cols-4">
-        <button type="button" id="adminSubBtn1" class="seg-btn active" onclick="setAdminSubTab(1)">👤 人物管理</button>
-        <button type="button" id="adminSubBtn2" class="seg-btn" onclick="setAdminSubTab(2)">📦 品項選項</button>
-        <button type="button" id="adminSubBtn3" class="seg-btn" onclick="setAdminSubTab(3)">🏷️ 單元名稱</button>
-        <button type="button" id="adminSubBtn4" class="seg-btn" onclick="setAdminSubTab(4)">🔐 系統備份</button>
+      <div class="seg-control cols-4" id="adminSubNav">
+        <button type="button" id="adminSubBtn1" class="seg-btn active" data-admin-tab="staff">👤 人員名稱</button>
+        <button type="button" id="adminSubBtn2" class="seg-btn" data-admin-tab="items">📦 品項選項</button>
+        <button type="button" id="adminSubBtn3" class="seg-btn" data-admin-tab="labels">🏷️ 單元名稱</button>
+        <button type="button" id="adminSubBtn4" class="seg-btn" data-admin-tab="system">🔐 系統備份</button>
       </div>
 
-      <!-- 子分頁 1：人物管理 (業務名單 + 客戶稱謂快選) -->
-      <div id="adminSub1">
+      <!-- 子分頁 1：人員名稱 -->
+      <div id="adminSub_staff">
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar"></span><span class="lbl-role-sales">業務</span>人員名單管理</div>
-            <span style="font-size:11px; color:#64748b;">直接修改文字即自動儲存</span>
+            <span style="font-size:11px; color:#64748b;">支援中文輸入法直接改名</span>
           </div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="newRepInput" class="input" placeholder="輸入新增人員姓名..." />
-            <button type="button" class="btn btn-primary btn-sm" style="min-height:46px; padding:0 16px;" onclick="addPersonItem('reps', 'newRepInput')">+ 新增</button>
+            <input type="text" id="newStaffInput" class="input" placeholder="輸入新增人員姓名..." />
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:46px; padding:0 16px;" data-action="add-staff">+ 新增</button>
           </div>
-          <div id="adminRepList"></div>
+          <div id="adminStaffList"></div>
+          <button type="button" class="btn btn-dark" style="margin-top:12px;" data-action="save-staff-manual">💾 儲存人員名單設定</button>
         </div>
 
         <div class="card">
@@ -1150,15 +1148,15 @@
             <span style="font-size:11px; color:#64748b;">例：先生、小姐、老闆、夫人</span>
           </div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="newHonorificInput" class="input" placeholder="輸入新增稱謂（如：總經理、博士）..." />
-            <button type="button" class="btn btn-amber btn-sm" style="min-height:46px; padding:0 16px;" onclick="addPersonItem('honorifics', 'newHonorificInput')">+ 新增</button>
+            <input type="text" id="newSalutationInput" class="input" placeholder="輸入新增稱謂（如：總經理、博士）..." />
+            <button type="button" class="btn btn-amber btn-sm" style="min-height:46px; padding:0 16px;" data-action="add-salutation">+ 新增</button>
           </div>
-          <div id="adminHonorificList"></div>
+          <div id="adminSalutationList"></div>
         </div>
       </div>
 
-      <!-- 子分頁 2：品項與選項管理 (7 大表單選項清單) -->
-      <div id="adminSub2" class="hidden">
+      <!-- 子分頁 2：品項選項 -->
+      <div id="adminSub_items" class="hidden">
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar green"></span>品項與表單選項管理</div>
@@ -1167,46 +1165,46 @@
 
           <div class="form-group">
             <label class="label" for="adminOptionCatSelect">選擇要編輯的品項 / 選項分類：</label>
-            <select id="adminOptionCatSelect" class="select" onchange="onAdminCatChange(this.value)"></select>
+            <select id="adminOptionCatSelect" class="select"></select>
           </div>
 
           <div id="adminOptionCatPills" class="cat-pill-scroll"></div>
 
           <div style="display:flex; gap:8px; margin-bottom:10px;">
             <input type="text" id="newOptionItemInput" class="input" placeholder="輸入新增項目名稱..." />
-            <button type="button" class="btn btn-success btn-sm" style="min-height:46px; padding:0 16px;" onclick="addOptionItem()">+ 新增</button>
+            <button type="button" class="btn btn-success btn-sm" style="min-height:46px; padding:0 16px;" data-action="add-option">+ 新增</button>
           </div>
 
           <div id="adminOptionItemList"></div>
         </div>
       </div>
 
-      <!-- 子分頁 3：單元與區塊名稱自訂 -->
-      <div id="adminSub3" class="hidden">
+      <!-- 子分頁 3：單元名稱 -->
+      <div id="adminSub_labels" class="hidden">
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar"></span>單元與系統名稱自訂</div>
-            <span style="font-size:11px; color:#64748b;">儲存後全站立即套用</span>
+            <span style="font-size:11px; color:#64748b;">修改後請點擊下方儲存</span>
           </div>
 
           <div class="unit-field-group">
             <div class="unit-group-title">1. 系統標題與角色稱謂</div>
             <div class="form-group">
-              <label class="label">系統主標題</label>
-              <input type="text" id="u_appTitle" class="input" />
+              <label class="label" for="lblInput_appTitle">系統主標題</label>
+              <input type="text" id="lblInput_appTitle" class="input" data-label-key="appTitle" />
             </div>
             <div class="form-group">
-              <label class="label">系統副標題（週期前綴）</label>
-              <input type="text" id="u_appSubtitle" class="input" />
+              <label class="label" for="lblInput_appSubtitle">系統副標題（週期前綴）</label>
+              <input type="text" id="lblInput_appSubtitle" class="input" data-label-key="appSubtitle" />
             </div>
             <div class="grid-2">
               <div class="form-group">
-                <label class="label">業務角色名稱</label>
-                <input type="text" id="u_roleSales" class="input" />
+                <label class="label" for="lblInput_roleSales">業務角色名稱</label>
+                <input type="text" id="lblInput_roleSales" class="input" data-label-key="roleSales" />
               </div>
               <div class="form-group">
-                <label class="label">主管角色名稱</label>
-                <input type="text" id="u_roleManager" class="input" />
+                <label class="label" for="lblInput_roleManager">主管角色名稱</label>
+                <input type="text" id="lblInput_roleManager" class="input" data-label-key="roleManager" />
               </div>
             </div>
           </div>
@@ -1215,20 +1213,20 @@
             <div class="unit-group-title">2. 底部四大主單元名稱</div>
             <div class="grid-2">
               <div class="form-group">
-                <label class="label">單元一（回報填寫）</label>
-                <input type="text" id="u_tabReport" class="input" />
+                <label class="label" for="lblInput_tabReport">單元一（回報填寫）</label>
+                <input type="text" id="lblInput_tabReport" class="input" data-label-key="tabReport" />
               </div>
               <div class="form-group">
-                <label class="label">單元二（歷史追蹤）</label>
-                <input type="text" id="u_tabTrack" class="input" />
+                <label class="label" for="lblInput_tabTrack">單元二（歷史追蹤）</label>
+                <input type="text" id="lblInput_tabTrack" class="input" data-label-key="tabTrack" />
               </div>
               <div class="form-group">
-                <label class="label">單元三（主管總覽）</label>
-                <input type="text" id="u_tabOverview" class="input" />
+                <label class="label" for="lblInput_tabOverview">單元三（主管總覽）</label>
+                <input type="text" id="lblInput_tabOverview" class="input" data-label-key="tabOverview" />
               </div>
               <div class="form-group">
-                <label class="label">單元四（後台設定）</label>
-                <input type="text" id="u_tabAdmin" class="input" />
+                <label class="label" for="lblInput_tabAdmin">單元四（後台設定）</label>
+                <input type="text" id="lblInput_tabAdmin" class="input" data-label-key="tabAdmin" />
               </div>
             </div>
           </div>
@@ -1237,12 +1235,12 @@
             <div class="unit-group-title">3. 回報模式切換名稱</div>
             <div class="grid-2">
               <div class="form-group">
-                <label class="label">回報模式 A（邀約）</label>
-                <input type="text" id="u_modeAppointment" class="input" />
+                <label class="label" for="lblInput_modeAppointment">回報模式 A（邀約）</label>
+                <input type="text" id="lblInput_modeAppointment" class="input" data-label-key="modeAppointment" />
               </div>
               <div class="form-group">
-                <label class="label">回報模式 B（外展/DM）</label>
-                <input type="text" id="u_modeOutreach" class="input" />
+                <label class="label" for="lblInput_modeOutreach">回報模式 B（外展/DM）</label>
+                <input type="text" id="lblInput_modeOutreach" class="input" data-label-key="modeOutreach" />
               </div>
             </div>
           </div>
@@ -1251,41 +1249,41 @@
             <div class="unit-group-title">4. 各表單卡片區塊標題</div>
             <div class="grid-2">
               <div class="form-group">
-                <label class="label">客戶資料區塊</label>
-                <input type="text" id="u_secCustomer" class="input" />
+                <label class="label" for="lblInput_secCustomer">客戶資料區塊</label>
+                <input type="text" id="lblInput_secCustomer" class="input" data-label-key="secCustomer" />
               </div>
               <div class="form-group">
-                <label class="label">車型與需求區塊</label>
-                <input type="text" id="u_secVehicle" class="input" />
+                <label class="label" for="lblInput_secVehicle">車型與需求區塊</label>
+                <input type="text" id="lblInput_secVehicle" class="input" data-label-key="secVehicle" />
               </div>
               <div class="form-group">
-                <label class="label">外展執行區塊</label>
-                <input type="text" id="u_secOutreach" class="input" />
+                <label class="label" for="lblInput_secOutreach">外展執行區塊</label>
+                <input type="text" id="lblInput_secOutreach" class="input" data-label-key="secOutreach" />
               </div>
               <div class="form-group">
-                <label class="label">現場照片區塊</label>
-                <input type="text" id="u_secPhotos" class="input" />
+                <label class="label" for="lblInput_secPhotos">現場照片區塊</label>
+                <input type="text" id="lblInput_secPhotos" class="input" data-label-key="secPhotos" />
               </div>
               <div class="form-group">
-                <label class="label">未成交追蹤區塊</label>
-                <input type="text" id="u_secTrackPending" class="input" />
+                <label class="label" for="lblInput_secTrackPending">未成交追蹤區塊</label>
+                <input type="text" id="lblInput_secTrackPending" class="input" data-label-key="secTrackPending" />
               </div>
               <div class="form-group">
-                <label class="label">敗戰原因區塊</label>
-                <input type="text" id="u_secTrackLost" class="input" />
+                <label class="label" for="lblInput_secTrackLost">敗戰原因區塊</label>
+                <input type="text" id="lblInput_secTrackLost" class="input" data-label-key="secTrackLost" />
               </div>
             </div>
           </div>
 
           <div class="grid-2">
-            <button type="button" class="btn btn-primary" onclick="saveUnitNames()">💾 儲存單元名稱</button>
-            <button type="button" class="btn btn-outline" onclick="resetUnitNames()">↺ 恢復預設名稱</button>
+            <button type="button" class="btn btn-primary" data-action="save-labels">💾 儲存名稱設定</button>
+            <button type="button" class="btn btn-outline" data-action="reset-labels">↺ 恢復預設名稱</button>
           </div>
         </div>
       </div>
 
-      <!-- 子分頁 4：系統安全、設定檔備份碼與雲端同步 -->
-      <div id="adminSub4" class="hidden">
+      <!-- 子分頁 4：系統備份與雲端串接 -->
+      <div id="adminSub_system" class="hidden">
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar amber"></span>安全密碼設定</div>
@@ -1294,27 +1292,25 @@
             <label class="label" for="adminPassInput">修改主管密碼（預設 1234）</label>
             <div style="display:flex; gap:8px;">
               <input type="text" id="adminPassInput" class="input" maxlength="12" placeholder="輸入新密碼" />
-              <button type="button" class="btn btn-dark btn-sm" style="min-height:46px; padding:0 16px;" onclick="updateManagerPass()">儲存密碼</button>
+              <button type="button" class="btn btn-dark btn-sm" style="min-height:46px; padding:0 16px;" data-action="save-pin">儲存密碼</button>
             </div>
           </div>
         </div>
 
-        <!-- 設定檔備份碼匯出/匯入 -->
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar"></span>設定檔匯出 / 匯入（JSON 備份碼）</div>
           </div>
           <p style="font-size:12px; color:#475569; margin-bottom:10px;">
-            可將您自訂的「人物名單、品項選項、單元名稱」匯出為備份碼，方便跨手機轉移或還原設定。
+            可將您自訂的「人員名單、品項選項、單元名稱」匯出為備份碼，方便跨手機轉移或還原設定。
           </p>
           <div class="form-group">
-            <button type="button" class="btn btn-primary" style="margin-bottom:8px;" onclick="exportConfigBackup()">📤 產生並複製設定檔備份碼</button>
+            <button type="button" class="btn btn-primary" style="margin-bottom:8px;" data-action="export-backup">📤 產生並複製設定檔備份碼</button>
             <textarea id="configBackupBox" class="textarea" rows="3" style="font-size:11px; font-family:monospace;" placeholder="在此貼上先前備份的 JSON 設定碼，再點擊下方匯入還原..."></textarea>
-            <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="importConfigBackup()">📥 從上方備份碼匯入還原設定</button>
+            <button type="button" class="btn btn-outline" style="margin-top:8px;" data-action="import-backup">📥 從上方備份碼匯入還原設定</button>
           </div>
         </div>
 
-        <!-- Google 試算表 / 雲端硬碟整合 -->
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar green"></span>Google 試算表與雲端硬碟串接</div>
@@ -1323,9 +1319,9 @@
             <label class="label" for="adminGasInput">Google Apps Script Web App URL</label>
             <input type="url" id="adminGasInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;" />
             <div class="grid-3" style="margin-top:8px;">
-              <button type="button" class="btn btn-success btn-sm" style="width:100%; min-height:44px;" onclick="saveGasWebhook()">儲存網址</button>
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%; min-height:44px;" onclick="testGasConnection()">📡 測試雲端連線</button>
-              <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" onclick="toggleGasCode()">📄 GAS 程式</button>
+              <button type="button" class="btn btn-success btn-sm" style="width:100%; min-height:44px;" data-action="save-gas">儲存網址</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%; min-height:44px;" data-action="test-gas">📡 測試雲端連線</button>
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" data-action="toggle-gas-code">📄 GAS 程式</button>
             </div>
             <div id="gasCodeBox" class="hidden" style="margin-top:10px;">
               <pre id="gasCodePre" style="background:#0f172a; color:#34d399; padding:12px; border-radius:10px; font-size:11px; overflow-x:auto; white-space:pre-wrap; line-height:1.45;">function authorizeApp() {
@@ -1366,21 +1362,20 @@ function doPost(e) {
   ]);
   return ContentService.createTextOutput(JSON.stringify({status: 'ok'})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
-              <button type="button" class="btn btn-dark btn-sm" style="width:100%; min-height:44px; margin-top:6px;" onclick="copyGasExample()">📋 一鍵複製 GAS 程式範本</button>
+              <button type="button" class="btn btn-dark btn-sm" style="width:100%; min-height:44px; margin-top:6px;" data-action="copy-gas-code">📋 一鍵複製 GAS 程式範本</button>
             </div>
           </div>
         </div>
 
-        <!-- 測試範例與資料重置 -->
         <div class="card">
           <div class="card-title">
             <div class="card-title-left"><span class="title-bar red"></span>測試範例與資料重置</div>
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
-            <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" onclick="loadDemoData()">載入測試範例資料</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" style="width:100%; min-height:44px;" onclick="askConfirm('清空所有回報紀錄', '確定要刪除全部邀約、外展與追蹤紀錄嗎？（後台設定會保留）', clearAllRecords)">清空所有回報紀錄</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%; min-height:44px;" data-action="load-demo">載入測試範例資料</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" style="width:100%; min-height:44px;" data-action="confirm-clear-records">清空所有回報紀錄</button>
           </div>
-          <button type="button" class="btn btn-danger-soft btn-sm" style="width:100%; min-height:44px;" onclick="askConfirm('恢復出廠預設值', '確定要將所有人物、品項、單元名稱與紀錄全部重置為預設狀態嗎？', factoryResetAll)">⚠️ 恢復系統出廠預設值</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" style="width:100%; min-height:44px;" data-action="confirm-factory-reset">⚠️ 恢復系統出廠預設值</button>
         </div>
       </div>
     </section>
@@ -1390,23 +1385,23 @@ function doPost(e) {
   <!-- 底部固定導覽列 -->
   <nav class="bottom-nav">
     <div id="bottomNavGrid" class="nav-grid">
-      <button type="button" id="navBtn1" class="nav-item active" onclick="switchTab(1)">
+      <button type="button" id="navBtn1" class="nav-item active" data-action="switch-tab" data-tab="1">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         <span id="navLbl1">本週回報</span>
       </button>
 
-      <button type="button" id="navBtn2" class="nav-item" onclick="switchTab(2)">
+      <button type="button" id="navBtn2" class="nav-item" data-action="switch-tab" data-tab="2">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <span id="navLbl2">上週追蹤</span>
         <span id="navBadge2" class="nav-badge hidden">0</span>
       </button>
 
-      <button type="button" id="navBtn3" class="nav-item hidden" onclick="switchTab(3)">
+      <button type="button" id="navBtn3" class="nav-item hidden" data-action="switch-tab" data-tab="3">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span id="navLbl3">戰情總覽</span>
       </button>
 
-      <button type="button" id="navBtn4" class="nav-item hidden" onclick="switchTab(4)">
+      <button type="button" id="navBtn4" class="nav-item hidden" data-action="switch-tab" data-tab="4">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span id="navLbl4">後台管理</span>
       </button>
@@ -1418,10 +1413,10 @@ function doPost(e) {
     <div class="modal-box">
       <div style="font-size:17px; font-weight:900; text-align:center; margin-bottom:6px;">🔐 <span id="loginModalRoleTitle">主管</span>權限驗證</div>
       <p style="font-size:12px; color:#64748b; text-align:center; margin-bottom:14px;">輸入密碼以解鎖全店總覽與後台自訂管理</p>
-      <input type="password" id="loginPassInput" class="input" inputmode="numeric" placeholder="請輸入密碼（預設 1234）" style="text-align:center; letter-spacing:4px; margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmManagerLogin()" />
+      <input type="password" id="loginPassInput" class="input" inputmode="numeric" placeholder="請輸入密碼（預設 1234）" style="text-align:center; letter-spacing:4px; margin-bottom:14px;" />
       <div class="grid-2">
-        <button type="button" class="btn btn-outline" onclick="closeLoginModal()">取消</button>
-        <button type="button" class="btn btn-primary" onclick="confirmManagerLogin()">解鎖進入</button>
+        <button type="button" class="btn btn-outline" data-action="close-login">取消</button>
+        <button type="button" class="btn btn-primary" data-action="confirm-login">解鎖進入</button>
       </div>
     </div>
   </div>
@@ -1431,30 +1426,30 @@ function doPost(e) {
     <div class="modal-box">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
         <div style="font-size:15px; font-weight:900;">📥 選擇歷史邀約客戶帶入</div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeImportModal()">關閉</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-import">關閉</button>
       </div>
       <div id="importListBody"></div>
     </div>
   </div>
 
-  <!-- 自訂二次確認 Modal (不使用瀏覽器原生 confirm) -->
+  <!-- 自訂二次確認 Modal -->
   <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div id="confirmTitle" style="font-size:16px; font-weight:900; margin-bottom:6px;">確定執行嗎？</div>
       <p id="confirmMsg" style="font-size:13px; color:#475569; margin-bottom:16px;"></p>
       <div class="grid-2">
-        <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">取消</button>
-        <button type="button" class="btn btn-danger-soft" style="font-weight:900;" onclick="execConfirmAction()">確定執行</button>
+        <button type="button" class="btn btn-outline" data-action="close-confirm">取消</button>
+        <button type="button" class="btn btn-danger-soft" style="font-weight:900;" data-action="exec-confirm">確定執行</button>
       </div>
     </div>
   </div>
 
   <!-- 照片大圖預覽 Modal -->
-  <div id="lightboxModal" class="modal-backdrop hidden" onclick="closeLightbox()">
-    <div class="modal-box" style="padding:12px; text-align:center;" onclick="event.stopPropagation()">
+  <div id="lightboxModal" class="modal-backdrop hidden" data-action="close-lightbox">
+    <div class="modal-box" style="padding:12px; text-align:center;" id="lightboxInner">
       <img id="lightboxImg" src="" alt="現場照片" style="width:100%; border-radius:12px; max-height:65vh; object-fit:contain; background:#0f172a;" />
       <div id="lightboxTitle" style="font-size:13px; font-weight:800; margin:10px 0;"></div>
-      <button type="button" class="btn btn-dark btn-sm" style="width:100%; min-height:44px;" onclick="closeLightbox()">關閉預覽</button>
+      <button type="button" class="btn btn-dark btn-sm" style="width:100%; min-height:44px;" data-action="close-lightbox">關閉預覽</button>
     </div>
   </div>
 
@@ -1462,9 +1457,15 @@ function doPost(e) {
   <div id="toast" class="toast">提示訊息</div>
 
   <script>
-    // ==================== 全域錯誤攔截防呆 ====================
-    window.onerror = function(msg, url, line) {
-      console.warn('已攔截非預期錯誤:', msg, 'Line:', line);
+    // ==================== 全域錯誤邊界與保護 ====================
+    function showErrorBoundary(err) {
+      console.error('UI Error Boundary caught:', err);
+      const b = document.getElementById('errorBoundaryBanner');
+      if (b) b.classList.remove('hidden');
+    }
+
+    window.onerror = function(msg, url, line, col, err) {
+      showErrorBoundary(err || msg);
       return true;
     };
 
@@ -1513,11 +1514,13 @@ function doPost(e) {
       };
     })();
 
-    // ==================== 2. 預設設定常數 (DEFAULT_CONFIG) ====================
-    const STORE_KEY = 'dealership_weekend_tracker_v3';
+    // ==================== 2. 預設常數與 v5 資料結構 ====================
+    const STORE_KEY = 'dealership_tracker_v5';
+    const LEGACY_KEYS = ['dealership_tracker_v4', 'dealership_weekend_tracker_v3', 'dealership_weekend_tracker_v2'];
     const MAX_PHOTOS = 5;
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxnuV-ji5Bk4YU-E-PtAIpKPdN1dfGhc542IWMhVUpnRE3sSaCRKZ2rcUg27TMl4QRF/exec';
-    const DEFAULT_UNIT_NAMES = {
+
+    const DEFAULT_LABELS = {
       appTitle: '展間週末邀約與戰情追蹤系統',
       appSubtitle: '週末戰情',
       roleSales: '業務',
@@ -1537,22 +1540,20 @@ function doPost(e) {
     };
 
     const DEFAULT_CONFIG = {
-      people: {
-        reps: [
-          { id: 'r1', name: '王小明', active: true },
-          { id: 'r2', name: '陳美玲', active: true },
-          { id: 'r3', name: '林志豪', active: true },
-          { id: 'r4', name: '張雅婷', active: true },
-          { id: 'r5', name: '黃冠宇', active: true },
-          { id: 'r6', name: '吳佳穎', active: true }
-        ],
-        honorifics: [
-          { id: 'h1', name: '先生', active: true },
-          { id: 'h2', name: '小姐', active: true },
-          { id: 'h3', name: '老闆', active: true },
-          { id: 'h4', name: '夫人', active: true }
-        ]
-      },
+      staff: [
+        { id: 's1', name: '王小明', active: true },
+        { id: 's2', name: '陳美玲', active: true },
+        { id: 's3', name: '林志豪', active: true },
+        { id: 's4', name: '張雅婷', active: true },
+        { id: 's5', name: '黃冠宇', active: true },
+        { id: 's6', name: '吳佳穎', active: true }
+      ],
+      salutations: [
+        { id: 'sal1', name: '先生', active: true },
+        { id: 'sal2', name: '小姐', active: true },
+        { id: 'sal3', name: '老闆', active: true },
+        { id: 'sal4', name: '夫人', active: true }
+      ],
       options: {
         carModels: [
           { id: 'c1', name: 'SWIFT', active: true },
@@ -1608,12 +1609,10 @@ function doPost(e) {
           { id: 'lr6', name: '失聯/無法聯繫', active: true }
         ]
       },
-      units: { ...DEFAULT_UNIT_NAMES },
-      system: {
-        managerPass: '1234',
-        gasWebhook: DEFAULT_GAS_URL,
-        lastRep: ''
-      }
+      labels: { ...DEFAULT_LABELS },
+      gasUrl: DEFAULT_GAS_URL,
+      adminPin: '1234',
+      lastRep: ''
     };
 
     const OPTION_CATEGORIES = [
@@ -1628,7 +1627,8 @@ function doPost(e) {
 
     const TIME_SLOTS = ['上午', '下午', '晚間'];
 
-    let db = {
+    // 全域狀態 state
+    let state = {
       config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
       appts: [],
       fields: [],
@@ -1637,7 +1637,7 @@ function doPost(e) {
 
     let ui = {
       tab: 1,
-      adminSubTab: 1,
+      adminTab: 'staff', // 'staff' | 'items' | 'labels' | 'system'
       adminOptionCat: 'carModels',
       weekOffset: 0,
       reportMode: 'appt',
@@ -1660,122 +1660,153 @@ function doPost(e) {
       lostReasons: []
     };
 
-    // ==================== 3. 深度合併與資料結構遷移 ====================
-    function normalizeList(arr, fallbackArr, prefix) {
+    // ==================== 3. 深度合併與跨版本安全遷移 ====================
+    function normalizeItemArray(arr, fallbackArr, prefix) {
       if (!Array.isArray(arr) || arr.length === 0) {
         return JSON.parse(JSON.stringify(fallbackArr));
       }
-      return arr.map((item, i) => ({
-        id: String(item && item.id ? item.id : `${prefix}_${i}_${Date.now()}`),
-        name: String(item && item.name ? item.name : `項目 ${i + 1}`),
-        active: item && typeof item.active === 'boolean' ? item.active : true
-      }));
+      const cleaned = arr
+        .filter(item => item !== null && item !== undefined)
+        .map((item, i) => {
+          if (typeof item === 'string') {
+            return { id: `${prefix}_${i}_${Date.now()}`, name: item.trim() || `項目 ${i + 1}`, active: true };
+          }
+          return {
+            id: String(item.id || `${prefix}_${i}_${Date.now()}`),
+            name: String(item.name || `項目 ${i + 1}`).trim(),
+            active: typeof item.active === 'boolean' ? item.active : true
+          };
+        });
+      return cleaned.length > 0 ? cleaned : JSON.parse(JSON.stringify(fallbackArr));
     }
 
-    function loadAndMigrateDB() {
-      let parsed = null;
-      const raw = SafeStorage.get(STORE_KEY);
-      if (raw) {
-        try {
-          parsed = JSON.parse(raw);
-        } catch (e) {
-          parsed = null;
+    function loadAndMigrateState() {
+      let raw = SafeStorage.get(STORE_KEY);
+      if (!raw) {
+        for (let i = 0; i < LEGACY_KEYS.length; i++) {
+          const legacyRaw = SafeStorage.get(LEGACY_KEYS[i]);
+          if (legacyRaw) {
+            raw = legacyRaw;
+            break;
+          }
         }
       }
-      if (!parsed || typeof parsed !== 'object') parsed = {};
+
+      let parsed = {};
+      if (raw) {
+        try {
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj === 'object') parsed = obj;
+        } catch (e) {
+          parsed = {};
+        }
+      }
 
       const srcCfg = (parsed.config && typeof parsed.config === 'object') ? parsed.config : {};
       const srcPeople = (srcCfg.people && typeof srcCfg.people === 'object') ? srcCfg.people : {};
       const srcOpts = (srcCfg.options && typeof srcCfg.options === 'object') ? srcCfg.options : {};
-      const srcUnits = (srcCfg.units && typeof srcCfg.units === 'object') ? srcCfg.units : {};
+      const srcLabels = (srcCfg.labels && typeof srcCfg.labels === 'object')
+        ? srcCfg.labels
+        : ((srcCfg.units && typeof srcCfg.units === 'object') ? srcCfg.units : {});
       const srcSys = (srcCfg.system && typeof srcCfg.system === 'object') ? srcCfg.system : {};
 
-      db.config = {
-        people: {
-          reps: normalizeList(srcPeople.reps, DEFAULT_CONFIG.people.reps, 'r'),
-          honorifics: normalizeList(srcPeople.honorifics, DEFAULT_CONFIG.people.honorifics, 'h')
-        },
+      // 相容舊版 config.people.reps 或新版 config.staff
+      const rawStaff = Array.isArray(srcCfg.staff) ? srcCfg.staff : srcPeople.reps;
+      const rawSalutations = Array.isArray(srcCfg.salutations) ? srcCfg.salutations : srcPeople.honorifics;
+
+      const resolvedGasUrl = (typeof srcCfg.gasUrl === 'string' && srcCfg.gasUrl.trim())
+        ? srcCfg.gasUrl.trim()
+        : ((typeof srcSys.gasWebhook === 'string' && srcSys.gasWebhook.trim()) ? srcSys.gasWebhook.trim() : DEFAULT_GAS_URL);
+
+      const resolvedPin = (typeof srcCfg.adminPin === 'string' && srcCfg.adminPin.trim())
+        ? srcCfg.adminPin.trim()
+        : ((typeof srcSys.managerPass === 'string' && srcSys.managerPass.trim()) ? srcSys.managerPass.trim() : '1234');
+
+      const resolvedLastRep = (typeof srcCfg.lastRep === 'string')
+        ? srcCfg.lastRep
+        : (typeof srcSys.lastRep === 'string' ? srcSys.lastRep : '');
+
+      state.config = {
+        staff: normalizeItemArray(rawStaff, DEFAULT_CONFIG.staff, 's'),
+        salutations: normalizeItemArray(rawSalutations, DEFAULT_CONFIG.salutations, 'sal'),
         options: {
-          carModels: normalizeList(srcOpts.carModels, DEFAULT_CONFIG.options.carModels, 'c'),
-          keyNeeds: normalizeList(srcOpts.keyNeeds, DEFAULT_CONFIG.options.keyNeeds, 'k'),
-          confidenceLevels: normalizeList(srcOpts.confidenceLevels, DEFAULT_CONFIG.options.confidenceLevels, 'cf'),
-          outreachTypes: normalizeList(srcOpts.outreachTypes, DEFAULT_CONFIG.options.outreachTypes, 'ot'),
-          unclosedReasons: normalizeList(srcOpts.unclosedReasons, DEFAULT_CONFIG.options.unclosedReasons, 'ur'),
-          estTimeframes: normalizeList(srcOpts.estTimeframes, DEFAULT_CONFIG.options.estTimeframes, 'et'),
-          lossReasons: normalizeList(srcOpts.lossReasons, DEFAULT_CONFIG.options.lossReasons, 'lr')
+          carModels: normalizeItemArray(srcOpts.carModels, DEFAULT_CONFIG.options.carModels, 'c'),
+          keyNeeds: normalizeItemArray(srcOpts.keyNeeds, DEFAULT_CONFIG.options.keyNeeds, 'k'),
+          confidenceLevels: normalizeItemArray(srcOpts.confidenceLevels, DEFAULT_CONFIG.options.confidenceLevels, 'cf'),
+          outreachTypes: normalizeItemArray(srcOpts.outreachTypes, DEFAULT_CONFIG.options.outreachTypes, 'ot'),
+          unclosedReasons: normalizeItemArray(srcOpts.unclosedReasons, DEFAULT_CONFIG.options.unclosedReasons, 'ur'),
+          estTimeframes: normalizeItemArray(srcOpts.estTimeframes, DEFAULT_CONFIG.options.estTimeframes, 'et'),
+          lossReasons: normalizeItemArray(srcOpts.lossReasons, DEFAULT_CONFIG.options.lossReasons, 'lr')
         },
-        units: Object.assign({}, DEFAULT_UNIT_NAMES, srcUnits),
-        system: {
-          managerPass: typeof srcSys.managerPass === 'string' && srcSys.managerPass ? srcSys.managerPass : '1234',
-          gasWebhook: (typeof srcSys.gasWebhook === 'string' && srcSys.gasWebhook.trim()) ? srcSys.gasWebhook.trim() : DEFAULT_GAS_URL,
-          lastRep: typeof srcSys.lastRep === 'string' ? srcSys.lastRep : ''
-        }
+        labels: Object.assign({}, DEFAULT_LABELS, srcLabels),
+        gasUrl: resolvedGasUrl || DEFAULT_GAS_URL,
+        adminPin: resolvedPin,
+        lastRep: resolvedLastRep
       };
 
-      // 正規化歷史紀錄陣列
-      db.appts = Array.isArray(parsed.appts)
-        ? parsed.appts.map((a, i) => ({
-            id: String(a && a.id ? a.id : 'appt_' + i),
-            rep: String(a && a.rep ? a.rep : ''),
-            custName: String(a && a.custName ? a.custName : '未命名客戶'),
-            phone: String(a && a.phone ? a.phone : ''),
-            isMessagingApp: Boolean(a && a.isMessagingApp),
-            dateIso: String(a && a.dateIso ? a.dateIso : ''),
-            dateMmdd: String(a && a.dateMmdd ? a.dateMmdd : ''),
-            dayName: String(a && a.dayName ? a.dayName : ''),
-            slot: String(a && a.slot ? a.slot : '上午'),
-            cars: Array.isArray(a && a.cars) ? a.cars : [],
-            testDrive: Boolean(a && a.testDrive),
-            testDriveModel: String(a && a.testDriveModel ? a.testDriveModel : ''),
-            keys: Array.isArray(a && a.keys) ? a.keys : [],
-            conf: String(a && a.conf ? a.conf : ''),
-            note: String(a && a.note ? a.note : '')
+      state.appts = Array.isArray(parsed.appts)
+        ? parsed.appts.filter(Boolean).map((a, i) => ({
+            id: String(a.id || 'appt_' + i),
+            rep: String(a.rep || ''),
+            custName: String(a.custName || '未命名客戶'),
+            phone: String(a.phone || ''),
+            isMessagingApp: Boolean(a.isMessagingApp),
+            dateIso: String(a.dateIso || ''),
+            dateMmdd: String(a.dateMmdd || ''),
+            dayName: String(a.dayName || ''),
+            slot: String(a.slot || '上午'),
+            cars: Array.isArray(a.cars) ? a.cars : [],
+            testDrive: Boolean(a.testDrive),
+            testDriveModel: String(a.testDriveModel || ''),
+            keys: Array.isArray(a.keys) ? a.keys : [],
+            conf: String(a.conf || ''),
+            note: String(a.note || '')
           }))
         : [];
 
-      db.fields = Array.isArray(parsed.fields)
-        ? parsed.fields.map((f, i) => ({
-            id: String(f && f.id ? f.id : 'fld_' + i),
-            rep: String(f && f.rep ? f.rep : ''),
-            dateIso: String(f && f.dateIso ? f.dateIso : ''),
-            dateMmdd: String(f && f.dateMmdd ? f.dateMmdd : ''),
-            dayName: String(f && f.dayName ? f.dayName : ''),
-            type: String(f && f.type ? f.type : ''),
-            location: String(f && f.location ? f.location : ''),
-            qty: Number(f && f.qty) || 0,
-            photos: Array.isArray(f && f.photos) ? f.photos.slice(0, MAX_PHOTOS) : [],
-            note: String(f && f.note ? f.note : '')
+      state.fields = Array.isArray(parsed.fields)
+        ? parsed.fields.filter(Boolean).map((f, i) => ({
+            id: String(f.id || 'fld_' + i),
+            rep: String(f.rep || ''),
+            dateIso: String(f.dateIso || ''),
+            dateMmdd: String(f.dateMmdd || ''),
+            dayName: String(f.dayName || ''),
+            type: String(f.type || ''),
+            location: String(f.location || ''),
+            qty: Number(f.qty) || 0,
+            photos: Array.isArray(f.photos) ? f.photos.slice(0, MAX_PHOTOS) : [],
+            note: String(f.note || '')
           }))
         : [];
 
-      db.tracks = Array.isArray(parsed.tracks)
-        ? parsed.tracks.map((t, i) => ({
-            id: String(t && t.id ? t.id : 'trk_' + i),
-            rep: String(t && t.rep ? t.rep : ''),
-            custName: String(t && t.custName ? t.custName : ''),
-            car: String(t && t.car ? t.car : ''),
-            contactInfo: String(t && t.contactInfo ? t.contactInfo : ''),
-            status: String(t && t.status ? t.status : 'ongoing'),
-            ongoingReasons: Array.isArray(t && t.ongoingReasons) ? t.ongoingReasons : [],
-            estTime: String(t && t.estTime ? t.estTime : ''),
-            nextPlan: String(t && t.nextPlan ? t.nextPlan : ''),
-            lostReasons: Array.isArray(t && t.lostReasons) ? t.lostReasons : [],
-            competitor: String(t && t.competitor ? t.competitor : ''),
-            lostNote: String(t && t.lostNote ? t.lostNote : ''),
-            wonNote: String(t && t.wonNote ? t.wonNote : '')
+      state.tracks = Array.isArray(parsed.tracks)
+        ? parsed.tracks.filter(Boolean).map((t, i) => ({
+            id: String(t.id || 'trk_' + i),
+            rep: String(t.rep || ''),
+            custName: String(t.custName || ''),
+            car: String(t.car || ''),
+            contactInfo: String(t.contactInfo || ''),
+            status: String(t.status || 'ongoing'),
+            ongoingReasons: Array.isArray(t.ongoingReasons) ? t.ongoingReasons : [],
+            estTime: String(t.estTime || ''),
+            nextPlan: String(t.nextPlan || ''),
+            lostReasons: Array.isArray(t.lostReasons) ? t.lostReasons : [],
+            competitor: String(t.competitor || ''),
+            lostNote: String(t.lostNote || ''),
+            wonNote: String(t.wonNote || '')
           }))
         : [];
 
-      saveDB();
+      saveState();
     }
 
-    function saveDB() {
-      SafeStorage.set(STORE_KEY, JSON.stringify(db));
+    function saveState() {
+      SafeStorage.set(STORE_KEY, JSON.stringify(state));
       updateBadges();
     }
 
     function getActiveNames(list) {
-      return (list || []).filter(x => x.active).map(x => x.name);
+      return (Array.isArray(list) ? list : []).filter(x => x && x.active).map(x => x.name);
     }
 
     function formatContact(item) {
@@ -1784,7 +1815,7 @@ function doPost(e) {
       return item.phone ? `📞 ${item.phone}` : '未提供';
     }
 
-    // ==================== 日期計算 ====================
+    // ==================== 4. 日期計算與工具函式 ====================
     function calcWeekendDates(offsetWeeks) {
       const now = new Date();
       const day = now.getDay();
@@ -1800,7 +1831,6 @@ function doPost(e) {
       });
     }
 
-    // ==================== DOM 輔助工具 ====================
     function $(id) { return document.getElementById(id); }
     function setHtml(id, html) { const el = $(id); if (el) el.innerHTML = html; }
     function setText(id, txt) { const el = $(id); if (el) el.textContent = txt; }
@@ -1824,67 +1854,33 @@ function doPost(e) {
       toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    // ==================== 套用自訂單元與系統名稱 ====================
-    function applyUnitNamesToUI() {
-      const u = db.config.units;
-      document.title = u.appTitle;
-      setText('headerAppTitle', u.appTitle);
+    // ==================== 5. 套用自訂單元與系統名稱 ====================
+    function applyLabelsToUI() {
+      const L = state.config.labels;
+      document.title = L.appTitle;
+      setText('headerAppTitle', L.appTitle);
 
-      // 角色稱謂全域替換
-      document.querySelectorAll('.lbl-role-sales').forEach(el => { el.textContent = u.roleSales; });
-      setText('loginModalRoleTitle', u.roleManager);
+      document.querySelectorAll('.lbl-role-sales').forEach(el => { el.textContent = L.roleSales; });
+      setText('loginModalRoleTitle', L.roleManager);
 
-      // 底部導覽列名稱
-      setText('navLbl1', u.tabReport);
-      setText('navLbl2', u.tabTrack);
-      setText('navLbl3', u.tabOverview);
-      setText('navLbl4', u.tabAdmin);
+      setText('navLbl1', L.tabReport);
+      setText('navLbl2', L.tabTrack);
+      setText('navLbl3', L.tabOverview);
+      setText('navLbl4', L.tabAdmin);
 
-      // 單元二標題
-      setText('lblTab2Header', u.tabTrack);
+      setText('lblTab2Header', L.tabTrack);
+      setText('btnModeAppt', L.modeAppointment);
+      setText('btnModeField', L.modeOutreach);
 
-      // 回報模式切換名稱
-      setText('btnModeAppt', u.modeAppointment);
-      setText('btnModeField', u.modeOutreach);
-
-      // 表單區塊標題
-      setText('lblSecCustomer', u.secCustomer);
-      setText('lblSecVehicle', u.secVehicle);
-      setText('lblSecOutreach', u.secOutreach);
-      setText('lblSecPhotos', u.secPhotos);
-      setText('lblSecTrackPending', u.secTrackPending);
-      setText('lblSecTrackLost', u.secTrackLost);
+      setText('lblSecCustomer', L.secCustomer);
+      setText('lblSecVehicle', L.secVehicle);
+      setText('lblSecOutreach', L.secOutreach);
+      setText('lblSecPhotos', L.secPhotos);
+      setText('lblSecTrackPending', L.secTrackPending);
+      setText('lblSecTrackLost', L.secTrackLost);
 
       applyRoleUI();
       updateWeekHeaders();
-    }
-
-    // ==================== 初始化啟動 ====================
-    function init() {
-      ui.weekDates[0] = calcWeekendDates(0);
-      ui.weekDates[1] = calcWeekendDates(1);
-      loadAndMigrateDB();
-
-      // 預設選擇第一筆啟用項目
-      const activeReps = getActiveNames(db.config.people.reps);
-      if (!db.config.system.lastRep || !activeReps.includes(db.config.system.lastRep)) {
-        db.config.system.lastRep = activeReps[0] || '';
-      }
-
-      const activeCars = getActiveNames(db.config.options.carModels);
-      ui.apptCars = activeCars[0] ? [activeCars[0]] : [];
-
-      const activeConfs = getActiveNames(db.config.options.confidenceLevels);
-      ui.apptConf = activeConfs[0] || '';
-
-      const activeOutreach = getActiveNames(db.config.options.outreachTypes);
-      ui.fieldType = activeOutreach[0] || '';
-
-      const activeEst = getActiveNames(db.config.options.estTimeframes);
-      ui.estTime = activeEst[0] || '';
-
-      applyUnitNamesToUI();
-      renderAll();
     }
 
     function updateWeekHeaders() {
@@ -1897,7 +1893,7 @@ function doPost(e) {
 
       const cur = ui.weekDates[ui.weekOffset];
       const label = ui.weekOffset === 0 ? '本週末' : '下週末';
-      const subPrefix = db.config.units.appSubtitle || '週末戰情';
+      const subPrefix = state.config.labels.appSubtitle || '週末戰情';
       setText('headerPeriodText', `${subPrefix}（${label}）：${cur[0].mmdd}(五) ～ ${cur[2].mmdd}(日)`);
     }
 
@@ -1918,9 +1914,9 @@ function doPost(e) {
       if (ui.isManager) renderTab3();
     }
 
-    // ==================== 業務與主管權限控管 ====================
+    // ==================== 6. 業務與主管權限控管 ====================
     function applyRoleUI() {
-      const u = db.config.units;
+      const L = state.config.labels;
       const btn = $('btnRoleToggle');
       const grid = $('bottomNavGrid');
       const n3 = $('navBtn3');
@@ -1928,7 +1924,7 @@ function doPost(e) {
 
       if (ui.isManager) {
         if (btn) {
-          btn.textContent = `👑 ${u.roleManager}模式 (鎖定)`;
+          btn.textContent = `👑 ${L.roleManager}模式 (鎖定)`;
           btn.classList.add('manager-active');
         }
         if (grid) grid.classList.add('cols-4');
@@ -1936,7 +1932,7 @@ function doPost(e) {
         if (n4) n4.classList.remove('hidden');
       } else {
         if (btn) {
-          btn.textContent = `🔒 ${u.roleManager}登入`;
+          btn.textContent = `🔒 ${L.roleManager}登入`;
           btn.classList.remove('manager-active');
         }
         if (grid) grid.classList.remove('cols-4');
@@ -1946,13 +1942,13 @@ function doPost(e) {
       }
     }
 
-    function onRoleBtnClick() {
-      const u = db.config.units;
+    function handleRoleToggle() {
+      const L = state.config.labels;
       if (ui.isManager) {
         ui.isManager = false;
         applyRoleUI();
         renderTab2();
-        showToast(`🔒 已切換回${u.roleSales}模式`);
+        showToast(`🔒 已切換回${L.roleSales}模式`);
       } else {
         ui.pendingTab = null;
         const inp = $('loginPassInput');
@@ -1970,16 +1966,16 @@ function doPost(e) {
     }
 
     function confirmManagerLogin() {
-      const u = db.config.units;
+      const L = state.config.labels;
       const inp = $('loginPassInput');
       const val = inp ? inp.value.trim() : '';
-      if (val === db.config.system.managerPass) {
+      if (val === state.config.adminPin) {
         ui.isManager = true;
         const goTab = ui.pendingTab;
         closeLoginModal();
         applyRoleUI();
         renderAll();
-        showToast(`👑 已解鎖${u.roleManager}權限`);
+        showToast(`👑 已解鎖${L.roleManager}權限`);
         if (goTab) switchTab(goTab);
       } else {
         showToast('密碼錯誤，請重新輸入', true);
@@ -1987,37 +1983,41 @@ function doPost(e) {
     }
 
     function switchTab(tabNum) {
-      if ((tabNum === 3 || tabNum === 4) && !ui.isManager) {
-        ui.pendingTab = tabNum;
-        const modal = $('loginModal');
-        if (modal) modal.classList.remove('hidden');
-        return;
-      }
-      ui.tab = tabNum;
-      for (let i = 1; i <= 4; i++) {
-        const sec = $('secTab' + i);
-        const nav = $('navBtn' + i);
-        if (sec) {
-          if (i === tabNum) sec.classList.remove('hidden');
-          else sec.classList.add('hidden');
+      try {
+        if ((tabNum === 3 || tabNum === 4) && !ui.isManager) {
+          ui.pendingTab = tabNum;
+          const modal = $('loginModal');
+          if (modal) modal.classList.remove('hidden');
+          return;
         }
-        if (nav) {
-          if (i === tabNum) nav.classList.add('active');
-          else nav.classList.remove('active');
+        ui.tab = tabNum;
+        for (let i = 1; i <= 4; i++) {
+          const sec = $('secTab' + i);
+          const nav = $('navBtn' + i);
+          if (sec) {
+            if (i === tabNum) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          }
+          if (nav) {
+            if (i === tabNum) nav.classList.add('active');
+            else nav.classList.remove('active');
+          }
         }
+        if (tabNum === 1) renderTab1();
+        if (tabNum === 2) renderTab2();
+        if (tabNum === 3) renderTab3();
+        if (tabNum === 4) renderTab4();
+        window.scrollTo(0, 0);
+      } catch (e) {
+        showErrorBoundary(e);
       }
-      if (tabNum === 1) renderTab1();
-      if (tabNum === 2) renderTab2();
-      if (tabNum === 3) renderTab3();
-      if (tabNum === 4) renderTab4();
-      window.scrollTo(0, 0);
     }
 
     function updateBadges() {
-      const curRep = db.config.system.lastRep;
+      const curRep = state.config.lastRep;
       const scopedTracks = ui.isManager
-        ? db.tracks
-        : db.tracks.filter(t => t.rep === curRep);
+        ? state.tracks
+        : state.tracks.filter(t => t.rep === curRep);
       const ongoingCnt = scopedTracks.filter(t => t.status === 'ongoing').length;
       const b2 = $('navBadge2');
       if (b2) {
@@ -2031,16 +2031,20 @@ function doPost(e) {
     }
 
     function renderAll() {
-      renderTab1();
-      renderTab2();
-      if (ui.isManager) {
-        renderTab3();
-        renderTab4();
+      try {
+        renderTab1();
+        renderTab2();
+        if (ui.isManager) {
+          renderTab3();
+          renderTab4();
+        }
+        updateBadges();
+      } catch (e) {
+        showErrorBoundary(e);
       }
-      updateBadges();
     }
 
-    // ==================== 單元一：本週回報 ====================
+    // ==================== 7. 單元一：本週回報 ====================
     function setReportMode(mode) {
       ui.reportMode = mode;
       const bA = $('btnModeAppt'), bF = $('btnModeField');
@@ -2058,42 +2062,16 @@ function doPost(e) {
       }
     }
 
-    function onT1RepChange(val) {
-      db.config.system.lastRep = val;
-      saveDB();
-      const s2 = $('t2RepSelect');
-      if (s2) s2.value = val;
-      renderTab2();
-    }
-
-    function appendHonorific(suffix) {
+    function appendSalutation(suffix) {
       const inp = $('apptCustName');
       if (!inp) return;
-      const allHonorifics = db.config.people.honorifics.map(h => h.name);
+      const allSals = state.config.salutations.map(h => h.name);
       let val = inp.value.trim();
-      allHonorifics.forEach(h => {
-        if (h && val.endsWith(h)) {
-          val = val.slice(0, -h.length);
-        }
+      allSals.forEach(h => {
+        if (h && val.endsWith(h)) val = val.slice(0, -h.length);
       });
       inp.value = val + suffix;
       inp.focus();
-    }
-
-    function onPhoneInput(val) {
-      if (val && val.trim().length > 0 && ui.apptIsMsgApp) {
-        ui.apptIsMsgApp = false;
-        syncContactInputUI();
-      }
-    }
-
-    function onMsgAppToggle(checked) {
-      ui.apptIsMsgApp = checked;
-      if (checked) {
-        const pInp = $('apptPhone');
-        if (pInp) pInp.value = '';
-      }
-      syncContactInputUI();
     }
 
     function syncContactInputUI() {
@@ -2109,107 +2087,82 @@ function doPost(e) {
     }
 
     function renderTab1() {
-      const activeReps = getActiveNames(db.config.people.reps);
+      const activeStaff = getActiveNames(state.config.staff);
       const repSel = $('t1RepSelect');
       if (repSel) {
-        repSel.innerHTML = activeReps.length === 0
-          ? `<option value="">請先至後台新增${db.config.units.roleSales}人員</option>`
-          : activeReps.map(name => `<option value="${esc(name)}" ${name === db.config.system.lastRep ? 'selected' : ''}>${esc(name)}</option>`).join('');
-        if (repSel.value && repSel.value !== db.config.system.lastRep) {
-          db.config.system.lastRep = repSel.value;
+        repSel.innerHTML = activeStaff.length === 0
+          ? `<option value="">請先至後台新增${esc(state.config.labels.roleSales)}人員</option>`
+          : activeStaff.map(name => `<option value="${esc(name)}" ${name === state.config.lastRep ? 'selected' : ''}>${esc(name)}</option>`).join('');
+        if (repSel.value && repSel.value !== state.config.lastRep) {
+          state.config.lastRep = repSel.value;
         }
       }
 
       const days = ui.weekDates[ui.weekOffset];
 
       setHtml('apptDayGrid', days.map((d, idx) => `
-        <div class="day-btn ${ui.apptDayIdx === idx ? 'selected' : ''}" onclick="ui.apptDayIdx=${idx};renderTab1()">
+        <div class="day-btn ${ui.apptDayIdx === idx ? 'selected' : ''}" data-action="set-appt-day" data-idx="${idx}">
           <div class="d-name">${d.dayName}</div>
           <div class="d-date">${d.mmdd}</div>
         </div>
       `).join(''));
 
       setHtml('apptSlotGrid', TIME_SLOTS.map(s => `
-        <button type="button" class="chip ${ui.apptSlot === s ? 'selected-blue' : ''}" style="width:100%;" onclick="ui.apptSlot='${s}';renderTab1()">${s}</button>
+        <button type="button" class="chip ${ui.apptSlot === s ? 'selected-blue' : ''}" style="width:100%;" data-action="set-appt-slot" data-val="${esc(s)}">${esc(s)}</button>
       `).join(''));
 
-      // 客戶稱謂快選按鈕（動態讀取後台人物管理）
-      const activeHonorifics = getActiveNames(db.config.people.honorifics);
-      setHtml('honorificQuickGrid', activeHonorifics.map(h => `
-        <button type="button" class="chip" onclick="appendHonorific('${esc(h)}')">+ ${esc(h)}</button>
+      const activeSals = getActiveNames(state.config.salutations);
+      setHtml('honorificQuickGrid', activeSals.map(h => `
+        <button type="button" class="chip" data-action="append-salutation" data-val="${esc(h)}">+ ${esc(h)}</button>
       `).join(''));
 
       syncContactInputUI();
 
-      // 品項 / 車型清單（動態讀取後台品項選項）
-      const activeCars = getActiveNames(db.config.options.carModels);
+      const activeCars = getActiveNames(state.config.options.carModels);
       ui.apptCars = ui.apptCars.filter(c => activeCars.includes(c));
       if (ui.apptCars.length === 0 && activeCars[0]) ui.apptCars = [activeCars[0]];
 
       setHtml('apptCarGrid', activeCars.map(car => {
         const isSel = ui.apptCars.includes(car);
-        return `<button type="button" class="chip ${isSel ? 'selected' : ''}" onclick="toggleApptCar('${esc(car)}')">${isSel ? '✓ ' : ''}${esc(car)}</button>`;
+        return `<button type="button" class="chip ${isSel ? 'selected' : ''}" data-action="toggle-appt-car" data-val="${esc(car)}">${isSel ? '✓ ' : ''}${esc(car)}</button>`;
       }).join(''));
 
       const tdModelSel = $('apptTestDriveModel');
       if (tdModelSel) {
         const prevTdModel = tdModelSel.value;
         tdModelSel.innerHTML = activeCars.map(car => `<option value="${esc(car)}">${esc(car)}</option>`).join('');
-        if (prevTdModel && activeCars.includes(prevTdModel)) {
-          tdModelSel.value = prevTdModel;
-        } else if (ui.apptCars[0]) {
-          tdModelSel.value = ui.apptCars[0];
-        }
+        if (prevTdModel && activeCars.includes(prevTdModel)) tdModelSel.value = prevTdModel;
+        else if (ui.apptCars[0]) tdModelSel.value = ui.apptCars[0];
       }
 
-      // 洽談關鍵需求
-      const activeKeys = getActiveNames(db.config.options.keyNeeds);
+      const activeKeys = getActiveNames(state.config.options.keyNeeds);
       ui.apptKeys = ui.apptKeys.filter(k => activeKeys.includes(k));
       setHtml('apptKeyGrid', activeKeys.map(k => {
         const isSel = ui.apptKeys.includes(k);
-        return `<button type="button" class="chip ${isSel ? 'selected-blue' : ''}" onclick="toggleApptKey('${esc(k)}')">${isSel ? '✓ ' : '+ '}${esc(k)}</button>`;
+        return `<button type="button" class="chip ${isSel ? 'selected-blue' : ''}" data-action="toggle-appt-key" data-val="${esc(k)}">${isSel ? '✓ ' : '+ '}${esc(k)}</button>`;
       }).join(''));
 
-      // 把握度分級
-      const activeConfs = getActiveNames(db.config.options.confidenceLevels);
+      const activeConfs = getActiveNames(state.config.options.confidenceLevels);
       if (!activeConfs.includes(ui.apptConf)) ui.apptConf = activeConfs[0] || '';
       setHtml('apptConfGrid', activeConfs.map(c => `
-        <button type="button" class="chip ${ui.apptConf === c ? 'selected' : ''}" onclick="ui.apptConf='${esc(c)}';renderTab1()">${esc(c)}</button>
+        <button type="button" class="chip ${ui.apptConf === c ? 'selected' : ''}" data-action="set-appt-conf" data-val="${esc(c)}">${esc(c)}</button>
       `).join(''));
 
-      // 模式 B：外展 / DM 日期與類型
+      // 模式 B
       setHtml('fieldDayGrid', days.map((d, idx) => `
-        <div class="day-btn ${ui.fieldDayIdx === idx ? 'selected' : ''}" onclick="ui.fieldDayIdx=${idx};renderTab1()">
+        <div class="day-btn ${ui.fieldDayIdx === idx ? 'selected' : ''}" data-action="set-field-day" data-idx="${idx}">
           <div class="d-name">${d.dayName}</div>
           <div class="d-date">${d.mmdd}</div>
         </div>
       `).join(''));
 
-      const activeOutreach = getActiveNames(db.config.options.outreachTypes);
+      const activeOutreach = getActiveNames(state.config.options.outreachTypes);
       if (!activeOutreach.includes(ui.fieldType)) ui.fieldType = activeOutreach[0] || '';
       setHtml('fieldTypeGrid', activeOutreach.map(ft => `
-        <button type="button" class="chip ${ui.fieldType === ft ? 'selected-amber' : ''}" onclick="ui.fieldType='${esc(ft)}';renderTab1()">${esc(ft)}</button>
+        <button type="button" class="chip ${ui.fieldType === ft ? 'selected-amber' : ''}" data-action="set-field-type" data-val="${esc(ft)}">${esc(ft)}</button>
       `).join(''));
 
       renderFieldPhotos();
-    }
-
-    function toggleApptCar(carName) {
-      const idx = ui.apptCars.indexOf(carName);
-      if (idx > -1) {
-        if (ui.apptCars.length > 1) ui.apptCars.splice(idx, 1);
-        else showToast('請至少保留一項品項 / 車型', true);
-      } else {
-        ui.apptCars.push(carName);
-      }
-      renderTab1();
-    }
-
-    function toggleApptKey(key) {
-      const idx = ui.apptKeys.indexOf(key);
-      if (idx > -1) ui.apptKeys.splice(idx, 1);
-      else ui.apptKeys.push(key);
-      renderTab1();
     }
 
     function toggleApptTestDrive() {
@@ -2217,14 +2170,8 @@ function doPost(e) {
       const box = $('apptTestDriveToggle');
       const desc = $('apptTestDriveDesc');
       const wrap = $('testDriveModelWrap');
-      if (box) {
-        if (ui.apptTestDrive) box.classList.add('active');
-        else box.classList.remove('active');
-      }
-      if (wrap) {
-        if (ui.apptTestDrive) wrap.classList.remove('hidden');
-        else wrap.classList.add('hidden');
-      }
+      if (box) box.classList.toggle('active', ui.apptTestDrive);
+      if (wrap) wrap.classList.toggle('hidden', !ui.apptTestDrive);
       if (desc) {
         desc.textContent = ui.apptTestDrive
           ? '已勾選：請選擇下方試乘車型'
@@ -2235,8 +2182,8 @@ function doPost(e) {
 
     function submitAppt(keepAdding) {
       const repSel = $('t1RepSelect');
-      const rep = repSel ? repSel.value : db.config.system.lastRep;
-      if (!rep) { showToast(`請先選擇擔當${db.config.units.roleSales}人員`, true); return; }
+      const rep = repSel ? repSel.value : state.config.lastRep;
+      if (!rep) { showToast(`請先選擇擔當${state.config.labels.roleSales}人員`, true); return; }
 
       const nameInp = $('apptCustName');
       const custName = nameInp ? nameInp.value.trim() : '';
@@ -2277,8 +2224,8 @@ function doPost(e) {
         note: noteInp ? noteInp.value.trim() : ''
       };
 
-      db.appts.push(item);
-      saveDB();
+      state.appts.push(item);
+      saveState();
 
       const contactStr = item.isMessagingApp ? '通訊軟體' : item.phone;
       sendWebhook('有邀約客戶', rep, custName, contactStr, `${item.cars.join('/')}${tdModel ? `(試乘:${tdModel})` : ''}`, [], item);
@@ -2294,7 +2241,7 @@ function doPost(e) {
       if (!keepAdding) window.scrollTo(0, 0);
     }
 
-    // ==================== 照片自動壓縮（最多 5 張，寬度 560px，品質 0.45） ====================
+    // ==================== 照片壓縮（最多 5 張，寬度 560px，品質 0.45） ====================
     function handlePhotoFiles(event) {
       const files = Array.from((event.target && event.target.files) || []);
       if (files.length === 0) return;
@@ -2346,9 +2293,7 @@ function doPost(e) {
               showToast('照片壓縮失敗，請重試', true);
             }
           };
-          img.onerror = function() {
-            showToast('無法讀取該圖片檔案', true);
-          };
+          img.onerror = function() { showToast('無法讀取該圖片檔案', true); };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
@@ -2357,20 +2302,12 @@ function doPost(e) {
       }
     }
 
-    function triggerPhotoPicker() {
-      const inp = $('fieldFileInput');
-      if (inp) inp.click();
-    }
-
     function renderFieldPhotos() {
       const cnt = ui.fieldPhotos.length;
       setText('photoCountText', cnt);
 
       const lbl = $('photoUploadLabel');
-      if (lbl) {
-        if (cnt >= MAX_PHOTOS) lbl.classList.add('hidden');
-        else lbl.classList.remove('hidden');
-      }
+      if (lbl) lbl.classList.toggle('hidden', cnt >= MAX_PHOTOS);
 
       let slotsHtml = '';
       for (let i = 0; i < MAX_PHOTOS; i++) {
@@ -2378,13 +2315,13 @@ function doPost(e) {
           const src = ui.fieldPhotos[i];
           slotsHtml += `
             <div class="photo-item">
-              <img src="${src}" alt="現場照${i + 1}" onclick="openLightbox('${src}', '待上傳照片 #${i + 1}')" />
-              <button type="button" class="photo-del" onclick="removeFieldPhoto(${i})">×</button>
+              <img src="${src}" alt="現場照${i + 1}" data-action="open-lightbox" data-src="${src}" data-title="待上傳照片 #${i + 1}" />
+              <button type="button" class="photo-del" data-action="remove-photo" data-idx="${i}">×</button>
             </div>
           `;
         } else {
           slotsHtml += `
-            <div class="photo-slot-empty" onclick="triggerPhotoPicker()">
+            <div class="photo-slot-empty" data-action="pick-photo">
               <span style="font-size:18px; line-height:1;">+</span>
               <span>第 ${i + 1} 張</span>
             </div>
@@ -2394,15 +2331,10 @@ function doPost(e) {
       setHtml('fieldPhotoPreview', slotsHtml);
     }
 
-    function removeFieldPhoto(idx) {
-      ui.fieldPhotos.splice(idx, 1);
-      renderFieldPhotos();
-    }
-
     function submitField() {
       const repSel = $('t1RepSelect');
-      const rep = repSel ? repSel.value : db.config.system.lastRep;
-      if (!rep) { showToast(`請先選擇擔當${db.config.units.roleSales}人員`, true); return; }
+      const rep = repSel ? repSel.value : state.config.lastRep;
+      if (!rep) { showToast(`請先選擇擔當${state.config.labels.roleSales}人員`, true); return; }
 
       const locInp = $('fieldLocation');
       const loc = locInp ? locInp.value.trim() : '';
@@ -2429,8 +2361,8 @@ function doPost(e) {
         note: noteInp ? noteInp.value.trim() : ''
       };
 
-      db.fields.push(item);
-      saveDB();
+      state.fields.push(item);
+      saveState();
 
       sendWebhook('無邀約外展DM', rep, loc, `${item.qty}份/附${item.photos.length}張照`, ui.fieldType, item.photos, { ...item, photos: [] });
 
@@ -2443,15 +2375,7 @@ function doPost(e) {
       window.scrollTo(0, 0);
     }
 
-    // ==================== 單元二：上週追蹤 (業務嚴格資料隔離) ====================
-    function onT2RepChange(val) {
-      db.config.system.lastRep = val;
-      saveDB();
-      const s1 = $('t1RepSelect');
-      if (s1) s1.value = val;
-      renderTrackList();
-    }
-
+    // ==================== 8. 單元二：上週追蹤 ====================
     function setTrackStatus(status) {
       ui.trackStatus = status;
       const bO = $('btnTrackOngoing'), bL = $('btnTrackLost'), bW = $('btnTrackWon');
@@ -2460,86 +2384,69 @@ function doPost(e) {
       if (bL) bL.className = 'seg-btn' + (status === 'lost' ? ' active-red' : '');
       if (bW) bW.className = 'seg-btn' + (status === 'won' ? ' active-green' : '');
 
-      if (pO) { if (status === 'ongoing') pO.classList.remove('hidden'); else pO.classList.add('hidden'); }
-      if (pL) { if (status === 'lost') pL.classList.remove('hidden'); else pL.classList.add('hidden'); }
-      if (pW) { if (status === 'won') pW.classList.remove('hidden'); else pW.classList.add('hidden'); }
+      if (pO) pO.classList.toggle('hidden', status !== 'ongoing');
+      if (pL) pL.classList.toggle('hidden', status !== 'lost');
+      if (pW) pW.classList.toggle('hidden', status !== 'won');
     }
 
     function renderTab2() {
-      const activeReps = getActiveNames(db.config.people.reps);
+      const activeStaff = getActiveNames(state.config.staff);
       const repSel = $('t2RepSelect');
       if (repSel) {
-        repSel.innerHTML = activeReps.map(name => `<option value="${esc(name)}" ${name === db.config.system.lastRep ? 'selected' : ''}>${esc(name)}</option>`).join('');
+        repSel.innerHTML = activeStaff.map(name => `<option value="${esc(name)}" ${name === state.config.lastRep ? 'selected' : ''}>${esc(name)}</option>`).join('');
       }
 
-      const activeCars = getActiveNames(db.config.options.carModels);
+      const activeCars = getActiveNames(state.config.options.carModels);
       const carSel = $('t2CarSelect');
       if (carSel) {
         carSel.innerHTML = activeCars.map(car => `<option value="${esc(car)}">${esc(car)}</option>`).join('');
       }
 
-      // 未成交原因（動態讀取）
-      const activeUnclosed = getActiveNames(db.config.options.unclosedReasons);
+      const activeUnclosed = getActiveNames(state.config.options.unclosedReasons);
       ui.ongoingReasons = ui.ongoingReasons.filter(r => activeUnclosed.includes(r));
       setHtml('ongoingReasonGrid', activeUnclosed.map(r => {
         const isSel = ui.ongoingReasons.includes(r);
-        return `<button type="button" class="chip ${isSel ? 'selected-amber' : ''}" onclick="toggleOngoingReason('${esc(r)}')">${isSel ? '✓ ' : '+ '}${esc(r)}</button>`;
+        return `<button type="button" class="chip ${isSel ? 'selected-amber' : ''}" data-action="toggle-ongoing-reason" data-val="${esc(r)}">${isSel ? '✓ ' : '+ '}${esc(r)}</button>`;
       }).join(''));
 
-      // 預估成交時間（動態讀取）
-      const activeEst = getActiveNames(db.config.options.estTimeframes);
+      const activeEst = getActiveNames(state.config.options.estTimeframes);
       if (!activeEst.includes(ui.estTime)) ui.estTime = activeEst[0] || '';
       setHtml('estTimeGrid', activeEst.map(t => `
-        <button type="button" class="chip ${ui.estTime === t ? 'selected' : ''}" onclick="ui.estTime='${esc(t)}';renderTab2()">${esc(t)}</button>
+        <button type="button" class="chip ${ui.estTime === t ? 'selected' : ''}" data-action="set-est-time" data-val="${esc(t)}">${esc(t)}</button>
       `).join(''));
 
-      // 敗戰原因（動態讀取）
-      const activeLoss = getActiveNames(db.config.options.lossReasons);
+      const activeLoss = getActiveNames(state.config.options.lossReasons);
       ui.lostReasons = ui.lostReasons.filter(r => activeLoss.includes(r));
       setHtml('lostReasonGrid', activeLoss.map(r => {
         const isSel = ui.lostReasons.includes(r);
-        return `<button type="button" class="chip ${isSel ? 'selected-red' : ''}" onclick="toggleLostReason('${esc(r)}')">${isSel ? '✓ ' : '+ '}${esc(r)}</button>`;
+        return `<button type="button" class="chip ${isSel ? 'selected-red' : ''}" data-action="toggle-lost-reason" data-val="${esc(r)}">${isSel ? '✓ ' : '+ '}${esc(r)}</button>`;
       }).join(''));
 
       const mgrFilterWrap = $('t2ManagerFilterWrap');
       const mgrFilterSel = $('t2ManagerRepFilter');
       const privacyNote = $('t2PrivacyNote');
-      const roleSales = db.config.units.roleSales;
+      const roleSales = state.config.labels.roleSales;
       if (ui.isManager) {
         if (mgrFilterWrap) mgrFilterWrap.classList.remove('hidden');
         if (privacyNote) privacyNote.classList.add('hidden');
         if (mgrFilterSel) {
           const prevVal = mgrFilterSel.value || 'ALL';
           mgrFilterSel.innerHTML = `<option value="ALL">👑 顯示全部${esc(roleSales)}追蹤紀錄</option>` +
-            db.config.people.reps.map(r => `<option value="${esc(r.name)}" ${prevVal === r.name ? 'selected' : ''}>個別${esc(roleSales)}：${esc(r.name)}</option>`).join('');
+            state.config.staff.map(r => `<option value="${esc(r.name)}" ${prevVal === r.name ? 'selected' : ''}>個別${esc(roleSales)}：${esc(r.name)}</option>`).join('');
         }
         setText('t2ListHeader', `全體${roleSales}追蹤清單`);
       } else {
         if (mgrFilterWrap) mgrFilterWrap.classList.add('hidden');
         if (privacyNote) privacyNote.classList.remove('hidden');
-        setText('t2ListHeader', `個人歷史追蹤清單（${db.config.system.lastRep || '未選'}）`);
+        setText('t2ListHeader', `個人歷史追蹤清單（${state.config.lastRep || '未選'}）`);
       }
 
       renderTrackList();
     }
 
-    function toggleOngoingReason(reason) {
-      const idx = ui.ongoingReasons.indexOf(reason);
-      if (idx > -1) ui.ongoingReasons.splice(idx, 1);
-      else ui.ongoingReasons.push(reason);
-      renderTab2();
-    }
-
-    function toggleLostReason(reason) {
-      const idx = ui.lostReasons.indexOf(reason);
-      if (idx > -1) ui.lostReasons.splice(idx, 1);
-      else ui.lostReasons.push(reason);
-      renderTab2();
-    }
-
     function submitTracking() {
       const repSel = $('t2RepSelect');
-      const rep = repSel ? repSel.value : db.config.system.lastRep;
+      const rep = repSel ? repSel.value : state.config.lastRep;
       const custInp = $('t2CustName');
       const custName = custInp ? custInp.value.trim() : '';
       const carSel = $('t2CarSelect');
@@ -2548,7 +2455,7 @@ function doPost(e) {
       const contactInfo = contactInp ? contactInp.value.trim() : '';
 
       if (!rep || !custName) {
-        showToast(`請選擇${db.config.units.roleSales}並填寫客戶姓名 / 稱謂`, true);
+        showToast(`請選擇${state.config.labels.roleSales}並填寫客戶姓名 / 稱謂`, true);
         return;
       }
 
@@ -2587,8 +2494,8 @@ function doPost(e) {
         wonNote: wonNoteInp ? wonNoteInp.value.trim() : ''
       };
 
-      db.tracks.unshift(record);
-      saveDB();
+      state.tracks.unshift(record);
+      saveState();
 
       const statusTxt = record.status === 'ongoing' ? '持續追蹤中' : (record.status === 'lost' ? '已戰敗流失' : '賀成交');
       sendWebhook('上週追蹤', rep, custName, contactInfo, `${car} (${statusTxt})`, [], record);
@@ -2608,15 +2515,15 @@ function doPost(e) {
     }
 
     function renderTrackList() {
-      const curRep = db.config.system.lastRep;
+      const curRep = state.config.lastRep;
       let list = [];
 
       if (ui.isManager) {
         const filterEl = $('t2ManagerRepFilter');
         const filterVal = filterEl ? filterEl.value : 'ALL';
-        list = filterVal === 'ALL' ? db.tracks : db.tracks.filter(t => t.rep === filterVal);
+        list = filterVal === 'ALL' ? state.tracks : state.tracks.filter(t => t.rep === filterVal);
       } else {
-        list = db.tracks.filter(t => t.rep === curRep);
+        list = state.tracks.filter(t => t.rep === curRep);
       }
 
       setText('t2CountBadge', `${list.length} 筆`);
@@ -2626,7 +2533,7 @@ function doPost(e) {
         return;
       }
 
-      const roleSales = db.config.units.roleSales;
+      const roleSales = state.config.labels.roleSales;
       setHtml('trackRecordList', list.map(t => {
         let statusBadge = '';
         let bodyHtml = '';
@@ -2652,8 +2559,8 @@ function doPost(e) {
                 <span class="badge badge-dark">${esc(t.car)}</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
-                ${t.status === 'ongoing' ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;" onclick="quickMarkWon('${t.id}')">轉成交</button>` : ''}
-                <button type="button" class="btn btn-danger-soft btn-sm" style="padding:4px 8px;" onclick="deleteTrack('${t.id}')">刪除</button>
+                ${t.status === 'ongoing' ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;" data-action="mark-won" data-id="${esc(t.id)}">轉成交</button>` : ''}
+                <button type="button" class="btn btn-danger-soft btn-sm" style="padding:4px 8px;" data-action="delete-track" data-id="${esc(t.id)}">刪除</button>
               </div>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
@@ -2671,26 +2578,9 @@ function doPost(e) {
       }).join(''));
     }
 
-    function quickMarkWon(id) {
-      const item = db.tracks.find(t => t.id === id);
-      if (item) {
-        item.status = 'won';
-        saveDB();
-        renderTrackList();
-        showToast(`🎉 恭喜！「${item.custName}」已標記為賀成交！`);
-      }
-    }
-
-    function deleteTrack(id) {
-      db.tracks = db.tracks.filter(t => t.id !== id);
-      saveDB();
-      renderTrackList();
-      showToast('已刪除該筆追蹤紀錄');
-    }
-
     function openImportModal() {
-      const curRep = db.config.system.lastRep;
-      const scoped = ui.isManager ? db.appts : db.appts.filter(a => a.rep === curRep);
+      const curRep = state.config.lastRep;
+      const scoped = ui.isManager ? state.appts : state.appts.filter(a => a.rep === curRep);
 
       if (scoped.length === 0) {
         setHtml('importListBody', `<div style="text-align:center; padding:24px; color:#94a3b8; font-size:13px;">尚無可帶入的個人歷史邀約紀錄</div>`);
@@ -2698,7 +2588,7 @@ function doPost(e) {
         setHtml('importListBody', scoped.slice().reverse().map(a => {
           const contactLabel = a.isMessagingApp ? '💬 通訊軟體' : (a.phone || '無電話');
           return `
-            <div class="record-card" style="cursor:pointer; display:flex; align-items:center; justify-content:space-between;" onclick="applyImportAppt('${a.id}')">
+            <div class="record-card" style="cursor:pointer; display:flex; align-items:center; justify-content:space-between;" data-action="apply-import" data-id="${esc(a.id)}">
               <div>
                 <div style="font-size:14px; font-weight:900;">${esc(a.custName)} <span style="color:var(--primary); font-size:12px;">(${esc(a.rep)})</span></div>
                 <div style="font-size:12px; color:#475569; margin-top:2px;">${esc(contactLabel)} · ${(a.cars || []).join('/')} · ${a.dayName} ${a.dateMmdd}</div>
@@ -2712,54 +2602,28 @@ function doPost(e) {
       if (modal) modal.classList.remove('hidden');
     }
 
-    function closeImportModal() {
-      const modal = $('importModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function applyImportAppt(id) {
-      const a = db.appts.find(x => x.id === id);
-      if (a) {
-        db.config.system.lastRep = a.rep;
-        const rSel = $('t2RepSelect');
-        if (rSel) rSel.value = a.rep;
-        const cInp = $('t2CustName');
-        if (cInp) cInp.value = a.custName;
-        const contactInp = $('t2ContactInfo');
-        if (contactInp) {
-          contactInp.value = a.isMessagingApp ? '通訊軟體' : (a.phone || '');
-        }
-        const carSel = $('t2CarSelect');
-        if (carSel && a.cars && a.cars[0]) carSel.value = a.cars[0];
-        setTrackStatus('ongoing');
-        renderTrackList();
-        showToast(`已帶入「${a.custName}」資料`);
-      }
-      closeImportModal();
-    }
-
-    // ==================== 單元三：戰情總覽 (僅主管模式) ====================
+    // ==================== 9. 單元三：戰情總覽 (僅主管模式) ====================
     function renderTab3() {
       if (!ui.isManager) return;
 
       const days = ui.weekDates[ui.weekOffset];
       const dateSet = days.map(d => d.iso);
 
-      const appts = db.appts.filter(a => dateSet.includes(a.dateIso));
-      const fields = db.fields.filter(f => dateSet.includes(f.dateIso));
+      const appts = state.appts.filter(a => dateSet.includes(a.dateIso));
+      const fields = state.fields.filter(f => dateSet.includes(f.dateIso));
 
       const dFri = appts.filter(a => a.dateIso === days[0].iso).length;
       const dSat = appts.filter(a => a.dateIso === days[1].iso).length;
       const dSun = appts.filter(a => a.dateIso === days[2].iso).length;
 
       const tdTotal = appts.filter(a => a.testDrive).length;
-      const topConfName = (db.config.options.confidenceLevels[0] && db.config.options.confidenceLevels[0].name) || 'A級';
+      const topConfName = (state.config.options.confidenceLevels[0] && state.config.options.confidenceLevels[0].name) || 'A級';
       const levelACnt = appts.filter(a => a.conf === topConfName || String(a.conf).startsWith('A')).length;
       const photoTotal = fields.reduce((sum, f) => sum + ((f.photos && f.photos.length) || 0), 0);
 
-      const tOngoing = db.tracks.filter(t => t.status === 'ongoing').length;
-      const tLost = db.tracks.filter(t => t.status === 'lost').length;
-      const tWon = db.tracks.filter(t => t.status === 'won').length;
+      const tOngoing = state.tracks.filter(t => t.status === 'ongoing').length;
+      const tLost = state.tracks.filter(t => t.status === 'lost').length;
+      const tWon = state.tracks.filter(t => t.status === 'won').length;
 
       setText('kpiTotalAppt', appts.length);
       setText('kpiDaySplit', `五:${dFri} / 六:${dSat} / 日:${dSun}`);
@@ -2767,10 +2631,9 @@ function doPost(e) {
       setText('kpiLevelASplit', `🔥 ${topConfName}：${levelACnt} 組`);
       setText('kpiTotalField', fields.length);
       setText('kpiTotalPhotos', `📷 現場佐證：${photoTotal} 張`);
-      setText('kpiTrackTotal', db.tracks.length);
+      setText('kpiTrackTotal', state.tracks.length);
       setText('kpiTrackSplit', `追蹤:${tOngoing} / 戰敗:${tLost} / 成交:${tWon}`);
 
-      // 試乘調度彙整
       const tdMap = {};
       appts.filter(a => a.testDrive).forEach(a => {
         const model = a.testDriveModel || (a.cars && a.cars[0]) || '未指定';
@@ -2782,7 +2645,6 @@ function doPost(e) {
         : tdKeys.map(k => `<span class="badge badge-green" style="font-size:13px; padding:6px 10px;">🚗 ${esc(k)} × ${tdMap[k]} 組</span>`).join('')
       );
 
-      // 1. 週末邀約客戶總表
       setText('t3ApptBadge', `${appts.length} 組`);
       if (appts.length === 0) {
         setHtml('t3ApptDetailList', `<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">尚無邀約名單</div>`);
@@ -2803,14 +2665,13 @@ function doPost(e) {
         `).join(''));
       }
 
-      // 2. 外展 / DM 執行明細與現場照片
       setText('t3FieldBadge', `${fields.length} 場`);
       if (fields.length === 0) {
         setHtml('t3FieldDetailList', `<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">尚無外展 / DM 紀錄</div>`);
       } else {
         setHtml('t3FieldDetailList', fields.map(f => {
           const thumbs = (f.photos || []).map((src, idx) =>
-            `<img src="${src}" alt="現場照${idx + 1}" style="width:52px; height:52px; border-radius:8px; object-fit:cover; border:1px solid #cbd5e1; cursor:pointer;" onclick="openLightbox('${src}', '${esc(f.rep)} - ${esc(f.location)} (#${idx + 1})')" />`
+            `<img src="${src}" alt="現場照${idx + 1}" style="width:52px; height:52px; border-radius:8px; object-fit:cover; border:1px solid #cbd5e1; cursor:pointer;" data-action="open-lightbox" data-src="${src}" data-title="${esc(f.rep)} - ${esc(f.location)} (#${idx + 1})" />`
           ).join('');
           return `
             <div class="record-card" style="margin-bottom:8px; background:#fffbeb; border-color:#fde68a;">
@@ -2826,12 +2687,11 @@ function doPost(e) {
         }).join(''));
       }
 
-      // 3. 上週客戶追蹤彙整
-      setText('t3TrackBadge', `${db.tracks.length} 筆`);
-      if (db.tracks.length === 0) {
+      setText('t3TrackBadge', `${state.tracks.length} 筆`);
+      if (state.tracks.length === 0) {
         setHtml('t3TrackDetailList', `<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">尚無追蹤紀錄</div>`);
       } else {
-        setHtml('t3TrackDetailList', db.tracks.map(t => {
+        setHtml('t3TrackDetailList', state.tracks.map(t => {
           const stTxt = t.status === 'ongoing' ? `⏳ 追蹤中(${t.estTime})` : (t.status === 'lost' ? '❌ 已戰敗' : '🎉 賀成交');
           const reasonTxt = t.status === 'ongoing' ? (t.ongoingReasons || []).join('、') : (t.status === 'lost' ? (t.lostReasons || []).join('、') : t.wonNote);
           return `
@@ -2846,7 +2706,6 @@ function doPost(e) {
         }).join(''));
       }
 
-      // 生成 LINE 群組戰報（動態套用自訂單元名稱）
       const reportBox = $('lineReportBox');
       if (reportBox) {
         reportBox.value = generateLineText(days, appts, fields, tdMap);
@@ -2854,17 +2713,17 @@ function doPost(e) {
     }
 
     function generateLineText(days, appts, fields, tdMap) {
-      const u = db.config.units;
+      const L = state.config.labels;
       const label = ui.weekOffset === 0 ? '本週末' : '下週末';
       const tdTotal = appts.filter(a => a.testDrive).length;
-      const topConfName = (db.config.options.confidenceLevels[0] && db.config.options.confidenceLevels[0].name) || 'A級';
+      const topConfName = (state.config.options.confidenceLevels[0] && state.config.options.confidenceLevels[0].name) || 'A級';
       const levelACnt = appts.filter(a => a.conf === topConfName || String(a.conf).startsWith('A')).length;
 
       let lines = [];
-      lines.push(`📊【${u.appTitle} - ${label}戰報】`);
+      lines.push(`📊【${L.appTitle} - ${label}戰報】`);
       lines.push(`📅 週期：${days[0].mmdd}(五) ～ ${days[2].mmdd}(日)`);
       lines.push(`📈 總邀約：${appts.length} 組（🔥${topConfName} ${levelACnt} 組｜🚗試乘 ${tdTotal} 組）`);
-      lines.push(`🚩 ${u.modeOutreach}：${fields.length} 場`);
+      lines.push(`🚩 ${L.modeOutreach}：${fields.length} 場`);
       lines.push(`━━━━━━━━━━━━━━`);
 
       days.forEach(d => {
@@ -2884,7 +2743,7 @@ function doPost(e) {
       const tdSummary = Object.keys(tdMap).map(k => `${k}×${tdMap[k]}`).join('、');
       lines.push(`\n🚗【試乘調度需求】${tdSummary || '無'}`);
 
-      lines.push(`\n🚩【${u.secOutreach}】`);
+      lines.push(`\n🚩【${L.secOutreach}】`);
       if (fields.length === 0) {
         lines.push(`  (無登錄)`);
       } else {
@@ -2893,15 +2752,15 @@ function doPost(e) {
         });
       }
 
-      if (db.tracks.length > 0) {
-        const ongoing = db.tracks.filter(t => t.status === 'ongoing').length;
-        const lost = db.tracks.filter(t => t.status === 'lost').length;
-        const won = db.tracks.filter(t => t.status === 'won').length;
-        lines.push(`\n📋【${u.tabTrack}進度】追蹤中 ${ongoing} 件 / 戰敗 ${lost} 件 / 賀成交 ${won} 件`);
+      if (state.tracks.length > 0) {
+        const ongoing = state.tracks.filter(t => t.status === 'ongoing').length;
+        const lost = state.tracks.filter(t => t.status === 'lost').length;
+        const won = state.tracks.filter(t => t.status === 'won').length;
+        lines.push(`\n📋【${L.tabTrack}進度】追蹤中 ${ongoing} 件 / 戰敗 ${lost} 件 / 賀成交 ${won} 件`);
       }
 
       lines.push(`\n━━━━━━━━━━━━━━`);
-      lines.push(`請各位${u.roleSales}同仁全力衝刺，預祝週末成交長紅！💪`);
+      lines.push(`請各位${L.roleSales}同仁全力衝刺，預祝週末成交長紅！💪`);
       return lines.join('\n');
     }
 
@@ -2919,15 +2778,15 @@ function doPost(e) {
     }
 
     function exportCsv() {
-      const u = db.config.units;
+      const L = state.config.labels;
       const days = ui.weekDates[ui.weekOffset];
       const dateSet = days.map(d => d.iso);
-      const appts = db.appts.filter(a => dateSet.includes(a.dateIso));
-      const fields = db.fields.filter(f => dateSet.includes(f.dateIso));
+      const appts = state.appts.filter(a => dateSet.includes(a.dateIso));
+      const fields = state.fields.filter(f => dateSet.includes(f.dateIso));
 
-      const headers = ['回報類型', '日期', '星期', '時段', `${u.roleSales}人員`, '客戶/地點', '聯繫方式', '品項/活動', '試乘/份數', '把握度/照片數', '備註'];
+      const headers = ['回報類型', '日期', '星期', '時段', `${L.roleSales}人員`, '客戶/地點', '聯繫方式', '品項/活動', '試乘/份數', '把握度/照片數', '備註'];
       const rows = appts.map(a => [
-        u.modeAppointment, a.dateIso, a.dayName, a.slot, a.rep, a.custName,
+        L.modeAppointment, a.dateIso, a.dayName, a.slot, a.rep, a.custName,
         a.isMessagingApp ? '通訊軟體' : a.phone,
         (a.cars || []).join('/'),
         a.testDrive ? `試乘(${a.testDriveModel || ''})` : '賞車',
@@ -2935,7 +2794,7 @@ function doPost(e) {
       ]);
       fields.forEach(f => {
         rows.push([
-          u.modeOutreach, f.dateIso, f.dayName, '全天', f.rep, f.location,
+          L.modeOutreach, f.dateIso, f.dayName, '全天', f.rep, f.location,
           '-', f.type, `${f.qty}份`, `照片${(f.photos || []).length}/5張`, f.note || ''
         ]);
       });
@@ -2949,7 +2808,7 @@ function doPost(e) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${u.appTitle}_${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}.csv`;
+        a.download = `${L.appTitle}_${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2961,7 +2820,7 @@ function doPost(e) {
     }
 
     function sendWebhook(type, rep, target, contact, modelOrActivity, photos, detail) {
-      const url = db.config.system.gasWebhook || DEFAULT_GAS_URL;
+      const url = state.config.gasUrl || DEFAULT_GAS_URL;
       if (!url) return;
       try {
         fetch(url, {
@@ -2973,15 +2832,192 @@ function doPost(e) {
       } catch (e) {}
     }
 
+    function syncAllToGoogleSheet() {
+      const days = ui.weekDates[ui.weekOffset];
+      const dateSet = days.map(d => d.iso);
+      const appts = state.appts.filter(a => dateSet.includes(a.dateIso));
+      const fields = state.fields.filter(f => dateSet.includes(f.dateIso));
+
+      if (appts.length === 0 && fields.length === 0 && state.tracks.length === 0) {
+        showToast('目前無本週期紀錄可同步', true);
+        return;
+      }
+
+      appts.forEach(a => {
+        const contactStr = a.isMessagingApp ? '通訊軟體' : a.phone;
+        sendWebhook('有邀約客戶(批次)', a.rep, a.custName, contactStr, `${(a.cars || []).join('/')}${a.testDriveModel ? `(試乘:${a.testDriveModel})` : ''}`, [], a);
+      });
+      fields.forEach(f => {
+        sendWebhook('無邀約外展DM(批次)', f.rep, f.location, `${f.qty}份/附${(f.photos || []).length}張照`, f.type, f.photos || [], { ...f, photos: [] });
+      });
+
+      showToast(`☁️ 已送出 ${appts.length + fields.length} 筆資料至 Google 試算表！`);
+    }
+
+    // ==================== 10. 單元四：後台管理 (全事件委派與注音輸入法穩定架構) ====================
+    function setAdminTab(tabKey) {
+      try {
+        const validTabs = ['staff', 'items', 'labels', 'system'];
+        if (!validTabs.includes(tabKey)) tabKey = 'staff';
+        ui.adminTab = tabKey;
+
+        const mapIdx = { staff: 1, items: 2, labels: 3, system: 4 };
+        validTabs.forEach(k => {
+          const btn = $('adminSubBtn' + mapIdx[k]);
+          const panel = $('adminSub_' + k);
+          if (btn) btn.className = 'seg-btn' + (k === tabKey ? ' active' : '');
+          if (panel) panel.classList.toggle('hidden', k !== tabKey);
+        });
+
+        renderTab4();
+      } catch (e) {
+        showErrorBoundary(e);
+      }
+    }
+
+    function renderTab4() {
+      if (!ui.isManager) return;
+      try {
+        const validTabs = ['staff', 'items', 'labels', 'system'];
+        if (!validTabs.includes(ui.adminTab)) ui.adminTab = 'staff';
+
+        const mapIdx = { staff: 1, items: 2, labels: 3, system: 4 };
+        validTabs.forEach(k => {
+          const btn = $('adminSubBtn' + mapIdx[k]);
+          const panel = $('adminSub_' + k);
+          if (btn) btn.className = 'seg-btn' + (k === ui.adminTab ? ' active' : '');
+          if (panel) panel.classList.toggle('hidden', k !== ui.adminTab);
+        });
+
+        if (ui.adminTab === 'staff') {
+          renderStaffAdmin();
+        } else if (ui.adminTab === 'items') {
+          renderItemsAdmin();
+        } else if (ui.adminTab === 'labels') {
+          renderLabelsAdmin();
+        } else if (ui.adminTab === 'system') {
+          const pInp = $('adminPassInput');
+          if (pInp) pInp.value = state.config.adminPin || '1234';
+          const gInp = $('adminGasInput');
+          if (gInp) gInp.value = state.config.gasUrl || DEFAULT_GAS_URL;
+        }
+      } catch (e) {
+        showErrorBoundary(e);
+      }
+    }
+
+    // --- 子分頁 1：人員名稱與稱謂 ---
+    function renderStaffAdmin() {
+      const staffList = Array.isArray(state.config.staff) ? state.config.staff : [];
+      setHtml('adminStaffList', staffList.map((item, idx) => `
+        <div class="admin-row">
+          <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+            <button type="button" class="badge ${item.active ? 'badge-green' : 'badge-red'}" style="border:none; cursor:pointer; min-height:36px; flex-shrink:0;" data-action="toggle-staff" data-id="${esc(item.id)}">
+              ${item.active ? '啟用' : '停用'}
+            </button>
+            <input type="text" class="inline-input" value="${esc(item.name)}" data-edit-group="staff" data-id="${esc(item.id)}" />
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-staff" data-idx="${idx}" data-dir="-1">▲</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-staff" data-idx="${idx}" data-dir="1">▼</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-staff" data-id="${esc(item.id)}">✕</button>
+          </div>
+        </div>
+      `).join(''));
+
+      const salList = Array.isArray(state.config.salutations) ? state.config.salutations : [];
+      setHtml('adminSalutationList', salList.map((item, idx) => `
+        <div class="admin-row">
+          <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+            <button type="button" class="badge ${item.active ? 'badge-green' : 'badge-red'}" style="border:none; cursor:pointer; min-height:36px; flex-shrink:0;" data-action="toggle-salutation" data-id="${esc(item.id)}">
+              ${item.active ? '啟用' : '停用'}
+            </button>
+            <input type="text" class="inline-input" value="${esc(item.name)}" data-edit-group="salutations" data-id="${esc(item.id)}" />
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-salutation" data-idx="${idx}" data-dir="-1">▲</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-salutation" data-idx="${idx}" data-dir="1">▼</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-salutation" data-id="${esc(item.id)}">✕</button>
+          </div>
+        </div>
+      `).join(''));
+    }
+
+    // --- 子分頁 2：品項選項 (7 大分類) ---
+    function renderItemsAdmin() {
+      const sel = $('adminOptionCatSelect');
+      if (sel) {
+        sel.innerHTML = OPTION_CATEGORIES.map(c =>
+          `<option value="${c.key}" ${c.key === ui.adminOptionCat ? 'selected' : ''}>${c.label}</option>`
+        ).join('');
+      }
+
+      setHtml('adminOptionCatPills', OPTION_CATEGORIES.map(c => `
+        <button type="button" class="chip ${c.key === ui.adminOptionCat ? 'selected-blue' : ''}" style="white-space:nowrap; min-height:38px; padding:6px 12px; font-size:12px;" data-action="select-opt-cat" data-cat="${c.key}">${c.label}</button>
+      `).join(''));
+
+      const list = (state.config.options && Array.isArray(state.config.options[ui.adminOptionCat]))
+        ? state.config.options[ui.adminOptionCat]
+        : [];
+
+      setHtml('adminOptionItemList', list.map((item, idx) => `
+        <div class="admin-row">
+          <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+            <button type="button" class="badge ${item.active ? 'badge-green' : 'badge-red'}" style="border:none; cursor:pointer; min-height:36px; flex-shrink:0;" data-action="toggle-option" data-id="${esc(item.id)}">
+              ${item.active ? '啟用' : '停用'}
+            </button>
+            <input type="text" class="inline-input" value="${esc(item.name)}" data-edit-group="option" data-id="${esc(item.id)}" />
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-option" data-idx="${idx}" data-dir="-1">▲</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="move-option" data-idx="${idx}" data-dir="1">▼</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-option" data-id="${esc(item.id)}">✕</button>
+          </div>
+        </div>
+      `).join(''));
+    }
+
+    // --- 子分頁 3：單元與系統名稱 ---
+    function renderLabelsAdmin() {
+      const L = state.config.labels || DEFAULT_LABELS;
+      Object.keys(DEFAULT_LABELS).forEach(k => {
+        const inp = $('lblInput_' + k);
+        if (inp) inp.value = L[k] || DEFAULT_LABELS[k];
+      });
+    }
+
+    function saveLabelsFromInputs() {
+      Object.keys(DEFAULT_LABELS).forEach(k => {
+        const inp = $('lblInput_' + k);
+        if (inp) {
+          const val = inp.value.trim();
+          state.config.labels[k] = val || DEFAULT_LABELS[k];
+        }
+      });
+      saveState();
+      applyLabelsToUI();
+      renderLabelsAdmin();
+      showToast('💾 單元與系統名稱已儲存並套用全站！');
+    }
+
+    function resetLabelsToDefault() {
+      state.config.labels = { ...DEFAULT_LABELS };
+      saveState();
+      applyLabelsToUI();
+      renderLabelsAdmin();
+      showToast('↺ 已恢復所有預設單元名稱');
+    }
+
+    // --- 子分頁 4：系統安全、備份與雲端連線 ---
     function testGasConnection() {
       const inp = $('adminGasInput');
-      const url = (inp && inp.value.trim()) ? inp.value.trim() : (db.config.system.gasWebhook || DEFAULT_GAS_URL);
+      const url = (inp && inp.value.trim()) ? inp.value.trim() : (state.config.gasUrl || DEFAULT_GAS_URL);
       if (!url) {
         showToast('請先輸入 Google Apps Script 網址', true);
         return;
       }
-      db.config.system.gasWebhook = url;
-      saveDB();
+      state.config.gasUrl = url;
+      saveState();
       try {
         fetch(url, {
           method: 'POST',
@@ -2989,7 +3025,7 @@ function doPost(e) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             type: '系統連線測試 (Ping)',
-            rep: db.config.units.roleManager || '主管',
+            rep: state.config.labels.roleManager || '主管',
             target: '連線測試封包',
             contact: '連線正常',
             modelOrActivity: '系統測試',
@@ -3008,214 +3044,10 @@ function doPost(e) {
       }
     }
 
-    // --- 子分頁 1：人物管理 (業務名單 / 客戶稱謂快選) ---
-    function renderPersonList(listKey, containerId) {
-      const list = db.config.people[listKey] || [];
-      setHtml(containerId, list.map((item, idx) => `
-        <div class="admin-row">
-          <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-            <button type="button" class="badge ${item.active ? 'badge-green' : 'badge-red'}" style="border:none; cursor:pointer; min-height:34px; flex-shrink:0;" onclick="togglePersonActive('${listKey}', '${item.id}')">
-              ${item.active ? '啟用' : '停用'}
-            </button>
-            <input type="text" class="inline-input" value="${esc(item.name)}" onchange="renamePersonItem('${listKey}', '${item.id}', this.value)" />
-          </div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="movePersonItem('${listKey}', ${idx}, -1)">▲</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="movePersonItem('${listKey}', ${idx}, 1)">▼</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" onclick="deletePersonItem('${listKey}', '${item.id}')">✕</button>
-          </div>
-        </div>
-      `).join(''));
-    }
-
-    function addPersonItem(listKey, inputId) {
-      const inp = $(inputId);
-      const name = inp ? inp.value.trim() : '';
-      if (!name) { showToast('請輸入名稱', true); return; }
-      db.config.people[listKey].push({ id: listKey + '_' + Date.now(), name, active: true });
-      if (inp) inp.value = '';
-      saveDB();
-      renderTab4();
-      showToast(`✅ 已新增「${name}」`);
-    }
-
-    function renamePersonItem(listKey, id, val) {
-      const name = val.trim();
-      if (!name) { renderTab4(); return; }
-      const item = db.config.people[listKey].find(x => x.id === id);
-      if (item) {
-        item.name = name;
-        saveDB();
-        showToast(`已修改為「${name}」`);
-      }
-    }
-
-    function togglePersonActive(listKey, id) {
-      const item = db.config.people[listKey].find(x => x.id === id);
-      if (item) {
-        item.active = !item.active;
-        saveDB();
-        renderTab4();
-      }
-    }
-
-    function movePersonItem(listKey, idx, dir) {
-      const arr = db.config.people[listKey];
-      const target = idx + dir;
-      if (target < 0 || target >= arr.length) return;
-      const tmp = arr[idx];
-      arr[idx] = arr[target];
-      arr[target] = tmp;
-      saveDB();
-      renderTab4();
-    }
-
-    function deletePersonItem(listKey, id) {
-      const arr = db.config.people[listKey];
-      if (arr.length <= 1) { showToast('請至少保留一筆項目', true); return; }
-      db.config.people[listKey] = arr.filter(x => x.id !== id);
-      saveDB();
-      renderTab4();
-      showToast('已刪除該項目');
-    }
-
-    // --- 子分頁 2：品項與選項管理 (7 大分類) ---
-    function onAdminCatChange(catKey) {
-      ui.adminOptionCat = catKey;
-      renderAdminOptionsSubTab();
-    }
-
-    function renderAdminOptionsSubTab() {
-      const sel = $('adminOptionCatSelect');
-      if (sel) {
-        sel.innerHTML = OPTION_CATEGORIES.map(c =>
-          `<option value="${c.key}" ${c.key === ui.adminOptionCat ? 'selected' : ''}>${c.label}</option>`
-        ).join('');
-      }
-
-      setHtml('adminOptionCatPills', OPTION_CATEGORIES.map(c => `
-        <button type="button" class="chip ${c.key === ui.adminOptionCat ? 'selected-blue' : ''}" style="white-space:nowrap; min-height:38px; padding:6px 12px; font-size:12px;" onclick="onAdminCatChange('${c.key}')">${c.label}</button>
-      `).join(''));
-
-      const list = db.config.options[ui.adminOptionCat] || [];
-      setHtml('adminOptionItemList', list.map((item, idx) => `
-        <div class="admin-row">
-          <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-            <button type="button" class="badge ${item.active ? 'badge-green' : 'badge-red'}" style="border:none; cursor:pointer; min-height:34px; flex-shrink:0;" onclick="toggleOptionActive('${item.id}')">
-              ${item.active ? '啟用' : '停用'}
-            </button>
-            <input type="text" class="inline-input" value="${esc(item.name)}" onchange="renameOptionItem('${item.id}', this.value)" />
-          </div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveOptionItem(${idx}, -1)">▲</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveOptionItem(${idx}, 1)">▼</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteOptionItem('${item.id}')">✕</button>
-          </div>
-        </div>
-      `).join(''));
-    }
-
-    function addOptionItem() {
-      const inp = $('newOptionItemInput');
-      const name = inp ? inp.value.trim() : '';
-      if (!name) { showToast('請輸入品項 / 選項名稱', true); return; }
-      const cat = ui.adminOptionCat;
-      db.config.options[cat].push({ id: cat + '_' + Date.now(), name, active: true });
-      if (inp) inp.value = '';
-      saveDB();
-      renderAdminOptionsSubTab();
-      showToast(`✅ 已新增「${name}」`);
-    }
-
-    function renameOptionItem(id, val) {
-      const name = val.trim();
-      if (!name) { renderAdminOptionsSubTab(); return; }
-      const item = db.config.options[ui.adminOptionCat].find(x => x.id === id);
-      if (item) {
-        item.name = name;
-        saveDB();
-        showToast(`已修改為「${name}」`);
-      }
-    }
-
-    function toggleOptionActive(id) {
-      const item = db.config.options[ui.adminOptionCat].find(x => x.id === id);
-      if (item) {
-        item.active = !item.active;
-        saveDB();
-        renderAdminOptionsSubTab();
-      }
-    }
-
-    function moveOptionItem(idx, dir) {
-      const arr = db.config.options[ui.adminOptionCat];
-      const target = idx + dir;
-      if (target < 0 || target >= arr.length) return;
-      const tmp = arr[idx];
-      arr[idx] = arr[target];
-      arr[target] = tmp;
-      saveDB();
-      renderAdminOptionsSubTab();
-    }
-
-    function deleteOptionItem(id) {
-      const arr = db.config.options[ui.adminOptionCat];
-      if (arr.length <= 1) { showToast('每個分類請至少保留一項選項', true); return; }
-      db.config.options[ui.adminOptionCat] = arr.filter(x => x.id !== id);
-      saveDB();
-      renderAdminOptionsSubTab();
-      showToast('已刪除該選項');
-    }
-
-    // --- 子分頁 3：單元與系統名稱自訂 ---
-    function renderAdminUnitNamesSubTab() {
-      const u = db.config.units;
-      Object.keys(DEFAULT_UNIT_NAMES).forEach(k => {
-        const inp = $('u_' + k);
-        if (inp) inp.value = u[k] || DEFAULT_UNIT_NAMES[k];
-      });
-    }
-
-    function saveUnitNames() {
-      Object.keys(DEFAULT_UNIT_NAMES).forEach(k => {
-        const inp = $('u_' + k);
-        if (inp) {
-          const val = inp.value.trim();
-          db.config.units[k] = val || DEFAULT_UNIT_NAMES[k];
-        }
-      });
-      saveDB();
-      applyUnitNamesToUI();
-      renderTab4();
-      showToast('💾 單元與系統名稱已儲存並套用全站！');
-    }
-
-    function resetUnitNames() {
-      db.config.units = { ...DEFAULT_UNIT_NAMES };
-      saveDB();
-      applyUnitNamesToUI();
-      renderAdminUnitNamesSubTab();
-      showToast('↺ 已恢復所有預設單元名稱');
-    }
-
-    // --- 子分頁 4：密碼、備份碼、雲端與重置 ---
-    function updateManagerPass() {
-      const inp = $('adminPassInput');
-      const val = inp ? inp.value.trim() : '';
-      if (!val) { showToast('密碼不可為空', true); return; }
-      db.config.system.managerPass = val;
-      saveDB();
-      showToast('✅ 主管密碼已更新');
-    }
-
     function exportConfigBackup() {
       const box = $('configBackupBox');
       if (!box) return;
-      const backupObj = {
-        exportedAt: new Date().toISOString(),
-        config: db.config
-      };
-      const jsonStr = JSON.stringify(backupObj);
+      const jsonStr = JSON.stringify({ exportedAt: new Date().toISOString(), config: state.config });
       box.value = jsonStr;
       box.select();
       box.setSelectionRange(0, 999999);
@@ -3237,18 +3069,15 @@ function doPost(e) {
       try {
         const parsed = JSON.parse(raw);
         const incomingCfg = parsed.config ? parsed.config : parsed;
-        if (!incomingCfg.people || !incomingCfg.options || !incomingCfg.units) {
-          throw new Error('格式不符');
-        }
-        const tempSave = {
+        if (!incomingCfg || typeof incomingCfg !== 'object') throw new Error('Invalid');
+        SafeStorage.set(STORE_KEY, JSON.stringify({
           config: incomingCfg,
-          appts: db.appts,
-          fields: db.fields,
-          tracks: db.tracks
-        };
-        SafeStorage.set(STORE_KEY, JSON.stringify(tempSave));
-        loadAndMigrateDB();
-        applyUnitNamesToUI();
+          appts: state.appts,
+          fields: state.fields,
+          tracks: state.tracks
+        }));
+        loadAndMigrateState();
+        applyLabelsToUI();
         renderAll();
         showToast('📥 已成功匯入並套用後台設定！');
       } catch (e) {
@@ -3256,47 +3085,19 @@ function doPost(e) {
       }
     }
 
-    function saveGasWebhook() {
-      const inp = $('adminGasInput');
-      const val = inp ? inp.value.trim() : '';
-      db.config.system.gasWebhook = val || DEFAULT_GAS_URL;
-      if (inp && !val) inp.value = DEFAULT_GAS_URL;
-      saveDB();
-      showToast('✅ 已儲存 Google Webhook 網址');
-    }
-
-    function toggleGasCode() {
-      const box = $('gasCodeBox');
-      if (box) box.classList.toggle('hidden');
-    }
-
-    function copyGasExample() {
-      const pre = $('gasCodePre');
-      if (!pre) return;
-      const ta = document.createElement('textarea');
-      ta.value = pre.textContent;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('📋 已複製 GAS 範本程式');
-      } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
     function loadDemoData() {
       const w0 = ui.weekDates[0];
-      const reps = getActiveNames(db.config.people.reps);
-      const cars = getActiveNames(db.config.options.carModels);
-      const confs = getActiveNames(db.config.options.confidenceLevels);
-      const outreach = getActiveNames(db.config.options.outreachTypes);
+      const staff = getActiveNames(state.config.staff);
+      const cars = getActiveNames(state.config.options.carModels);
+      const confs = getActiveNames(state.config.options.confidenceLevels);
+      const outreach = getActiveNames(state.config.options.outreachTypes);
 
-      const r1 = reps[0] || '王小明';
-      const r2 = reps[1] || r1;
+      const r1 = staff[0] || '王小明';
+      const r2 = staff[1] || r1;
       const c1 = cars[0] || 'SWIFT';
       const c2 = cars[1] || c1;
 
-      db.appts.push(
+      state.appts.push(
         {
           id: 'demo_a1_' + Date.now(),
           rep: r1,
@@ -3333,7 +3134,7 @@ function doPost(e) {
         }
       );
 
-      db.fields.push({
+      state.fields.push({
         id: 'demo_f1_' + Date.now(),
         rep: r1,
         dateIso: w0[1].iso,
@@ -3346,7 +3147,7 @@ function doPost(e) {
         note: '家庭客群多，已取得 4 組潛客留資'
       });
 
-      db.tracks.unshift({
+      state.tracks.unshift({
         id: 'demo_t1_' + Date.now(),
         rep: r1,
         custName: '陳先生',
@@ -3362,33 +3163,12 @@ function doPost(e) {
         wonNote: ''
       });
 
-      saveDB();
+      saveState();
       renderAll();
       showToast('✅ 已載入測試範例資料');
     }
 
-    function clearAllRecords() {
-      db.appts = [];
-      db.fields = [];
-      db.tracks = [];
-      saveDB();
-      renderAll();
-      showToast('🧹 已清空所有回報與追蹤紀錄');
-    }
-
-    function factoryResetAll() {
-      SafeStorage.remove(STORE_KEY);
-      db = {
-        config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
-        appts: [],
-        fields: [],
-        tracks: []
-      };
-      init();
-      showToast('⚠️ 已恢復系統出廠預設值');
-    }
-
-    // ==================== 二次確認與大圖預覽 Modal ====================
+    // ==================== 11. 二次確認 Modal ====================
     let pendingConfirmFn = null;
     function askConfirm(title, msg, fn) {
       setText('confirmTitle', title);
@@ -3404,26 +3184,544 @@ function doPost(e) {
       pendingConfirmFn = null;
     }
 
-    function execConfirmAction() {
-      const fn = pendingConfirmFn;
-      closeConfirmModal();
-      if (typeof fn === 'function') fn();
+    // ==================== 12. 全域事件委派中心 (Event Delegation) ====================
+    function setupGlobalDelegation() {
+      // 1. 統一處理所有點擊事件 (data-action / data-admin-tab)
+      document.addEventListener('click', function(e) {
+        try {
+          // 阻止點擊大圖預覽框內部時關閉燈箱
+          if (e.target.closest('#lightboxInner') && !e.target.closest('[data-action="close-lightbox"]')) {
+            return;
+          }
+
+          // 後台 4 子分頁切換 (data-admin-tab)
+          const adminTabBtn = e.target.closest('[data-admin-tab]');
+          if (adminTabBtn) {
+            e.preventDefault();
+            const tabKey = adminTabBtn.getAttribute('data-admin-tab');
+            setAdminTab(tabKey);
+            return;
+          }
+
+          // 通用 data-action 按鈕處理
+          const actEl = e.target.closest('[data-action]');
+          if (!actEl) return;
+
+          const action = actEl.getAttribute('data-action');
+          const id = actEl.getAttribute('data-id');
+          const val = actEl.getAttribute('data-val');
+          const idx = parseInt(actEl.getAttribute('data-idx') || '0', 10);
+          const dir = parseInt(actEl.getAttribute('data-dir') || '0', 10);
+
+          switch (action) {
+            case 'recover-ui': {
+              const b = $('errorBoundaryBanner');
+              if (b) b.classList.add('hidden');
+              loadAndMigrateState();
+              applyLabelsToUI();
+              renderAll();
+              showToast('✅ 畫面已重置恢復正常');
+              break;
+            }
+            case 'toggle-role':
+              handleRoleToggle();
+              break;
+            case 'switch-tab':
+              switchTab(parseInt(actEl.getAttribute('data-tab') || '1', 10));
+              break;
+            case 'set-week':
+              setWeekOffset(parseInt(actEl.getAttribute('data-week') || '0', 10));
+              break;
+            case 'set-report-mode':
+              setReportMode(actEl.getAttribute('data-mode') || 'appt');
+              break;
+            case 'set-appt-day':
+              ui.apptDayIdx = idx;
+              renderTab1();
+              break;
+            case 'set-appt-slot':
+              ui.apptSlot = val;
+              renderTab1();
+              break;
+            case 'append-salutation':
+              appendSalutation(val);
+              break;
+            case 'toggle-appt-car': {
+              const pos = ui.apptCars.indexOf(val);
+              if (pos > -1) {
+                if (ui.apptCars.length > 1) ui.apptCars.splice(pos, 1);
+                else showToast('請至少保留一項品項 / 車型', true);
+              } else {
+                ui.apptCars.push(val);
+              }
+              renderTab1();
+              break;
+            }
+            case 'toggle-test-drive':
+              toggleApptTestDrive();
+              break;
+            case 'toggle-appt-key': {
+              const pos = ui.apptKeys.indexOf(val);
+              if (pos > -1) ui.apptKeys.splice(pos, 1);
+              else ui.apptKeys.push(val);
+              renderTab1();
+              break;
+            }
+            case 'set-appt-conf':
+              ui.apptConf = val;
+              renderTab1();
+              break;
+            case 'submit-appt':
+              submitAppt(actEl.getAttribute('data-keep') === '1');
+              break;
+            case 'set-field-day':
+              ui.fieldDayIdx = idx;
+              renderTab1();
+              break;
+            case 'set-field-type':
+              ui.fieldType = val;
+              renderTab1();
+              break;
+            case 'pick-photo': {
+              const fInp = $('fieldFileInput');
+              if (fInp) fInp.click();
+              break;
+            }
+            case 'remove-photo':
+              ui.fieldPhotos.splice(idx, 1);
+              renderFieldPhotos();
+              break;
+            case 'submit-field':
+              submitField();
+              break;
+            case 'open-import':
+              openImportModal();
+              break;
+            case 'close-import': {
+              const m = $('importModal');
+              if (m) m.classList.add('hidden');
+              break;
+            }
+            case 'apply-import': {
+              const a = state.appts.find(x => x.id === id);
+              if (a) {
+                state.config.lastRep = a.rep;
+                const rSel = $('t2RepSelect');
+                if (rSel) rSel.value = a.rep;
+                const cInp = $('t2CustName');
+                if (cInp) cInp.value = a.custName;
+                const contactInp = $('t2ContactInfo');
+                if (contactInp) contactInp.value = a.isMessagingApp ? '通訊軟體' : (a.phone || '');
+                const carSel = $('t2CarSelect');
+                if (carSel && a.cars && a.cars[0]) carSel.value = a.cars[0];
+                setTrackStatus('ongoing');
+                renderTrackList();
+                showToast(`已帶入「${a.custName}」資料`);
+              }
+              const m = $('importModal');
+              if (m) m.classList.add('hidden');
+              break;
+            }
+            case 'set-track-status':
+              setTrackStatus(actEl.getAttribute('data-status') || 'ongoing');
+              break;
+            case 'toggle-ongoing-reason': {
+              const pos = ui.ongoingReasons.indexOf(val);
+              if (pos > -1) ui.ongoingReasons.splice(pos, 1);
+              else ui.ongoingReasons.push(val);
+              renderTab2();
+              break;
+            }
+            case 'set-est-time':
+              ui.estTime = val;
+              renderTab2();
+              break;
+            case 'toggle-lost-reason': {
+              const pos = ui.lostReasons.indexOf(val);
+              if (pos > -1) ui.lostReasons.splice(pos, 1);
+              else ui.lostReasons.push(val);
+              renderTab2();
+              break;
+            }
+            case 'submit-tracking':
+              submitTracking();
+              break;
+            case 'mark-won': {
+              const item = state.tracks.find(t => t.id === id);
+              if (item) {
+                item.status = 'won';
+                saveState();
+                renderTrackList();
+                showToast(`🎉 恭喜！「${item.custName}」已標記為賀成交！`);
+              }
+              break;
+            }
+            case 'delete-track':
+              state.tracks = state.tracks.filter(t => t.id !== id);
+              saveState();
+              renderTrackList();
+              showToast('已刪除該筆追蹤紀錄');
+              break;
+            case 'copy-line-report':
+              copyLineReport();
+              break;
+            case 'export-csv':
+              exportCsv();
+              break;
+            case 'sync-all-cloud':
+              syncAllToGoogleSheet();
+              break;
+
+            // --- 後台管理操作 ---
+            case 'add-staff': {
+              const inp = $('newStaffInput');
+              const name = inp ? inp.value.trim() : '';
+              if (!name) { showToast('請輸入人員姓名', true); return; }
+              state.config.staff.push({ id: 's_' + Date.now(), name, active: true });
+              if (inp) inp.value = '';
+              saveState();
+              renderStaffAdmin();
+              showToast(`✅ 已新增「${name}」`);
+              break;
+            }
+            case 'save-staff-manual':
+              saveState();
+              renderTab1();
+              renderTab2();
+              showToast('💾 人員名單已儲存並同步全站！');
+              break;
+            case 'toggle-staff': {
+              const item = state.config.staff.find(x => x.id === id);
+              if (item) { item.active = !item.active; saveState(); renderStaffAdmin(); }
+              break;
+            }
+            case 'move-staff': {
+              const arr = state.config.staff;
+              const target = idx + dir;
+              if (target >= 0 && target < arr.length) {
+                [arr[idx], arr[target]] = [arr[target], arr[idx]];
+                saveState();
+                renderStaffAdmin();
+              }
+              break;
+            }
+            case 'delete-staff': {
+              if (state.config.staff.length <= 1) { showToast('請至少保留一位人員', true); return; }
+              state.config.staff = state.config.staff.filter(x => x.id !== id);
+              saveState();
+              renderStaffAdmin();
+              showToast('已刪除該人員');
+              break;
+            }
+            case 'add-salutation': {
+              const inp = $('newSalutationInput');
+              const name = inp ? inp.value.trim() : '';
+              if (!name) { showToast('請輸入稱謂名稱', true); return; }
+              state.config.salutations.push({ id: 'sal_' + Date.now(), name, active: true });
+              if (inp) inp.value = '';
+              saveState();
+              renderStaffAdmin();
+              showToast(`✅ 已新增稱謂「${name}」`);
+              break;
+            }
+            case 'toggle-salutation': {
+              const item = state.config.salutations.find(x => x.id === id);
+              if (item) { item.active = !item.active; saveState(); renderStaffAdmin(); }
+              break;
+            }
+            case 'move-salutation': {
+              const arr = state.config.salutations;
+              const target = idx + dir;
+              if (target >= 0 && target < arr.length) {
+                [arr[idx], arr[target]] = [arr[target], arr[idx]];
+                saveState();
+                renderStaffAdmin();
+              }
+              break;
+            }
+            case 'delete-salutation': {
+              if (state.config.salutations.length <= 1) { showToast('請至少保留一項稱謂', true); return; }
+              state.config.salutations = state.config.salutations.filter(x => x.id !== id);
+              saveState();
+              renderStaffAdmin();
+              showToast('已刪除該稱謂');
+              break;
+            }
+            case 'select-opt-cat':
+              ui.adminOptionCat = actEl.getAttribute('data-cat') || 'carModels';
+              renderItemsAdmin();
+              break;
+            case 'add-option': {
+              const inp = $('newOptionItemInput');
+              const name = inp ? inp.value.trim() : '';
+              if (!name) { showToast('請輸入品項 / 選項名稱', true); return; }
+              const cat = ui.adminOptionCat;
+              state.config.options[cat].push({ id: cat + '_' + Date.now(), name, active: true });
+              if (inp) inp.value = '';
+              saveState();
+              renderItemsAdmin();
+              showToast(`✅ 已新增「${name}」`);
+              break;
+            }
+            case 'toggle-option': {
+              const item = state.config.options[ui.adminOptionCat].find(x => x.id === id);
+              if (item) { item.active = !item.active; saveState(); renderItemsAdmin(); }
+              break;
+            }
+            case 'move-option': {
+              const arr = state.config.options[ui.adminOptionCat];
+              const target = idx + dir;
+              if (target >= 0 && target < arr.length) {
+                [arr[idx], arr[target]] = [arr[target], arr[idx]];
+                saveState();
+                renderItemsAdmin();
+              }
+              break;
+            }
+            case 'delete-option': {
+              const arr = state.config.options[ui.adminOptionCat];
+              if (arr.length <= 1) { showToast('每個分類請至少保留一項選項', true); return; }
+              state.config.options[ui.adminOptionCat] = arr.filter(x => x.id !== id);
+              saveState();
+              renderItemsAdmin();
+              showToast('已刪除該選項');
+              break;
+            }
+            case 'save-labels':
+              saveLabelsFromInputs();
+              break;
+            case 'reset-labels':
+              resetLabelsToDefault();
+              break;
+            case 'save-pin': {
+              const inp = $('adminPassInput');
+              const val = inp ? inp.value.trim() : '';
+              if (!val) { showToast('密碼不可為空', true); return; }
+              state.config.adminPin = val;
+              saveState();
+              showToast('✅ 主管密碼已更新');
+              break;
+            }
+            case 'export-backup':
+              exportConfigBackup();
+              break;
+            case 'import-backup':
+              importConfigBackup();
+              break;
+            case 'save-gas': {
+              const inp = $('adminGasInput');
+              const val = inp ? inp.value.trim() : '';
+              state.config.gasUrl = val || DEFAULT_GAS_URL;
+              if (inp && !val) inp.value = DEFAULT_GAS_URL;
+              saveState();
+              showToast('✅ 已儲存 Google Webhook 網址');
+              break;
+            }
+            case 'test-gas':
+              testGasConnection();
+              break;
+            case 'toggle-gas-code': {
+              const box = $('gasCodeBox');
+              if (box) box.classList.toggle('hidden');
+              break;
+            }
+            case 'copy-gas-code': {
+              const pre = $('gasCodePre');
+              if (pre) {
+                const ta = document.createElement('textarea');
+                ta.value = pre.textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                  document.execCommand('copy');
+                  showToast('📋 已複製 GAS 範本程式');
+                } catch (err) {}
+                document.body.removeChild(ta);
+              }
+              break;
+            }
+            case 'load-demo':
+              loadDemoData();
+              break;
+            case 'confirm-clear-records':
+              askConfirm('清空所有回報紀錄', '確定要刪除全部邀約、外展與追蹤紀錄嗎？（後台設定會保留）', () => {
+                state.appts = [];
+                state.fields = [];
+                state.tracks = [];
+                saveState();
+                renderAll();
+                showToast('🧹 已清空所有回報與追蹤紀錄');
+              });
+              break;
+            case 'confirm-factory-reset':
+              askConfirm('恢復出廠預設值', '確定要將所有人物、品項、單元名稱與紀錄全部重置為預設狀態嗎？', () => {
+                SafeStorage.remove(STORE_KEY);
+                state = {
+                  config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+                  appts: [],
+                  fields: [],
+                  tracks: []
+                };
+                init();
+                showToast('⚠️ 已恢復系統出廠預設值');
+              });
+              break;
+            case 'close-login':
+              closeLoginModal();
+              break;
+            case 'confirm-login':
+              confirmManagerLogin();
+              break;
+            case 'close-confirm':
+              closeConfirmModal();
+              break;
+            case 'exec-confirm': {
+              const fn = pendingConfirmFn;
+              closeConfirmModal();
+              if (typeof fn === 'function') fn();
+              break;
+            }
+            case 'open-lightbox': {
+              const img = $('lightboxImg');
+              if (img) img.src = actEl.getAttribute('data-src') || '';
+              setText('lightboxTitle', actEl.getAttribute('data-title') || '');
+              const modal = $('lightboxModal');
+              if (modal) modal.classList.remove('hidden');
+              break;
+            }
+            case 'close-lightbox': {
+              const modal = $('lightboxModal');
+              if (modal) modal.classList.add('hidden');
+              break;
+            }
+          }
+        } catch (err) {
+          showErrorBoundary(err);
+        }
+      });
+
+      // 2. 統一處理 change 事件 (不會在注音輸入法組字期間觸發重繪導致失焦)
+      document.addEventListener('change', function(e) {
+        try {
+          const target = e.target;
+          if (!target) return;
+
+          // 後台行內改名 (人員、稱謂、品項選項)
+          const editGroup = target.getAttribute('data-edit-group');
+          if (editGroup) {
+            const id = target.getAttribute('data-id');
+            const newName = target.value.trim();
+            if (!newName) {
+              renderTab4();
+              return;
+            }
+            if (editGroup === 'staff') {
+              const item = state.config.staff.find(x => x.id === id);
+              if (item) { item.name = newName; saveState(); showToast(`已修改為「${newName}」`); }
+            } else if (editGroup === 'salutations') {
+              const item = state.config.salutations.find(x => x.id === id);
+              if (item) { item.name = newName; saveState(); showToast(`已修改稱謂為「${newName}」`); }
+            } else if (editGroup === 'option') {
+              const item = state.config.options[ui.adminOptionCat].find(x => x.id === id);
+              if (item) { item.name = newName; saveState(); showToast(`已修改選項為「${newName}」`); }
+            }
+            return;
+          }
+
+          // 單元名稱輸入框自動同步暫存 (不強制重繪失焦)
+          const labelKey = target.getAttribute('data-label-key');
+          if (labelKey) {
+            const val = target.value.trim();
+            state.config.labels[labelKey] = val || DEFAULT_LABELS[labelKey];
+            saveState();
+            return;
+          }
+
+          // 各下拉選單與檔案上傳
+          if (target.id === 't1RepSelect') {
+            state.config.lastRep = target.value;
+            saveState();
+            const s2 = $('t2RepSelect');
+            if (s2) s2.value = target.value;
+            renderTab2();
+          } else if (target.id === 't2RepSelect') {
+            state.config.lastRep = target.value;
+            saveState();
+            const s1 = $('t1RepSelect');
+            if (s1) s1.value = target.value;
+            renderTrackList();
+          } else if (target.id === 't2ManagerRepFilter') {
+            renderTrackList();
+          } else if (target.id === 'adminOptionCatSelect') {
+            ui.adminOptionCat = target.value || 'carModels';
+            renderItemsAdmin();
+          } else if (target.id === 'chkMsgApp') {
+            ui.apptIsMsgApp = target.checked;
+            if (target.checked) {
+              const pInp = $('apptPhone');
+              if (pInp) pInp.value = '';
+            }
+            syncContactInputUI();
+          } else if (target.id === 'fieldFileInput') {
+            handlePhotoFiles(e);
+          }
+        } catch (err) {
+          showErrorBoundary(err);
+        }
+      });
+
+      // 3. 電話輸入即時取消通訊軟體勾選 + 登入 Enter 鍵
+      document.addEventListener('input', function(e) {
+        const target = e.target;
+        if (!target) return;
+        if (target.id === 'apptPhone') {
+          if (target.value.trim().length > 0 && ui.apptIsMsgApp) {
+            ui.apptIsMsgApp = false;
+            syncContactInputUI();
+          }
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.target && e.target.id === 'loginPassInput') {
+          e.preventDefault();
+          confirmManagerLogin();
+        }
+      });
     }
 
-    function openLightbox(src, title) {
-      const img = $('lightboxImg');
-      if (img) img.src = src;
-      setText('lightboxTitle', title || '');
-      const modal = $('lightboxModal');
-      if (modal) modal.classList.remove('hidden');
+    // ==================== 13. 啟動初始化 ====================
+    function init() {
+      try {
+        ui.weekDates[0] = calcWeekendDates(0);
+        ui.weekDates[1] = calcWeekendDates(1);
+        loadAndMigrateState();
+
+        const activeStaff = getActiveNames(state.config.staff);
+        if (!state.config.lastRep || !activeStaff.includes(state.config.lastRep)) {
+          state.config.lastRep = activeStaff[0] || '';
+        }
+
+        const activeCars = getActiveNames(state.config.options.carModels);
+        ui.apptCars = activeCars[0] ? [activeCars[0]] : [];
+
+        const activeConfs = getActiveNames(state.config.options.confidenceLevels);
+        ui.apptConf = activeConfs[0] || '';
+
+        const activeOutreach = getActiveNames(state.config.options.outreachTypes);
+        ui.fieldType = activeOutreach[0] || '';
+
+        const activeEst = getActiveNames(state.config.options.estTimeframes);
+        ui.estTime = activeEst[0] || '';
+
+        applyLabelsToUI();
+        renderAll();
+      } catch (e) {
+        showErrorBoundary(e);
+      }
     }
 
-    function closeLightbox() {
-      const modal = $('lightboxModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    // 啟動應用程式
+    setupGlobalDelegation();
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', init);
     } else {
