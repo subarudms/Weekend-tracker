@@ -80,8 +80,25 @@
     .brand-text { min-width: 0; }
     .brand-title { font-size: 15px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; color: #94a3b8; margin: 1px 0 0 0; }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hdr-rep-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 96px;
+      outline: none;
+    }
     .role-btn {
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 800;
@@ -210,7 +227,7 @@
       margin-bottom: 12px;
     }
     .seg-control.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-    .seg-control.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-control.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 3px; }
     .seg-btn {
       padding: 9px 6px;
       border-radius: 9px;
@@ -218,6 +235,11 @@
       font-weight: 800;
       color: #475569;
       text-align: center;
+    }
+    .seg-control.cols-5 .seg-btn {
+      padding: 8px 3px;
+      font-size: 11px;
+      line-height: 1.25;
     }
     .seg-btn.active {
       background: #fff;
@@ -651,9 +673,12 @@
             <p class="brand-sub" id="hdrAppSub">五・六・日來店戰情與追蹤管理</p>
           </div>
         </div>
-        <button type="button" id="btnRoleToggle" class="role-btn sales" data-action="toggle-role">
-          🔒 <span id="hdrRoleLabel">主管登入</span>
-        </button>
+        <div class="header-controls">
+          <select id="hdrRepSelect" class="hdr-rep-select" aria-label="切換業務"></select>
+          <button type="button" id="btnRoleToggle" class="role-btn sales" data-action="toggle-role">
+            🔒 <span id="hdrRoleLabel">主管登入</span>
+          </button>
+        </div>
       </div>
 
       <!-- 週別切換 -->
@@ -736,11 +761,8 @@
             <div id="apptCarGrid" class="grid-3"></div>
           </div>
           <div class="form-group">
-            <label class="label">試乘車調度需求</label>
-            <div class="grid-2">
-              <button type="button" id="btnTdYes" class="chip selected-green" data-action="set-td" data-val="1">🚗 需安排試乘</button>
-              <button type="button" id="btnTdNo" class="chip" data-action="set-td" data-val="0">👀 僅靜態賞車</button>
-            </div>
+            <label class="label">來店目的 / 邀約性質 <span class="req">*</span></label>
+            <div id="apptPurposeGrid" class="grid-3"></div>
           </div>
         </div>
 
@@ -754,10 +776,10 @@
           </div>
           <div class="form-group">
             <label class="label">邀約把握度分級 <span class="req">*</span></label>
-            <div id="apptConfGrid" class="grid-3"></div>
+            <div id="apptConfGrid" class="flex-wrap"></div>
           </div>
           <div class="form-group">
-            <label class="label">邀約內容與備註（車色偏好、同行家人、特殊需求）</label>
+            <label class="label">備註 / 邀約內容補充（車色偏好、同行家人、特殊需求）</label>
             <textarea id="inpApptNote" class="textarea" rows="2" placeholder="例：看白色款、帶太太與小孩一起來..."></textarea>
           </div>
         </div>
@@ -790,7 +812,7 @@
             <input type="number" id="inpFieldQty" class="input" value="50" min="0" placeholder="例：50" />
           </div>
           <div class="form-group">
-            <label class="label">現場執行照片（最多 5 張，自動壓縮）</label>
+            <label class="label">最多 5 張現場照片（自動壓縮）</label>
             <input type="file" id="inpFieldPhotos" accept="image/*" multiple class="hidden" />
             <button type="button" class="btn-outline" style="width:100%;" data-action="trigger-photo">
               📷 拍照或選擇現場照片（已選 <span id="photoCountText">0</span> / 5 張）
@@ -814,7 +836,7 @@
       <div class="card">
         <div class="card-title">
           <span class="card-title-left">🔄 <span id="lblSecTrackForm">上週邀約未成交追蹤與敗戰檢討</span></span>
-          <button type="button" class="btn-outline" data-action="open-history-modal">📥 帶入歷史邀約</button>
+          <button type="button" class="btn-outline" data-action="open-history-modal">📥 從歷史邀約帶入</button>
         </div>
 
         <div class="form-group">
@@ -840,9 +862,10 @@
 
         <div class="form-group">
           <label class="label">目前追蹤結果 <span class="req">*</span></label>
-          <div class="seg-control" style="margin-bottom:0;">
-            <button type="button" id="btnTrkStatusHold" class="seg-btn active" data-action="set-trk-status" data-status="hold">⏳ 持續追蹤中(未成交)</button>
-            <button type="button" id="btnTrkStatusLost" class="seg-btn" data-action="set-trk-status" data-status="lost">❌ 已戰敗 / 流失</button>
+          <div class="seg-control cols-3" style="margin-bottom:0;">
+            <button type="button" id="btnTrkStatusHold" class="seg-btn active" data-action="set-trk-status" data-status="hold">⏳ 持續追蹤中</button>
+            <button type="button" id="btnTrkStatusLost" class="seg-btn" data-action="set-trk-status" data-status="lost">❌ 已戰敗/流失</button>
+            <button type="button" id="btnTrkStatusWon" class="seg-btn" data-action="set-trk-status" data-status="won">🎉 已成交</button>
           </div>
         </div>
 
@@ -854,7 +877,8 @@
           </div>
           <div class="form-group">
             <label class="label">預估成交時間 <span class="req">*</span></label>
-            <div id="trkTimeframeGrid" class="flex-wrap"></div>
+            <div id="trkTimeframeGrid" class="flex-wrap" style="margin-bottom:8px;"></div>
+            <input type="date" id="inpTrkEstDate" class="input" />
           </div>
         </div>
 
@@ -870,6 +894,14 @@
           </div>
         </div>
 
+        <!-- 已成交欄位 -->
+        <div id="trkWonWrap" class="hidden">
+          <div class="form-group">
+            <label class="label">成交車型 / 交車期程備註</label>
+            <input type="text" id="inpTrkWonDetail" class="input" placeholder="例：SWIFT 白色已下訂，預計月底領牌交車" />
+          </div>
+        </div>
+
         <div class="form-group">
           <label class="label">後續跟進計畫 / 需主管協助事項</label>
           <textarea id="inpTrkNote" class="textarea" rows="2" placeholder="例：週三晚間再電訪邀約帶太太試乘..."></textarea>
@@ -880,11 +912,14 @@
         </button>
       </div>
 
-      <!-- 追蹤清單 (業務模式僅見本人，主管模式見全體) -->
+      <!-- 追蹤清單 (業務模式僅見本人，主管模式可篩選全體) -->
       <div class="card">
         <div class="card-title">
           <span class="card-title-left">📋 <span id="lblTrackListTitle">個人歷史追蹤清單</span> (<span id="trkListCount">0</span>)</span>
           <span class="badge-hint" id="lblTrackScopeHint">僅顯示本人紀錄</span>
+        </div>
+        <div id="trkAdminFilterWrap" class="hidden" style="margin-bottom:10px;">
+          <select id="selTrackFilterRep" class="select" style="padding:7px 10px; font-size:12px;"></select>
         </div>
         <div id="trackListContainer"></div>
       </div>
@@ -896,7 +931,7 @@
       <!-- 1. 全員回覆進度看板 -->
       <div class="card">
         <div class="card-title">
-          <span class="card-title-left">✅ 全員回覆進度監控</span>
+          <span class="card-title-left">✅ 全員回覆進度看板</span>
           <button type="button" class="btn-outline" id="btnCloudPull" data-action="pull-cloud-data">🔄 雲端同步讀取</button>
         </div>
         <div id="replyProgressBanner" class="reply-banner pending">
@@ -958,7 +993,7 @@
           </button>
           <div class="grid-2">
             <button type="button" class="btn-outline" data-action="export-csv">📄 匯出 CSV 檔 (.csv)</button>
-            <button type="button" class="btn-outline" data-action="copy-line">📋 複製 LINE 戰報</button>
+            <button type="button" class="btn-outline" data-action="copy-line">📋 複製 LINE 群組戰報</button>
           </div>
         </div>
       </div>
@@ -978,8 +1013,8 @@
           <div class="kpi-val" id="kpiFieldCount">0</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">⏳ 未成交追蹤 / ❌ 戰敗</div>
-          <div class="kpi-val" id="kpiTrackSummary">0 / 0</div>
+          <div class="kpi-label">⏳ 追蹤中 / 🎉 成交 / ❌ 戰敗</div>
+          <div class="kpi-val" id="kpiTrackSummary" style="font-size:18px;">0 / 0 / 0</div>
         </div>
       </div>
 
@@ -1021,9 +1056,10 @@
 
     <!-- ==================== 分頁 4：後台管理 (主管權限) ==================== -->
     <section id="secTab4" class="hidden">
-      <div class="seg-control cols-4" id="adminSubNav">
+      <div class="seg-control cols-5" id="adminSubNav">
         <button type="button" id="btnAdm_staff" class="seg-btn active" data-admin-tab="staff">👤 人員名稱</button>
-        <button type="button" id="btnAdm_items" class="seg-btn" data-admin-tab="items">📦 品項選項</button>
+        <button type="button" id="btnAdm_cars" class="seg-btn" data-admin-tab="cars">🚗 車型管理</button>
+        <button type="button" id="btnAdm_items" class="seg-btn" data-admin-tab="items">📦 其他選項</button>
         <button type="button" id="btnAdm_labels" class="seg-btn" data-admin-tab="labels">🏷️ 單元名稱</button>
         <button type="button" id="btnAdm_system" class="seg-btn" data-admin-tab="system">🔐 系統備份</button>
       </div>
@@ -1054,11 +1090,29 @@
         </div>
       </div>
 
-      <!-- 子分頁 4-2：品項與選項管理 -->
+      <!-- 子分頁 4-2：專屬車型管理 -->
+      <div id="admPane_cars" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-left">🚗 展間販售車型管理</span>
+            <button type="button" class="btn-outline" data-action="reset-cars">恢復預設車型</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px 0;">
+            在此新增、改名、排序或停用車型，儲存後會即時同步至業務填報表單的「目標車型」選單中。
+          </p>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <input type="text" id="inpNewCarModel" class="input" placeholder="輸入新車型名稱，例如：SWIFT SPORT" />
+            <button type="button" class="btn-primary" style="width:auto; padding:0 16px; white-space:nowrap;" data-action="add-car-model">➕ 新增車型</button>
+          </div>
+          <div id="admCarModelList"></div>
+        </div>
+      </div>
+
+      <!-- 子分頁 4-3：其他品項與選項管理 -->
       <div id="admPane_items" class="hidden">
         <div class="card">
           <div class="card-title">
-            <span class="card-title-left">📦 選擇要編輯的品項 / 選項分類</span>
+            <span class="card-title-left">📦 選擇要編輯的其他選項分類</span>
           </div>
           <div class="form-group">
             <select id="selOptionCategory" class="select"></select>
@@ -1071,7 +1125,7 @@
         </div>
       </div>
 
-      <!-- 子分頁 4-3：單元與系統名稱自訂 -->
+      <!-- 子分頁 4-4：單元與系統名稱自訂 -->
       <div id="admPane_labels" class="hidden">
         <div class="card">
           <div class="card-title">
@@ -1085,7 +1139,7 @@
         </div>
       </div>
 
-      <!-- 子分頁 4-4：系統安全、備份與 Google 試算表 -->
+      <!-- 子分頁 4-5：系統安全、備份與 Google 試算表 -->
       <div id="admPane_system" class="hidden">
         <div class="card">
           <div class="card-title">
@@ -1118,7 +1172,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span class="card-title-left">📦 設定檔備份與還原 (人物/品項/名稱)</span>
+            <span class="card-title-left">📦 設定檔備份與還原 (人物/車型/品項/名稱)</span>
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
             <button type="button" class="btn-outline" data-action="export-config">📤 匯出設定碼</button>
@@ -1242,6 +1296,16 @@
       '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'
     ];
 
+    const DEFAULT_CAR_MODELS = [
+      { id: 'c1', name: 'SWIFT', active: true },
+      { id: 'c2', name: 'JIMNY', active: true },
+      { id: 'c3', name: 'IGNIS', active: true },
+      { id: 'c4', name: 'VITARA', active: true },
+      { id: 'c5', name: 'S-CROSS', active: true },
+      { id: 'c6', name: 'CARRY', active: true },
+      { id: 'c7', name: 'eVITARA', active: true }
+    ];
+
     const DEFAULT_LABELS = {
       appTitle: '展間週末邀約與戰情追蹤系統',
       appSub: '五・六・日來店戰情與追蹤管理',
@@ -1256,7 +1320,7 @@
       secRepTitle: '填報人員與回報類型',
       secApptTimeTitle: '預計來店日期與時段',
       secCustomerTitle: '客戶基本資料與聯繫方式',
-      secCarTitle: '目標車型 / 品項與試乘調度',
+      secCarTitle: '目標車型 / 品項與來店目的',
       secNeedsTitle: '關鍵需求與把握度分級',
       secFieldTitle: '外展活動 / DM 發放執行回報',
       secTrackTitle: '上週邀約未成交追蹤與敗戰檢討'
@@ -1283,42 +1347,38 @@
       ],
       options: {
         timeSlots: DEFAULT_TIME_SLOTS.map((t, idx) => ({ id: 'ts' + (idx + 1), name: t, active: true })),
-        carModels: [
-          { id: 'c1', name: 'SWIFT', active: true },
-          { id: 'c2', name: 'JIMNY', active: true },
-          { id: 'c3', name: 'IGNIS', active: true },
-          { id: 'c4', name: 'VITARA', active: true },
-          { id: 'c5', name: 'S-CROSS', active: true },
-          { id: 'c6', name: 'CARRY', active: true },
-          { id: 'c7', name: 'eVITARA', active: true }
+        carModels: JSON.parse(JSON.stringify(DEFAULT_CAR_MODELS)),
+        visitPurposes: [
+          { id: 'vp1', name: '預約試乘', active: true },
+          { id: 'vp2', name: '商談', active: true },
+          { id: 'vp3', name: '簽約', active: true }
         ],
         keyNeeds: [
-          { id: 'k1', name: '舊車估價/汰舊換新', active: true },
-          { id: 'k2', name: '分期貸款試算', active: true },
-          { id: 'k3', name: '車險規劃', active: true },
-          { id: 'k4', name: '企業員工購車', active: true },
-          { id: 'k5', name: '競品比較中', active: true },
-          { id: 'k6', name: '需主管協助談價', active: true }
+          { id: 'k1', name: '舊車估價', active: true },
+          { id: 'k2', name: '分期試算', active: true },
+          { id: 'k3', name: '競品比較', active: true },
+          { id: 'k4', name: '現金折讓', active: true },
+          { id: 'k5', name: '保險規劃', active: true }
         ],
         confidenceLevels: [
-          { id: 'cf1', name: '🔥 A級(80%+)', active: true },
-          { id: 'cf2', name: '⭐ B級(50-70%)', active: true },
-          { id: 'cf3', name: '🌱 C級(<30%)', active: true }
+          { id: 'cf1', name: 'A級 - 本週極高機率成交', active: true },
+          { id: 'cf2', name: 'B級 - 條件洽談中', active: true },
+          { id: 'cf3', name: 'C級 - 初步賞車體驗', active: true }
         ],
         outreachTypes: [
-          { id: 'o1', name: '百貨/賣場定點外展', active: true },
-          { id: 'o2', name: '商圈/市場定點派報', active: true },
-          { id: 'o3', name: '工業區/企業拜訪', active: true },
-          { id: 'o4', name: '社區信箱投遞 DM', active: true },
-          { id: 'o5', name: '舊客回訪/保修廠開發', active: true }
+          { id: 'o1', name: '定點外展駐點', active: true },
+          { id: 'o2', name: '商圈/市場DM派發', active: true },
+          { id: 'o3', name: '社區/大樓投遞', active: true },
+          { id: 'o4', name: '異業合作駐點', active: true },
+          { id: 'o5', name: '舊客拜訪/陌開', active: true }
         ],
         unclosedReasons: [
-          { id: 'u1', name: '價格/折讓考慮中', active: true },
-          { id: 'u2', name: '需與家人商量', active: true },
-          { id: 'u3', name: '比較其他競品', active: true },
-          { id: 'u4', name: '舊車估價未達預期', active: true },
-          { id: 'u5', name: '等待新車色/配額', active: true },
-          { id: 'u6', name: '貸款條件審核中', active: true }
+          { id: 'u1', name: '價格/折讓考慮', active: true },
+          { id: 'u2', name: '家人/配偶意見', active: true },
+          { id: 'u3', name: '舊車處理中', active: true },
+          { id: 'u4', name: '貸款條件評估', active: true },
+          { id: 'u5', name: '等待新車到港/顏色', active: true },
+          { id: 'u6', name: '比較競品中', active: true }
         ],
         estTimeframes: [
           { id: 't1', name: '本週內回訪簽約', active: true },
@@ -1328,24 +1388,24 @@
           { id: 't5', name: '長期培養(>3個月)', active: true }
         ],
         lossReasons: [
-          { id: 'l1', name: '已購買他牌競品', active: true },
-          { id: 'l2', name: '價格因素放棄', active: true },
+          { id: 'l1', name: '價格輸給競品', active: true },
+          { id: 'l2', name: '購買他牌車款', active: true },
           { id: 'l3', name: '暫緩購車計畫', active: true },
-          { id: 'l4', name: '改買中古車', active: true },
-          { id: 'l5', name: '失聯/未接電話', active: true }
+          { id: 'l4', name: '貸款未過件', active: true },
+          { id: 'l5', name: '二手車/其他方案', active: true }
         ]
       }
     };
 
     const OPTION_CATEGORIES = [
-      { key: 'timeSlots', label: '0. 預約時段清單 (08:30-21:00)' },
-      { key: 'carModels', label: '1. 車型 / 品項清單' },
+      { key: 'visitPurposes', label: '1. 來店目的 / 邀約性質 (試乘/商談/簽約)' },
       { key: 'keyNeeds', label: '2. 洽談關鍵需求' },
-      { key: 'confidenceLevels', label: '3. 把握度分級' },
-      { key: 'outreachTypes', label: '4. 外展 / DM 活動類型' },
-      { key: 'unclosedReasons', label: '5. 未成交原因' },
-      { key: 'estTimeframes', label: '6. 預估成交時間' },
-      { key: 'lossReasons', label: '7. 敗戰 / 流失原因' }
+      { key: 'timeSlots', label: '3. 預約時段清單 (08:30-21:00)' },
+      { key: 'confidenceLevels', label: '4. 把握度分級' },
+      { key: 'outreachTypes', label: '5. 外展 / DM 活動類型' },
+      { key: 'unclosedReasons', label: '6. 未成交原因' },
+      { key: 'estTimeframes', label: '7. 預估成交時間' },
+      { key: 'lossReasons', label: '8. 敗戰 / 流失原因' }
     ];
 
     const GAS_SCRIPT_TEMPLATE = `function authorizeApp() {
@@ -1403,11 +1463,12 @@ function doPost(e) {
       }
       var mCust = data.recordType === "field" ? ("[外展/DM] " + (data.outreachType || "")) : (data.customer || "");
       var mContact = data.recordType === "field" ? ("地點：" + (data.location || "")) : (data.contact || "");
-      var mCar = data.recordType === "field" ? ("發放 " + (data.qty || 0) + " 份") : ((data.carModels || "") + (data.testDrive === "是" ? "【需試乘】" : ""));
+      var purposeLabel = data.visitPurpose || (data.testDrive === "是" ? "預約試乘" : "商談");
+      var mCar = data.recordType === "field" ? ("發放 " + (data.qty || 0) + " 份") : ((data.carModels || "") + "【" + purposeLabel + "】");
       var mSlot = (data.dayName || "") + " " + (data.mmdd || data.date || "") + (data.timeSlot ? (" " + data.timeSlot) : "");
       var mContent = data.recordType === "field"
         ? (data.note || "外展/DM執行回報")
-        : ([data.confidence, data.needs, data.note].filter(Boolean).join("｜"));
+        : (["【" + purposeLabel + "】", data.confidence, data.needs, data.note].filter(Boolean).join("｜"));
 
       masterSheet.appendRow([data.rep || "", mCust, mContact, mCar, mSlot, mContent, data.date || "", data.recordType, data.uid || ("id_" + new Date().getTime())]);
     }
@@ -1465,8 +1526,8 @@ function doPost(e) {
 
     let ui = {
       tab: 1,
-      adminTab: 'staff', // 'staff' | 'items' | 'labels' | 'system'
-      adminOptionCat: 'timeSlots',
+      adminTab: 'staff', // 'staff' | 'cars' | 'items' | 'labels' | 'system'
+      adminOptionCat: 'visitPurposes',
       weekOffset: 0,
       reportMode: 'appt',
       isManager: false,
@@ -1477,16 +1538,17 @@ function doPost(e) {
       apptSlot: '09:00',
       apptIsMsgApp: false,
       apptCars: [],
-      apptTd: true,
+      apptPurpose: '預約試乘',
       apptNeeds: [],
       apptConf: '',
       fieldDayIdx: 0,
       fieldType: '',
       fieldPhotos: [],
-      trkStatus: 'hold',
+      trkStatus: 'hold', // 'hold' | 'lost' | 'won'
       trkUnclosed: [],
       trkTimeframe: '',
       trkLoss: [],
+      trkFilterRep: 'ALL',
       masterWeekScope: 'current', // 'current' | 'all'
       masterRepFilter: 'ALL',
       masterIncludeOutreach: false,
@@ -1592,17 +1654,39 @@ function doPost(e) {
       const srcLabels = cfg.labels || {};
       const srcOpts = cfg.options || {};
 
+      // 遷移標題：若仍為舊版預設標題則自動升級
+      const mergedLabels = { ...DEFAULT_LABELS, ...srcLabels };
+      if (mergedLabels.secCarTitle === '目標車型 / 品項與試乘調度') {
+        mergedLabels.secCarTitle = DEFAULT_LABELS.secCarTitle;
+      }
+
+      // 遷移洽談關鍵需求：自動過濾移除「領牌/交車時程」
+      let rawKeyNeeds = normalizeItemArray(srcOpts.keyNeeds, DEFAULT_CONFIG.options.keyNeeds, 'k');
+      rawKeyNeeds = rawKeyNeeds.filter(item => item.name !== '領牌/交車時程');
+
+      // 遷移來店目的：將舊版「僅靜態賞車」改為「商談」，並確保包含「預約試乘」、「商談」、「簽約」
+      let rawPurposes = normalizeItemArray(srcOpts.visitPurposes, DEFAULT_CONFIG.options.visitPurposes, 'vp');
+      rawPurposes.forEach(item => {
+        if (item.name === '僅靜態賞車') item.name = '商談';
+      });
+      ['預約試乘', '商談', '簽約'].forEach((reqName, i) => {
+        if (!rawPurposes.some(p => p.name === reqName)) {
+          rawPurposes.push({ id: 'vp_mig_' + i, name: reqName, active: true });
+        }
+      });
+
       const mergedConfig = {
         adminPwd: String(cfg.adminPwd || DEFAULT_CONFIG.adminPwd),
         gasUrl: String(cfg.gasUrl || '').trim() || DEFAULT_GAS_URL,
         lastRep: String(cfg.lastRep || DEFAULT_CONFIG.lastRep),
-        labels: { ...DEFAULT_LABELS, ...srcLabels },
+        labels: mergedLabels,
         staff: normalizeItemArray(cfg.staff, DEFAULT_CONFIG.staff, 'st'),
         salutations: normalizeItemArray(cfg.salutations, DEFAULT_CONFIG.salutations, 'sal'),
         options: {
           timeSlots: normalizeItemArray(srcOpts.timeSlots, DEFAULT_CONFIG.options.timeSlots, 'ts'),
           carModels: normalizeItemArray(srcOpts.carModels, DEFAULT_CONFIG.options.carModels, 'c'),
-          keyNeeds: normalizeItemArray(srcOpts.keyNeeds, DEFAULT_CONFIG.options.keyNeeds, 'k'),
+          visitPurposes: rawPurposes,
+          keyNeeds: rawKeyNeeds,
           confidenceLevels: normalizeItemArray(srcOpts.confidenceLevels, DEFAULT_CONFIG.options.confidenceLevels, 'cf'),
           outreachTypes: normalizeItemArray(srcOpts.outreachTypes, DEFAULT_CONFIG.options.outreachTypes, 'o'),
           unclosedReasons: normalizeItemArray(srcOpts.unclosedReasons, DEFAULT_CONFIG.options.unclosedReasons, 'u'),
@@ -1611,9 +1695,27 @@ function doPost(e) {
         }
       };
 
+      // 遷移既有邀約紀錄的來店目的與移除舊需求標籤
+      const rawAppts = Array.isArray(parsed && parsed.appts) ? parsed.appts : [];
+      const migratedAppts = rawAppts.map(a => {
+        let p = a.visitPurpose;
+        if (!p) {
+          p = a.testDrive ? '預約試乘' : '商談';
+        } else if (p === '僅靜態賞車') {
+          p = '商談';
+        }
+        const cleanedNeeds = Array.isArray(a.needs) ? a.needs.filter(n => n !== '領牌/交車時程') : [];
+        return {
+          ...a,
+          visitPurpose: p,
+          testDrive: p === '預約試乘',
+          needs: cleanedNeeds
+        };
+      });
+
       return {
         config: mergedConfig,
-        appts: Array.isArray(parsed && parsed.appts) ? parsed.appts : [],
+        appts: migratedAppts,
         fields: Array.isArray(parsed && parsed.fields) ? parsed.fields : [],
         tracks: Array.isArray(parsed && parsed.tracks) ? parsed.tracks : []
       };
@@ -1708,8 +1810,12 @@ function doPost(e) {
               addedCount++;
             } else {
               const parts = String(r.slotText || '').split(' ');
-              const hasTd = String(r.carText || '').includes('【需試乘】');
-              const cleanCars = String(r.carText || '').replace('【需試乘】', '').split('/').map(s => s.trim()).filter(Boolean);
+              const carRaw = String(r.carText || '');
+              let purpose = '商談';
+              if (carRaw.includes('【預約試乘】') || carRaw.includes('【需試乘】')) purpose = '預約試乘';
+              else if (carRaw.includes('【簽約】')) purpose = '簽約';
+              else if (carRaw.includes('【商談】')) purpose = '商談';
+              const cleanCars = carRaw.replace(/【(預約試乘|需試乘|商談|簽約)】/g, '').split('/').map(s => s.trim()).filter(Boolean);
               state.appts.push({
                 id: uid,
                 fullDate: r.fullDate || '',
@@ -1720,7 +1826,8 @@ function doPost(e) {
                 customer: r.customer || '',
                 contact: r.contact || '',
                 carModels: cleanCars.length > 0 ? cleanCars : ['未指定'],
-                testDrive: hasTd,
+                visitPurpose: purpose,
+                testDrive: purpose === '預約試乘',
                 needs: [],
                 confidence: '',
                 note: r.contentText || ''
@@ -1764,9 +1871,10 @@ function doPost(e) {
       const combined = [];
 
       appts.forEach(a => {
-        const carsStr = (a.carModels || []).join(' / ') + (a.testDrive ? '【需試乘】' : '');
+        const purpose = a.visitPurpose || (a.testDrive ? '預約試乘' : '商談');
+        const carsStr = (a.carModels || []).join(' / ') + `【${purpose}】`;
         const slotStr = `${a.dayName || ''} ${a.mmdd || a.fullDate || ''} ${a.timeSlot || ''}`.trim();
-        const contentParts = [];
+        const contentParts = [`【${purpose}】`];
         if (a.confidence) contentParts.push(a.confidence);
         if (a.needs && a.needs.length > 0) contentParts.push('需求：' + a.needs.join('、'));
         if (a.note) contentParts.push('備註：' + a.note);
@@ -1928,6 +2036,15 @@ function doPost(e) {
       setText('hdrAppSub', L.appSub);
       setText('hdrBrandIcon', (L.appTitle || 'S').trim().charAt(0).toUpperCase());
 
+      // 頂部業務下拉選單同步
+      const activeStaff = getActiveNames(state.config.staff);
+      const hdrSel = $('hdrRepSelect');
+      if (hdrSel) {
+        hdrSel.innerHTML = activeStaff.length === 0
+          ? `<option value="">未設人員</option>`
+          : activeStaff.map(name => `<option value="${esc(name)}" ${name === state.config.lastRep ? 'selected' : ''}>${esc(name)}</option>`).join('');
+      }
+
       setText('navLbl1', L.tab1Name);
       setText('navLbl2', L.tab2Name);
       setText('navLbl3', L.tab3Name);
@@ -2038,19 +2155,41 @@ function doPost(e) {
         chkWrap.className = 'check-row' + (ui.apptIsMsgApp ? ' checked' : '');
       }
 
-      // 車型複選
+      // 車型複選（從啟用的車型清單動態載入）
       const activeCars = getActiveNames(state.config.options.carModels);
+      ui.apptCars = ui.apptCars.filter(c => activeCars.includes(c));
       if (ui.apptCars.length === 0 && activeCars.length > 0) {
         ui.apptCars = [activeCars[0]];
       }
-      setHtml('apptCarGrid', activeCars.map(car => {
-        const sel = ui.apptCars.includes(car);
-        return `<button type="button" class="chip ${sel ? 'selected-dark' : ''}" data-action="toggle-appt-car" data-val="${esc(car)}">${sel ? '✓ ' : ''}${esc(car)}</button>`;
-      }).join(''));
+      setHtml('apptCarGrid', activeCars.length === 0
+        ? `<div style="grid-column:1/-1; font-size:12px; color:var(--muted);">尚無啟用車型，請主管至後台新增</div>`
+        : activeCars.map(car => {
+            const sel = ui.apptCars.includes(car);
+            return `<button type="button" class="chip ${sel ? 'selected-dark' : ''}" data-action="toggle-appt-car" data-val="${esc(car)}">${sel ? '✓ ' : ''}${esc(car)}</button>`;
+          }).join('')
+      );
 
-      // 試乘按鈕
-      $('btnTdYes').className = 'chip ' + (ui.apptTd ? 'selected-green' : '');
-      $('btnTdNo').className = 'chip ' + (!ui.apptTd ? 'selected-dark' : '');
+      // 來店目的單選（預約試乘 / 商談 / 簽約）
+      const activePurposes = getActiveNames(state.config.options.visitPurposes);
+      if (!activePurposes.includes(ui.apptPurpose)) {
+        ui.apptPurpose = activePurposes[0] || '預約試乘';
+      }
+      setHtml('apptPurposeGrid', activePurposes.map(p => {
+        const sel = ui.apptPurpose === p;
+        let selClass = 'selected-dark';
+        let icon = '💬 ';
+        if (p === '預約試乘') {
+          selClass = 'selected-green';
+          icon = '🚗 ';
+        } else if (p === '簽約') {
+          selClass = 'selected-red';
+          icon = '✍️ ';
+        } else if (p === '商談') {
+          selClass = 'selected-blue';
+          icon = '🤝 ';
+        }
+        return `<button type="button" class="chip ${sel ? selClass : ''}" data-action="set-appt-purpose" data-val="${esc(p)}">${icon}${esc(p)}</button>`;
+      }).join(''));
 
       // 關鍵需求複選
       const activeNeeds = getActiveNames(state.config.options.keyNeeds);
@@ -2119,8 +2258,10 @@ function doPost(e) {
 
       $('btnTrkStatusHold').className = 'seg-btn' + (ui.trkStatus === 'hold' ? ' active' : '');
       $('btnTrkStatusLost').className = 'seg-btn' + (ui.trkStatus === 'lost' ? ' active' : '');
+      $('btnTrkStatusWon').className = 'seg-btn' + (ui.trkStatus === 'won' ? ' active' : '');
       $('trkHoldWrap').classList.toggle('hidden', ui.trkStatus !== 'hold');
       $('trkLostWrap').classList.toggle('hidden', ui.trkStatus !== 'lost');
+      $('trkWonWrap').classList.toggle('hidden', ui.trkStatus !== 'won');
 
       // 未成交原因
       const unclosedOpts = getActiveNames(state.config.options.unclosedReasons);
@@ -2145,10 +2286,26 @@ function doPost(e) {
         return `<button type="button" class="chip ${sel ? 'selected-red' : ''}" data-action="toggle-trk-loss" data-val="${esc(r)}">${sel ? '✓ ' : '+ '}${esc(r)}</button>`;
       }).join(''));
 
+      // 主管篩選下拉
+      const filterWrap = $('trkAdminFilterWrap');
+      const filterSel = $('selTrackFilterRep');
+      if (filterWrap && filterSel) {
+        filterWrap.classList.toggle('hidden', !ui.isManager);
+        if (ui.isManager) {
+          const allReps = Array.from(new Set([...activeStaff, ...state.tracks.map(t => t.rep)].filter(Boolean)));
+          filterSel.innerHTML = `<option value="ALL">篩選人員：全部業務 (${allReps.length}人)</option>` +
+            allReps.map(r => `<option value="${esc(r)}" ${r === ui.trkFilterRep ? 'selected' : ''}>篩選人員：${esc(r)}</option>`).join('');
+        }
+      }
+
       // 追蹤清單權限隔離：業務僅見自己，主管見全部
-      const visibleTracks = ui.isManager
+      let visibleTracks = ui.isManager
         ? state.tracks
         : state.tracks.filter(t => t.rep === currentRep);
+
+      if (ui.isManager && ui.trkFilterRep !== 'ALL') {
+        visibleTracks = visibleTracks.filter(t => t.rep === ui.trkFilterRep);
+      }
 
       setText('lblTrackListTitle', ui.isManager ? '全店歷史追蹤總表' : `${currentRep} 的個人追蹤清單`);
       setText('lblTrackScopeHint', ui.isManager ? '主管權限：顯示全體人員' : '業務權限：僅顯示本人紀錄');
@@ -2159,11 +2316,14 @@ function doPost(e) {
       } else {
         setHtml('trackListContainer', visibleTracks.slice().reverse().map(t => {
           const isHold = t.status === 'hold';
+          const isWon = t.status === 'won';
+          const badgeClass = isWon ? 'tag-green' : (isHold ? 'tag-amber' : 'tag-red');
+          const badgeText = isWon ? '🎉 已成交' : (isHold ? '⏳ 追蹤中' : '❌ 已戰敗');
           return `
             <div class="item-card">
               <div class="item-header">
                 <div>
-                  <span class="tag ${isHold ? 'tag-amber' : 'tag-red'}">${isHold ? '⏳ 追蹤中' : '❌ 已戰敗'}</span>
+                  <span class="tag ${badgeClass}">${badgeText}</span>
                   <strong style="font-size:15px;">${esc(t.customer)}</strong>
                   ${t.contact ? `<span style="font-size:12px; color:var(--muted); margin-left:4px;">(${esc(t.contact)})</span>` : ''}
                 </div>
@@ -2174,8 +2334,9 @@ function doPost(e) {
               </div>
               <div>
                 ${(t.reasons || []).map(r => `<span class="tag tag-gray">${esc(r)}</span>`).join('')}
-                ${isHold && t.estTimeframe ? `<span class="tag tag-blue">預估：${esc(t.estTimeframe)}</span>` : ''}
-                ${!isHold && t.competitor ? `<span class="tag tag-red">競品：${esc(t.competitor)}</span>` : ''}
+                ${isHold && t.estTimeframe ? `<span class="tag tag-blue">預估：${esc(t.estTimeframe)}${t.estDate ? ' (' + esc(t.estDate) + ')' : ''}</span>` : ''}
+                ${!isHold && !isWon && t.competitor ? `<span class="tag tag-red">競品：${esc(t.competitor)}</span>` : ''}
+                ${isWon && t.wonDetail ? `<span class="tag tag-green">${esc(t.wonDetail)}</span>` : ''}
               </div>
               ${t.note ? `<div style="font-size:12px; color:var(--muted); margin-top:6px; background:#f8fafc; padding:6px 8px; border-radius:8px;">📝 ${esc(t.note)}</div>` : ''}
             </div>
@@ -2280,12 +2441,13 @@ function doPost(e) {
       const highCount = weekAppts.filter(a => String(a.confidence || '').includes('A')).length;
       const tdCount = weekAppts.filter(a => a.testDrive).length;
       const holdCount = state.tracks.filter(t => t.status === 'hold').length;
+      const wonCount = state.tracks.filter(t => t.status === 'won').length;
       const lostCount = state.tracks.filter(t => t.status === 'lost').length;
 
       setText('kpiTotalAppt', weekAppts.length + ' 組');
       setText('kpiHighAndTd', `${highCount} / ${tdCount}`);
       setText('kpiFieldCount', weekFields.length + ' 場');
-      setText('kpiTrackSummary', `${holdCount} / ${lostCount}`);
+      setText('kpiTrackSummary', `${holdCount} / ${wonCount} / ${lostCount}`);
 
       // --- 4. 三日分佈進度條 ---
       const total = weekAppts.length;
@@ -2306,7 +2468,7 @@ function doPost(e) {
 
       // 試乘車型需求統計
       const tdCarMap = {};
-      weekAppts.filter(a => a.testDrive).forEach(a => {
+      weekAppts.filter(a => (a.visitPurpose || (a.testDrive ? '預約試乘' : '商談')) === '預約試乘').forEach(a => {
         (a.carModels || []).forEach(c => { tdCarMap[c] = (tdCarMap[c] || 0) + 1; });
       });
       const tdEntries = Object.entries(tdCarMap);
@@ -2314,6 +2476,38 @@ function doPost(e) {
         ? `<span style="font-size:12px; color:var(--muted);">本週尚無試乘車調度需求</span>`
         : `<div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px;">🚗 試乘車型需求彙整：</div>` +
           tdEntries.map(([c, n]) => `<span class="tag tag-green">${esc(c)} × ${n}組</span>`).join('')
+      );
+
+      // --- 5. 全店邀約明細 ---
+      setText('dashApptCount', weekAppts.length);
+      setHtml('dashApptList', weekAppts.length === 0
+        ? `<div style="text-align:center; padding:16px; color:var(--muted); font-size:12px;">本週尚無邀約紀錄</div>`
+        : weekAppts.map(a => {
+          const purpose = a.visitPurpose || (a.testDrive ? '預約試乘' : '商談');
+          const pTagClass = purpose === '預約試乘' ? 'tag-green' : (purpose === '簽約' ? 'tag-red' : 'tag-blue');
+          const pIcon = purpose === '預約試乘' ? '🚗 ' : (purpose === '簽約' ? '✍️ ' : '🤝 ');
+          return `
+          <div class="item-card">
+            <div class="item-header">
+              <div>
+                <span class="tag tag-blue">${esc(a.dayName)} ${esc(a.mmdd)} · ${esc(a.timeSlot)}</span>
+                ${a.confidence ? `<span class="tag tag-amber">${esc(a.confidence)}</span>` : ''}
+              </div>
+              <button type="button" class="btn-danger-sm" data-action="del-appt" data-id="${esc(a.id)}">刪除</button>
+            </div>
+            <div style="font-size:14px; font-weight:800; margin-bottom:4px;">
+              ${esc(a.customer)} <span style="font-size:12px; font-weight:600; color:var(--muted);">(${esc(a.contact)})</span>
+              <span style="float:right; font-size:12px; color:var(--accent);">業務：${esc(a.rep)}</span>
+            </div>
+            <div>
+              ${(a.carModels || []).map(c => `<span class="tag tag-dark">${esc(c)}</span>`).join('')}
+              <span class="tag ${pTagClass}">${pIcon}${esc(purpose)}</span>
+              ${(a.needs || []).map(n => `<span class="tag tag-gray">${esc(n)}</span>`).join('')}
+            </div>
+            ${a.note ? `<div style="font-size:12px; color:var(--muted); margin-top:5px;">📝 ${esc(a.note)}</div>` : ''}
+          </div>
+        `;
+        }).join('')
       );
 
       // --- 5. 全店邀約明細 ---
@@ -2386,9 +2580,10 @@ function doPost(e) {
         lines.push(`\n🗓️ 【${d.dayName} ${d.mmdd}】邀約 ${subA.length} 組 / 外展 ${subF.length} 場`);
         subA.forEach((a, i) => {
           const cars = (a.carModels || []).join('/');
-          const tdStr = a.testDrive ? '🚗試乘' : '賞車';
+          const purpose = a.visitPurpose || (a.testDrive ? '預約試乘' : '商談');
+          const pStr = purpose === '預約試乘' ? '🚗預約試乘' : (purpose === '簽約' ? '✍️簽約' : '🤝商談');
           const needsStr = (a.needs && a.needs.length) ? `｜需求:${a.needs.join('、')}` : '';
-          lines.push(`  ${i + 1}. [${a.timeSlot}] ${a.rep} - ${a.customer}(${a.contact})｜${cars}(${tdStr})｜${a.confidence}${needsStr}`);
+          lines.push(`  ${i + 1}. [${a.timeSlot}] ${a.rep} - ${a.customer}(${a.contact})｜${cars}(${pStr})｜${a.confidence}${needsStr}`);
         });
         subF.forEach(f => {
           lines.push(`  📍 [外展] ${f.rep} @ ${f.location} (${f.outreachType}，約${f.qty}份，附${(f.photos || []).length}張照)`);
@@ -2399,7 +2594,9 @@ function doPost(e) {
       if (recentTracks.length > 0) {
         lines.push(`\n🔄 【近期未成交追蹤摘要】`);
         recentTracks.forEach(t => {
-          const st = t.status === 'hold' ? `追蹤中(${t.estTimeframe})` : `戰敗(${t.competitor || '流失'})`;
+          const st = t.status === 'won'
+            ? `已成交(${t.wonDetail || '完成'})`
+            : (t.status === 'hold' ? `追蹤中(${t.estTimeframe})` : `戰敗(${t.competitor || '流失'})`);
           lines.push(`  • ${t.rep} - ${t.customer} (${t.carModel || '未填'})：${st}`);
         });
       }
@@ -2410,7 +2607,7 @@ function doPost(e) {
     function renderTab4() {
       if (!ui.isManager) return;
 
-      ['staff', 'items', 'labels', 'system'].forEach(t => {
+      ['staff', 'cars', 'items', 'labels', 'system'].forEach(t => {
         const btn = $('btnAdm_' + t);
         const pane = $('admPane_' + t);
         if (btn) btn.className = 'seg-btn' + (ui.adminTab === t ? ' active' : '');
@@ -2420,6 +2617,8 @@ function doPost(e) {
       if (ui.adminTab === 'staff') {
         renderAdminArrayList('admStaffList', state.config.staff, 'staff');
         renderAdminArrayList('admSalutationList', state.config.salutations, 'salutation');
+      } else if (ui.adminTab === 'cars') {
+        renderAdminArrayList('admCarModelList', state.config.options.carModels, 'carModel');
       } else if (ui.adminTab === 'items') {
         const catSel = $('selOptionCategory');
         if (catSel) {
@@ -2523,6 +2722,7 @@ function doPost(e) {
     function getTargetAdminArray(listType) {
       if (listType === 'staff') return state.config.staff;
       if (listType === 'salutation') return state.config.salutations;
+      if (listType === 'carModel') return state.config.options.carModels;
       if (listType === 'option') return state.config.options[ui.adminOptionCat];
       return null;
     }
@@ -2662,8 +2862,8 @@ function doPost(e) {
               break;
             }
 
-            case 'set-td':
-              ui.apptTd = val === '1';
+            case 'set-appt-purpose':
+              ui.apptPurpose = val;
               renderTab1();
               break;
 
@@ -2829,6 +3029,7 @@ function doPost(e) {
               state.config.staff.push({ id: 'st_' + Date.now(), name, active: true });
               $('inpNewStaff').value = '';
               saveState();
+              applyDynamicLabels();
               renderTab4();
               showToast(`✅ 已新增人員「${name}」`);
               break;
@@ -2844,6 +3045,26 @@ function doPost(e) {
               showToast(`✅ 已新增稱謂「${name}」`);
               break;
             }
+
+            case 'add-car-model': {
+              const name = $('inpNewCarModel').value.trim();
+              if (!name) return showToast('請輸入新車型名稱', true);
+              state.config.options.carModels.push({ id: 'car_' + Date.now(), name, active: true });
+              $('inpNewCarModel').value = '';
+              saveState();
+              renderTab4();
+              showToast(`🚗 已新增車型「${name}」`);
+              break;
+            }
+
+            case 'reset-cars':
+              openConfirm('恢復預設車型清單？', '將把車型清單重設為系統預設的 7 款車型。', () => {
+                state.config.options.carModels = JSON.parse(JSON.stringify(DEFAULT_CAR_MODELS));
+                saveState();
+                renderTab4();
+                showToast('🚗 已恢復預設車型清單');
+              });
+              break;
 
             case 'add-option-item': {
               const name = $('inpNewOptionItem').value.trim();
@@ -2868,6 +3089,7 @@ function doPost(e) {
                 arr[idx] = arr[idx + dir];
                 arr[idx + dir] = tmp;
                 saveState();
+                if (listType === 'staff') applyDynamicLabels();
                 renderTab4();
               }
               break;
@@ -2879,6 +3101,7 @@ function doPost(e) {
               if (arr && arr[idx]) {
                 arr[idx].active = arr[idx].active === false ? true : false;
                 saveState();
+                if (listType === 'staff') applyDynamicLabels();
                 renderTab4();
               }
               break;
@@ -2892,6 +3115,7 @@ function doPost(e) {
                 openConfirm(`刪除「${targetName}」？`, '刪除後將從選單中移除（不影響已儲存的歷史報表）。', () => {
                   arr.splice(idx, 1);
                   saveState();
+                  if (listType === 'staff') applyDynamicLabels();
                   renderTab4();
                   showToast('🗑️ 已刪除項目');
                 });
@@ -3011,19 +3235,24 @@ function doPost(e) {
         }
       });
 
-      // 輸入框與篩選下拉變更事件
+      // 輸入框與篩選下拉變更事件 (IME 安全，不於 keyup/input 重繪)
       document.addEventListener('change', function(e) {
         const target = e.target;
         if (!target) return;
 
-        if (target.id === 't1RepSelect' || target.id === 't2RepSelect') {
+        if (target.id === 'hdrRepSelect' || target.id === 't1RepSelect' || target.id === 't2RepSelect') {
           state.config.lastRep = target.value;
           saveState();
+          applyDynamicLabels();
+          if (ui.tab === 1) renderTab1();
           if (ui.tab === 2) renderTab2();
         } else if (target.id === 'chkMsgApp') {
           ui.apptIsMsgApp = target.checked;
           if (ui.apptIsMsgApp) $('inpCustPhone').value = '';
           renderTab1();
+        } else if (target.id === 'selTrackFilterRep') {
+          ui.trkFilterRep = target.value;
+          renderTab2();
         } else if (target.id === 'selMasterWeek') {
           ui.masterWeekScope = target.value;
           renderTab3();
@@ -3044,6 +3273,7 @@ function doPost(e) {
           if (arr && arr[idx] && newVal) {
             arr[idx].name = newVal;
             saveState();
+            if (listType === 'staff') applyDynamicLabels();
             showToast('✅ 名稱已更新');
           }
         }
@@ -3093,9 +3323,7 @@ function doPost(e) {
       }
 
       const contactStr = ui.apptIsMsgApp ? '通訊軟體聯繫(無電話)' : phone;
-      const dayObj = ui.weekDates[ui.weekOffset][ui.apptDayIdx];
-      const note = $('inpApptNote').value.trim();
-      const uid = 'apt_' + Date.now();
+      const isTd = ui.apptPurpose === '預約試乘';
 
       const record = {
         id: uid,
@@ -3107,7 +3335,8 @@ function doPost(e) {
         customer,
         contact: contactStr,
         carModels: [...ui.apptCars],
-        testDrive: ui.apptTd,
+        visitPurpose: ui.apptPurpose,
+        testDrive: isTd,
         needs: [...ui.apptNeeds],
         confidence: ui.apptConf,
         note
@@ -3127,6 +3356,7 @@ function doPost(e) {
         customer: record.customer,
         contact: record.contact,
         carModels: record.carModels.join(' / '),
+        visitPurpose: record.visitPurpose,
         testDrive: record.testDrive ? '是' : '否',
         needs: record.needs.join('、'),
         confidence: record.confidence,
@@ -3208,9 +3438,12 @@ function doPost(e) {
       const carModel = $('inpTrkCar').value.trim();
       const note = $('inpTrkNote').value.trim();
       const isHold = ui.trkStatus === 'hold';
-      const reasons = isHold ? [...ui.trkUnclosed] : [...ui.trkLoss];
+      const isWon = ui.trkStatus === 'won';
+      const reasons = isHold ? [...ui.trkUnclosed] : (isWon ? ['已成交'] : [...ui.trkLoss]);
       const estTimeframe = isHold ? ui.trkTimeframe : '';
-      const competitor = !isHold ? $('inpTrkCompetitor').value.trim() : '';
+      const estDate = isHold ? ($('inpTrkEstDate').value || '') : '';
+      const competitor = (!isHold && !isWon) ? $('inpTrkCompetitor').value.trim() : '';
+      const wonDetail = isWon ? $('inpTrkWonDetail').value.trim() : '';
 
       const record = {
         id: 'trk_' + Date.now(),
@@ -3221,7 +3454,9 @@ function doPost(e) {
         status: ui.trkStatus,
         reasons,
         estTimeframe,
+        estDate,
         competitor,
+        wonDetail,
         note
       };
 
@@ -3234,16 +3469,18 @@ function doPost(e) {
         customer: record.customer,
         contact: record.contact,
         carModel: record.carModel,
-        statusText: isHold ? '持續追蹤中' : '已戰敗/流失',
+        statusText: isWon ? '已成交' : (isHold ? '持續追蹤中' : '已戰敗/流失'),
         reasons: reasons.join(', '),
-        estOrComp: isHold ? estTimeframe : competitor,
+        estOrComp: isWon ? wonDetail : (isHold ? (estTimeframe + (estDate ? ' ' + estDate : '')) : competitor),
         note: record.note
       });
 
       $('inpTrkCust').value = '';
       $('inpTrkContact').value = '';
       $('inpTrkCar').value = '';
+      $('inpTrkEstDate').value = '';
       $('inpTrkCompetitor').value = '';
+      $('inpTrkWonDetail').value = '';
       $('inpTrkNote').value = '';
       ui.trkUnclosed = [];
       ui.trkLoss = [];
@@ -3286,6 +3523,9 @@ function doPost(e) {
 
         const activeCars = getActiveNames(state.config.options.carModels);
         ui.apptCars = activeCars[0] ? [activeCars[0]] : [];
+
+        const activePurposes = getActiveNames(state.config.options.visitPurposes);
+        ui.apptPurpose = activePurposes[0] || '預約試乘';
 
         const activeSlots = getActiveNames(state.config.options.timeSlots);
         ui.apptSlot = activeSlots[0] || '09:00';
