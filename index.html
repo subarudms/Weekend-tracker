@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>展間週末邀約與戰情追蹤系統</title>
+  <!-- 載入 SheetJS 以產生 Microsoft 365 原生支援的標準 .xlsx 檔案 -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -989,7 +991,7 @@
         <!-- Excel / CSV 匯出按鈕群 -->
         <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
           <button type="button" class="btn-excel" data-action="export-excel">
-            📥 匯出 Excel 總表 (.xls)
+            📥 匯出標準 Excel 總表 (.xlsx)
           </button>
           <div class="grid-2">
             <button type="button" class="btn-outline" data-action="export-csv">📄 匯出 CSV 檔 (.csv)</button>
@@ -1931,74 +1933,68 @@ function doPost(e) {
       }
 
       const days = ui.weekDates[ui.weekOffset];
-      const titleText = ui.masterWeekScope === 'current'
-        ? `週末客戶邀約彙整總表 (${days[0].mmdd} ~ ${days[2].mmdd})`
-        : `週末客戶邀約彙整總表 (全部週次)`;
-
-      const tableRowsHtml = rows.map(r => `
-        <tr>
-          <td style="border:1px solid #94a3b8; padding:6px 8px; font-weight:bold;">${esc(r.col1_rep)}</td>
-          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col2_customer)}</td>
-          <td style="border:1px solid #94a3b8; padding:6px 8px; mso-number-format:'\\@';">${esc(r.col3_contact)}</td>
-          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col4_car)}</td>
-          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col5_slot)}</td>
-          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col6_content)}</td>
-        </tr>
-      `).join('');
-
-      const excelHtml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:x="urn:schemas-microsoft-com:office:excel"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="UTF-8" />
-          <!--[if gte mso 9]>
-          <xml>
-            <x:ExcelWorkbook>
-              <x:ExcelWorksheets>
-                <x:ExcelWorksheet>
-                  <x:Name>週末邀約總表</x:Name>
-                  <x:WorksheetOptions>
-                    <x:DisplayGridlines/>
-                  </x:WorksheetOptions>
-                </x:ExcelWorksheet>
-              </x:ExcelWorksheets>
-            </x:ExcelWorkbook>
-          </xml>
-          <![endif]-->
-        </head>
-        <body style="font-family:'Microsoft JhengHei', sans-serif;">
-          <table>
-            <tr>
-              <td colspan="6" style="font-size:15pt; font-weight:bold; padding:8px 4px;">${esc(titleText)}</td>
-            </tr>
-            <tr>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:90px;">業務名稱</th>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:130px;">邀約客戶名稱</th>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:150px;">客戶聯絡方式</th>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:150px;">邀約車型</th>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:140px;">邀約時段</th>
-              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:320px;">邀約內容</th>
-            </tr>
-            ${tableRowsHtml}
-          </table>
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
       const fileTag = ui.masterWeekScope === 'current'
         ? `${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}`
         : new Date().toISOString().slice(0, 10);
-      link.href = url;
-      link.download = `週末邀約總表_${fileTag}.xls`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('📥 Excel 總表 (.xls) 已成功匯出下載！');
+
+      // 優先使用 SheetJS 產生真正的原生 .xlsx 格式（完全相容 Microsoft 365 / Office 365）
+      if (typeof XLSX !== 'undefined') {
+        try {
+          const titleText = ui.masterWeekScope === 'current'
+            ? `週末客戶邀約彙整總表 (${days[0].mmdd} ~ ${days[2].mmdd})`
+            : `週末客戶邀約彙整總表 (全部週次)`;
+
+          const aoa = [
+            [titleText],
+            ['業務名稱', '邀約客戶名稱', '客戶聯絡方式', '邀約車型', '邀約時段', '邀約內容']
+          ];
+
+          rows.forEach(r => {
+            aoa.push([
+              String(r.col1_rep || ''),
+              String(r.col2_customer || ''),
+              String(r.col3_contact || ''),
+              String(r.col4_car || ''),
+              String(r.col5_slot || ''),
+              String(r.col6_content || '')
+            ]);
+          });
+
+          const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+          // 設定各欄位適當寬度，讓 Office 365 開啟時版面整齊不擠壓
+          ws['!cols'] = [
+            { wch: 12 }, // 業務名稱
+            { wch: 18 }, // 邀約客戶名稱
+            { wch: 22 }, // 客戶聯絡方式
+            { wch: 22 }, // 邀約車型
+            { wch: 20 }, // 邀約時段
+            { wch: 45 }  // 邀約內容
+          ];
+
+          // 強制將資料列儲存格設為文字型態 ('s')，確保手機號碼開頭的 0 完整保留
+          for (let R = 2; R < aoa.length; R++) {
+            for (let C = 0; C < 6; C++) {
+              const cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+              if (ws[cellRef]) {
+                ws[cellRef].t = 's';
+                ws[cellRef].z = '@';
+              }
+            }
+          }
+
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, '週末邀約總表');
+          XLSX.writeFile(wb, `週末邀約總表_${fileTag}.xlsx`);
+          showToast('📥 標準 Excel 總表 (.xlsx) 已成功匯出！');
+          return;
+        } catch (err) {
+          console.error('XLSX export error:', err);
+        }
+      }
+
+      // 若處於完全無網路的離線環境，自動降級匯出 UTF-8 BOM CSV（Office 365 亦可直接正常開啟）
+      exportCsvReport();
     }
 
     function exportCsvReport() {
@@ -3322,6 +3318,9 @@ function doPost(e) {
         return showToast('請輸入客戶電話，或勾選「無電話（通訊軟體）」', true);
       }
 
+      const dayObj = ui.weekDates[ui.weekOffset][ui.apptDayIdx];
+      const note = $('inpApptNote').value.trim();
+      const uid = 'apt_' + Date.now();
       const contactStr = ui.apptIsMsgApp ? '通訊軟體聯繫(無電話)' : phone;
       const isTd = ui.apptPurpose === '預約試乘';
 
