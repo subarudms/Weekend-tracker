@@ -385,6 +385,66 @@
       font-size: 12px;
       font-weight: 700;
     }
+    .btn-edit-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 暫存批次總覽與計數徽章 */
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .count-badge.amber {
+      background: var(--warning);
+    }
+    .draft-card {
+      border: 2px solid #93c5fd;
+      background: #f8fafc;
+    }
+    .draft-card.editing {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .day-mini-stats {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .day-stat-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .edit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
 
     /* 列表卡片與標籤 */
     .item-card {
@@ -715,9 +775,15 @@
 
       <!-- 模式 A：有邀約客戶表單 -->
       <div id="formApptWrap">
+        <div id="draftEditBanner" class="edit-banner hidden">
+          <span>✏️ 正在修改暫存第 <strong id="editDraftIndexText">#1</strong> 筆資料</span>
+          <button type="button" class="btn-outline" style="padding:4px 8px; font-size:11px;" data-action="cancel-edit-draft">取消修改</button>
+        </div>
+
         <div class="card">
           <div class="card-title">
             <span class="card-title-left">🗓️ <span id="lblSecApptTime">預計來店日期與時段</span></span>
+            <span class="count-badge amber" id="topDraftCountBadge">待送出：0 筆</span>
           </div>
           <div class="form-group">
             <label class="label">選擇來店日 <span class="req">*</span></label>
@@ -787,8 +853,32 @@
         </div>
 
         <button type="button" class="btn-primary" data-action="submit-appt">
-          ➕ <span id="btnSubmitApptText">加入週末邀約名單</span>
+          ➕ <span id="btnSubmitApptText">加入週末邀約名單（累計第 1 筆）</span>
         </button>
+
+        <!-- 待送出邀約總覽清單（確認無誤後正式送出） -->
+        <div class="card draft-card" style="margin-top:14px;">
+          <div class="card-title">
+            <span class="card-title-left">📋 待送出邀約總覽清單</span>
+            <span class="count-badge" id="draftCardCountBadge">目前待送出：0 筆</span>
+          </div>
+          <div id="draftDayStatsRow" class="day-mini-stats"></div>
+          <div id="draftApptListContainer"></div>
+          <div id="draftConfirmActionWrap" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+            <button type="button" class="btn-success" data-action="commit-draft-appts">
+              ✅ <span id="btnCommitDraftText">確認無誤，正式送出全部 (0 筆)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 本週已正式送出紀錄（業務個人） -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-left">📨 本週已正式送出紀錄 (<span id="mySentApptCount">0</span>)</span>
+            <span class="badge-hint" id="lblMySentRepHint">僅顯示本人已送出</span>
+          </div>
+          <div id="mySentApptList"></div>
+        </div>
       </div>
 
       <!-- 模式 B：無邀約外展 / DM 發放表單 -->
@@ -1521,6 +1611,7 @@ function doPost(e) {
     // 全域狀態 state
     let state = {
       config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+      draftAppts: [],
       appts: [],
       fields: [],
       tracks: []
@@ -1535,6 +1626,7 @@ function doPost(e) {
       isManager: false,
       pendingTab: null,
       weekDates: { 0: [], 1: [] },
+      editingDraftId: null,
       apptDayIdx: 0,
       apptSlotGroup: 'morning', // 'morning' | 'afternoon' | 'evening'
       apptSlot: '09:00',
@@ -1717,6 +1809,7 @@ function doPost(e) {
 
       return {
         config: mergedConfig,
+        draftAppts: Array.isArray(parsed && parsed.draftAppts) ? parsed.draftAppts : [],
         appts: migratedAppts,
         fields: Array.isArray(parsed && parsed.fields) ? parsed.fields : [],
         tracks: Array.isArray(parsed && parsed.tracks) ? parsed.tracks : []
@@ -2218,6 +2311,116 @@ function doPost(e) {
       setHtml('fieldTypeGrid', activeOutreach.map(ot => `
         <button type="button" class="chip ${ui.fieldType === ot ? 'selected-blue' : ''}" data-action="set-field-type" data-val="${esc(ot)}">${esc(ot)}</button>
       `).join(''));
+
+      // 渲染該業務的「待送出暫存總覽清單」與筆數計數
+      const currentRep = repSel ? repSel.value : state.config.lastRep;
+      const myDrafts = (state.draftAppts || []).filter(d => d.rep === currentRep);
+      const draftCount = myDrafts.length;
+
+      setText('topDraftCountBadge', `待送出：${draftCount} 筆`);
+      setText('draftCardCountBadge', `目前待送出：${draftCount} 筆`);
+
+      const editBanner = $('draftEditBanner');
+      if (ui.editingDraftId) {
+        const editIdx = myDrafts.findIndex(d => d.id === ui.editingDraftId);
+        if (editIdx > -1) {
+          editBanner.classList.remove('hidden');
+          setText('editDraftIndexText', '#' + (editIdx + 1));
+          setText('btnSubmitApptText', `儲存修改（第 #${editIdx + 1} 筆）`);
+        } else {
+          ui.editingDraftId = null;
+          editBanner.classList.add('hidden');
+          setText('btnSubmitApptText', `加入週末邀約名單（累計第 ${draftCount + 1} 筆）`);
+        }
+      } else {
+        editBanner.classList.add('hidden');
+        setText('btnSubmitApptText', `加入週末邀約名單（累計第 ${draftCount + 1} 筆）`);
+      }
+
+      // 週五/週六/週日各日暫存筆數分佈
+      const friCnt = myDrafts.filter(d => d.dayName === '週五').length;
+      const satCnt = myDrafts.filter(d => d.dayName === '週六').length;
+      const sunCnt = myDrafts.filter(d => d.dayName === '週日').length;
+      setHtml('draftDayStatsRow', draftCount === 0 ? '' : `
+        <span class="day-stat-pill">週五：${friCnt} 筆</span>
+        <span class="day-stat-pill">週六：${satCnt} 筆</span>
+        <span class="day-stat-pill">週日：${sunCnt} 筆</span>
+      `);
+
+      const commitWrap = $('draftConfirmActionWrap');
+      if (draftCount > 0) {
+        commitWrap.classList.remove('hidden');
+        setText('btnCommitDraftText', `確認無誤，正式送出全部 (${draftCount} 筆)`);
+        setHtml('draftApptListContainer', myDrafts.map((a, idx) => {
+          const isEditing = a.id === ui.editingDraftId;
+          const purpose = a.visitPurpose || (a.testDrive ? '預約試乘' : '商談');
+          const pTagClass = purpose === '預約試乘' ? 'tag-green' : (purpose === '簽約' ? 'tag-red' : 'tag-blue');
+          const pIcon = purpose === '預約試乘' ? '🚗 ' : (purpose === '簽約' ? '✍️ ' : '🤝 ');
+          return `
+            <div class="item-card" style="margin-bottom:8px; ${isEditing ? 'border:2px solid var(--warning); background:#fffbeb;' : ''}">
+              <div class="item-header">
+                <div>
+                  <span class="tag tag-dark">#${idx + 1}</span>
+                  <span class="tag tag-blue">${esc(a.dayName)} ${esc(a.mmdd)} · ${esc(a.timeSlot)}</span>
+                  ${a.confidence ? `<span class="tag tag-amber">${esc(a.confidence)}</span>` : ''}
+                </div>
+                <div style="display:flex; gap:4px; flex-shrink:0;">
+                  <button type="button" class="btn-edit-sm" data-action="edit-draft" data-id="${esc(a.id)}">✏️ 修改</button>
+                  <button type="button" class="btn-danger-sm" data-action="del-draft" data-id="${esc(a.id)}">🗑️ 刪除</button>
+                </div>
+              </div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:4px;">
+                ${esc(a.customer)} <span style="font-size:12px; font-weight:600; color:var(--muted);">(${esc(a.contact)})</span>
+              </div>
+              <div>
+                ${(a.carModels || []).map(c => `<span class="tag tag-dark">${esc(c)}</span>`).join('')}
+                <span class="tag ${pTagClass}">${pIcon}${esc(purpose)}</span>
+                ${(a.needs || []).map(n => `<span class="tag tag-gray">${esc(n)}</span>`).join('')}
+              </div>
+              ${a.note ? `<div style="font-size:12px; color:var(--muted); margin-top:5px;">📝 ${esc(a.note)}</div>` : ''}
+            </div>
+          `;
+        }).join(''));
+      } else {
+        commitWrap.classList.add('hidden');
+        setHtml('draftApptListContainer', `
+          <div style="text-align:center; padding:16px 8px; color:var(--muted); font-size:12px;">
+            尚無待送出名單。請於上方輸入客戶資料並點擊「➕ 加入週末邀約名單」，系統會自動清空欄位方便您連續輸入多筆後再一併確認送出。
+          </div>
+        `);
+      }
+
+      // 渲染本週已正式送出紀錄（僅顯示本人）
+      const dateSet = days.map(d => d.fullDate);
+      const mySent = state.appts
+        .filter(a => a.rep === currentRep && dateSet.includes(a.fullDate))
+        .sort(sortByStaffAndTime);
+      setText('mySentApptCount', mySent.length);
+      setText('lblMySentRepHint', `${currentRep} 本週已送出`);
+      setHtml('mySentApptList', mySent.length === 0
+        ? `<div style="text-align:center; padding:14px; color:var(--muted); font-size:12px;">本週尚未正式送出任何邀約紀錄</div>`
+        : mySent.map(a => {
+            const purpose = a.visitPurpose || (a.testDrive ? '預約試乘' : '商談');
+            const pTagClass = purpose === '預約試乘' ? 'tag-green' : (purpose === '簽約' ? 'tag-red' : 'tag-blue');
+            return `
+              <div class="item-card" style="background:#f8fafc;">
+                <div class="item-header">
+                  <div>
+                    <span class="tag tag-green">✔ 已送出</span>
+                    <span class="tag tag-blue">${esc(a.dayName)} ${esc(a.mmdd)} · ${esc(a.timeSlot)}</span>
+                  </div>
+                </div>
+                <div style="font-size:13px; font-weight:800;">
+                  ${esc(a.customer)} <span style="font-size:12px; font-weight:600; color:var(--muted);">(${esc(a.contact)})</span>
+                </div>
+                <div style="margin-top:4px;">
+                  ${(a.carModels || []).map(c => `<span class="tag tag-dark">${esc(c)}</span>`).join('')}
+                  <span class="tag ${pTagClass}">${esc(purpose)}</span>
+                </div>
+              </div>
+            `;
+          }).join('')
+      );
 
       // 5張照片槽位渲染
       setText('photoCountText', ui.fieldPhotos.length);
@@ -2880,6 +3083,26 @@ function doPost(e) {
               handleSubmitAppt();
               break;
 
+            case 'edit-draft':
+              startEditDraft(id);
+              break;
+
+            case 'cancel-edit-draft':
+              cancelEditDraft();
+              break;
+
+            case 'del-draft':
+              state.draftAppts = state.draftAppts.filter(d => d.id !== id);
+              if (ui.editingDraftId === id) ui.editingDraftId = null;
+              saveState();
+              renderTab1();
+              showToast('🗑️ 已從待送出清單移除該筆資料');
+              break;
+
+            case 'commit-draft-appts':
+              commitDraftAppts();
+              break;
+
             case 'set-field-day':
               ui.fieldDayIdx = idx;
               renderTab1();
@@ -3302,6 +3525,21 @@ function doPost(e) {
     }
 
     // ==================== 10. 表單送出驗證與儲存 ====================
+    function clearApptFormInputs() {
+      $('inpCustName').value = '';
+      $('inpCustPhone').value = '';
+      $('inpApptNote').value = '';
+      ui.apptIsMsgApp = false;
+      ui.apptNeeds = [];
+      ui.editingDraftId = null;
+      const activeCars = getActiveNames(state.config.options.carModels);
+      ui.apptCars = activeCars[0] ? [activeCars[0]] : [];
+      const activePurposes = getActiveNames(state.config.options.visitPurposes);
+      ui.apptPurpose = activePurposes[0] || '預約試乘';
+      const activeConfs = getActiveNames(state.config.options.confidenceLevels);
+      ui.apptConf = activeConfs[0] || '';
+    }
+
     function handleSubmitAppt() {
       const rep = $('t1RepSelect').value;
       if (!rep) return showToast('請先選擇填報人員', true);
@@ -3320,11 +3558,38 @@ function doPost(e) {
 
       const dayObj = ui.weekDates[ui.weekOffset][ui.apptDayIdx];
       const note = $('inpApptNote').value.trim();
-      const uid = 'apt_' + Date.now();
       const contactStr = ui.apptIsMsgApp ? '通訊軟體聯繫(無電話)' : phone;
       const isTd = ui.apptPurpose === '預約試乘';
 
-      const record = {
+      if (ui.editingDraftId) {
+        const targetIdx = state.draftAppts.findIndex(d => d.id === ui.editingDraftId);
+        if (targetIdx > -1) {
+          state.draftAppts[targetIdx] = {
+            ...state.draftAppts[targetIdx],
+            fullDate: dayObj.fullDate,
+            mmdd: dayObj.mmdd,
+            dayName: dayObj.dayName,
+            timeSlot: ui.apptSlot,
+            rep,
+            customer,
+            contact: contactStr,
+            carModels: [...ui.apptCars],
+            visitPurpose: ui.apptPurpose,
+            testDrive: isTd,
+            needs: [...ui.apptNeeds],
+            confidence: ui.apptConf,
+            note
+          };
+        }
+        clearApptFormInputs();
+        saveState();
+        renderTab1();
+        showToast(`✅ 已更新「${customer}」的暫存資料，表單已清空！`);
+        return;
+      }
+
+      const uid = 'apt_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      const draftRecord = {
         id: uid,
         fullDate: dayObj.fullDate,
         mmdd: dayObj.mmdd,
@@ -3341,34 +3606,88 @@ function doPost(e) {
         note
       };
 
-      state.appts.push(record);
+      state.draftAppts.push(draftRecord);
+      clearApptFormInputs();
       saveState();
+      renderTab1();
 
-      syncToCloud({
-        uid,
-        recordType: 'appt',
-        date: record.fullDate,
-        mmdd: record.mmdd,
-        dayName: record.dayName,
-        timeSlot: record.timeSlot,
-        rep: record.rep,
-        customer: record.customer,
-        contact: record.contact,
-        carModels: record.carModels.join(' / '),
-        visitPurpose: record.visitPurpose,
-        testDrive: record.testDrive ? '是' : '否',
-        needs: record.needs.join('、'),
-        confidence: record.confidence,
-        note: record.note
+      const totalMyDrafts = state.draftAppts.filter(d => d.rep === rep).length;
+      showToast(`➕ 已加入「${customer}」（目前累計 ${totalMyDrafts} 筆），表單已清空可繼續輸入！`);
+      $('inpCustName').focus();
+    }
+
+    function startEditDraft(id) {
+      const item = state.draftAppts.find(d => d.id === id);
+      if (!item) return;
+
+      ui.editingDraftId = id;
+      const days = ui.weekDates[ui.weekOffset];
+      const dIdx = days.findIndex(d => d.fullDate === item.fullDate);
+      if (dIdx > -1) ui.apptDayIdx = dIdx;
+
+      ui.apptSlot = item.timeSlot || '09:00';
+      ui.apptSlotGroup = getSlotGroupByTime(ui.apptSlot);
+      $('inpCustName').value = item.customer || '';
+
+      if (item.contact === '通訊軟體聯繫(無電話)') {
+        ui.apptIsMsgApp = true;
+        $('inpCustPhone').value = '';
+      } else {
+        ui.apptIsMsgApp = false;
+        $('inpCustPhone').value = item.contact || '';
+      }
+
+      ui.apptCars = Array.isArray(item.carModels) ? [...item.carModels] : [];
+      ui.apptPurpose = item.visitPurpose || (item.testDrive ? '預約試乘' : '商談');
+      ui.apptNeeds = Array.isArray(item.needs) ? [...item.needs] : [];
+      ui.apptConf = item.confidence || '';
+      $('inpApptNote').value = item.note || '';
+
+      renderTab1();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`✏️ 已載入「${item.customer}」至上方表單進行修改`);
+    }
+
+    function cancelEditDraft() {
+      clearApptFormInputs();
+      renderTab1();
+      showToast('已取消修改並清空表單');
+    }
+
+    async function commitDraftAppts() {
+      const rep = $('t1RepSelect').value;
+      const myDrafts = state.draftAppts.filter(d => d.rep === rep);
+      if (myDrafts.length === 0) {
+        return showToast('目前沒有待送出的暫存資料', true);
+      }
+
+      const count = myDrafts.length;
+      myDrafts.forEach(record => {
+        state.appts.push(record);
+        syncToCloud({
+          uid: record.id,
+          recordType: 'appt',
+          date: record.fullDate,
+          mmdd: record.mmdd,
+          dayName: record.dayName,
+          timeSlot: record.timeSlot,
+          rep: record.rep,
+          customer: record.customer,
+          contact: record.contact,
+          carModels: record.carModels.join(' / '),
+          visitPurpose: record.visitPurpose,
+          testDrive: record.testDrive ? '是' : '否',
+          needs: record.needs.join('、'),
+          confidence: record.confidence,
+          note: record.note
+        });
       });
 
-      $('inpCustName').value = '';
-      $('inpCustPhone').value = '';
-      $('inpApptNote').value = '';
-      ui.apptIsMsgApp = false;
-      ui.apptNeeds = [];
+      state.draftAppts = state.draftAppts.filter(d => d.rep !== rep);
+      clearApptFormInputs();
+      saveState();
       renderTab1();
-      showToast(`✅ 已成功送出「${customer}」的週末邀約！`);
+      showToast(`🎉 確認無誤！已正式送出 ${count} 筆週末邀約名單！`);
     }
 
     function handleSubmitField() {
