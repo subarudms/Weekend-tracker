@@ -58,7 +58,7 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
     }
     .header-inner {
-      max-width: 560px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 12px 14px;
     }
@@ -121,7 +121,7 @@
 
     /* 主容器與卡片 */
     .container {
-      max-width: 560px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 12px 14px;
     }
@@ -141,6 +141,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 6px;
     }
     .card-title-left { display: flex; align-items: center; gap: 6px; }
@@ -235,6 +236,7 @@
       border: 2px solid var(--border);
       background: #fff;
       text-align: center;
+      cursor: pointer;
     }
     .day-btn.selected {
       background: var(--accent);
@@ -290,6 +292,7 @@
       font-size: 11px;
       color: var(--muted);
       font-weight: 700;
+      cursor: pointer;
     }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-del {
@@ -326,6 +329,17 @@
       font-weight: 800;
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .btn-excel {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #15803d;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
     .btn-outline {
       padding: 8px 12px;
       border-radius: 9px;
@@ -334,6 +348,10 @@
       color: #334155;
       font-size: 12px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
     .btn-danger-sm {
       padding: 6px 10px;
@@ -374,6 +392,114 @@
     .tag-amber { background: var(--warning-soft); color: var(--warning); }
     .tag-red { background: var(--danger-soft); color: var(--danger); }
     .tag-gray { background: #f1f5f9; color: #475569; }
+
+    /* 全員回覆進度狀態膠囊 */
+    .reply-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .reply-banner.done {
+      background: var(--success-soft);
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+    .reply-banner.pending {
+      background: var(--warning-soft);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .rep-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .rep-pill.replied {
+      background: var(--success-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .rep-pill.waiting {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* 彙整總表 (Master Table) 樣式 */
+    .master-filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .master-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    .master-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 10px 10px;
+      white-space: nowrap;
+      border-bottom: 2px solid #334155;
+    }
+    .master-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+    .master-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .master-table tbody tr.row-outreach {
+      background: #f0fdf4;
+    }
+    .master-table th:first-child,
+    .master-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      font-weight: 800;
+      border-right: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .master-table th:first-child {
+      background: #0f172a;
+      z-index: 3;
+    }
+    .master-table tbody tr:nth-child(odd) td:first-child {
+      background: #ffffff;
+    }
+    .master-table tbody tr:nth-child(even) td:first-child {
+      background: #f8fafc;
+    }
+    .master-table tbody tr.row-outreach td:first-child {
+      background: #f0fdf4;
+    }
 
     /* 戰情數據卡 */
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -434,7 +560,7 @@
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .bottom-nav-inner {
-      max-width: 560px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       gap: 6px;
@@ -631,7 +757,7 @@
             <div id="apptConfGrid" class="grid-3"></div>
           </div>
           <div class="form-group">
-            <label class="label">備註說明（車色偏好、同行家人、特殊需求）</label>
+            <label class="label">邀約內容與備註（車色偏好、同行家人、特殊需求）</label>
             <textarea id="inpApptNote" class="textarea" rows="2" placeholder="例：看白色款、帶太太與小孩一起來..."></textarea>
           </div>
         </div>
@@ -766,6 +892,78 @@
 
     <!-- ==================== 分頁 3：戰情總覽 (主管權限) ==================== -->
     <section id="secTab3" class="hidden">
+
+      <!-- 1. 全員回覆進度看板 -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-left">✅ 全員回覆進度監控</span>
+          <button type="button" class="btn-outline" id="btnCloudPull" data-action="pull-cloud-data">🔄 雲端同步讀取</button>
+        </div>
+        <div id="replyProgressBanner" class="reply-banner pending">
+          <span>⏳ 統計中...</span>
+        </div>
+        <div id="replyStaffPills" class="flex-wrap"></div>
+      </div>
+
+      <!-- 2. 週末邀約彙整總表 (標準六欄式 + Excel 匯出) -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-left">📑 週末邀約彙整總表 (<span id="masterRowCount">0</span> 筆)</span>
+          <span class="badge-hint">左右滑動檢視完整欄位</span>
+        </div>
+
+        <div class="master-filter-bar">
+          <div>
+            <label class="label" style="margin-bottom:3px;">篩選週次範圍</label>
+            <select id="selMasterWeek" class="select" style="padding:7px 10px; font-size:12px;">
+              <option value="current">目前所選週末</option>
+              <option value="all">全部週次紀錄</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" style="margin-bottom:3px;">篩選業務專員</label>
+            <select id="selMasterRep" class="select" style="padding:7px 10px; font-size:12px;">
+              <option value="ALL">全部業務人員</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-row" id="chkMasterOutreachWrap" style="margin-top:0; margin-bottom:10px; padding:7px 10px; font-size:12px;">
+          <input type="checkbox" id="chkMasterIncludeOutreach" />
+          <span>📍 總表一併納入「無邀約（外展 / DM 發放）」執行紀錄</span>
+        </label>
+
+        <div class="table-scroll-wrap">
+          <table class="master-table" id="masterSummaryTable">
+            <thead>
+              <tr>
+                <th>業務名稱</th>
+                <th>邀約客戶名稱</th>
+                <th>客戶聯絡方式</th>
+                <th>邀約車型</th>
+                <th>邀約時段</th>
+                <th>邀約內容</th>
+              </tr>
+            </thead>
+            <tbody id="masterTableBody">
+              <tr><td colspan="6" style="text-align:center; padding:18px; color:var(--muted);">載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Excel / CSV 匯出按鈕群 -->
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn-excel" data-action="export-excel">
+            📥 匯出 Excel 總表 (.xls)
+          </button>
+          <div class="grid-2">
+            <button type="button" class="btn-outline" data-action="export-csv">📄 匯出 CSV 檔 (.csv)</button>
+            <button type="button" class="btn-outline" data-action="copy-line">📋 複製 LINE 戰報</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 關鍵戰情 KPI -->
       <div class="kpi-grid">
         <div class="kpi-box">
           <div class="kpi-label">本週邀約總組數</div>
@@ -785,7 +983,7 @@
         </div>
       </div>
 
-      <!-- 五六日來店分佈 -->
+      <!-- 4. 五六日來店分佈 -->
       <div class="card">
         <div class="card-title">
           <span class="card-title-left">📊 五・六・日來店分佈與試乘車調度</span>
@@ -794,28 +992,25 @@
         <div id="dashTdCars" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);"></div>
       </div>
 
-      <!-- LINE 戰報一鍵複製 -->
+      <!-- 5. LINE 戰報文案預覽 -->
       <div class="card" style="background:#0f172a; color:#fff; border-color:#1e293b;">
         <div class="card-title" style="color:#34d399;">
           <span class="card-title-left">💬 LINE 群組戰報預覽</span>
-          <button type="button" class="btn-outline" style="background:#1e293b; color:#e2e8f0; border-color:#334155;" data-action="export-csv">📥 匯出 CSV</button>
+          <button type="button" class="btn-outline" style="background:#1e293b; color:#e2e8f0; border-color:#334155;" data-action="copy-line">📋 一鍵複製</button>
         </div>
-        <textarea id="txtLineReport" class="textarea" rows="8" readonly style="background:#1e293b; color:#f8fafc; border-color:#334155; font-size:12px; font-family:monospace;"></textarea>
-        <button type="button" class="btn-success" style="margin-top:10px;" data-action="copy-line">
-          📋 一鍵複製 LINE 戰報文案
-        </button>
+        <textarea id="txtLineReport" class="textarea" rows="7" readonly style="background:#1e293b; color:#f8fafc; border-color:#334155; font-size:12px; font-family:monospace;"></textarea>
       </div>
 
-      <!-- 全店邀約明細 -->
+      <!-- 6. 全店邀約卡片明細（可單筆刪除） -->
       <div class="card">
         <div class="card-title">
-          <span class="card-title-left">📅 全店週末邀約明細 (<span id="dashApptCount">0</span>)</span>
+          <span class="card-title-left">📅 全店週末邀約管理 (<span id="dashApptCount">0</span>)</span>
           <button type="button" class="btn-danger-sm" data-action="clear-week-appts">清空本週邀約</button>
         </div>
         <div id="dashApptList"></div>
       </div>
 
-      <!-- 全店外展與照片明細 -->
+      <!-- 7. 全店外展與照片明細 -->
       <div class="card">
         <div class="card-title">
           <span class="card-title-left">📍 全店外展 / DM 執行明細 (<span id="dashFieldCount">0</span>)</span>
@@ -915,7 +1110,10 @@
             <button type="button" class="btn-primary" data-action="save-gas">💾 儲存雲端網址</button>
             <button type="button" class="btn-outline" style="white-space:nowrap;" data-action="copy-gas-code">📋 複製 GAS 範本</button>
           </div>
-          <textarea id="txtGasTemplate" class="textarea" rows="5" readonly style="font-size:11px; font-family:monospace;"></textarea>
+          <p style="font-size:11px; color:var(--muted); margin:0 0 6px 0;">
+            💡 此範本同時包含 <strong>doPost</strong>（自動寫入「邀約總表」六欄資料與儲存 5 張現場照）與 <strong>doGet</strong>（供主管點選「雲端同步讀取」彙整全體業務回報）：
+          </p>
+          <textarea id="txtGasTemplate" class="textarea" rows="6" readonly style="font-size:11px; font-family:monospace;"></textarea>
         </div>
 
         <div class="card">
@@ -959,7 +1157,7 @@
   <div id="modalPwd" class="modal-backdrop hidden">
     <div class="modal-box">
       <h3 class="modal-title">🔐 主管權限驗證</h3>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 12px 0;">請輸入主管密碼以解鎖全店戰情總覽與後台管理功能（預設密碼：1234）。</p>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 12px 0;">請輸入主管密碼以解鎖全店戰情總覽、彙整總表與後台管理功能（預設密碼：1234）。</p>
       <input type="password" id="inpLoginPwd" class="input" placeholder="請輸入主管密碼" style="margin-bottom:12px;" />
       <div class="grid-2">
         <button type="button" class="btn-outline" data-action="close-modal" data-modal="modalPwd">取消</button>
@@ -1156,6 +1354,37 @@
   Logger.log("試算表與雲端硬碟權限授權成功");
 }
 
+// 供主管前端點選「雲端同步讀取」拉取所有業務已送出的資料
+function doGet(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("邀約總表");
+    var rows = [];
+    if (sheet && sheet.getLastRow() > 1) {
+      var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, 9).getValues();
+      rows = data.map(function(r) {
+        return {
+          rep: String(r[0] || ""),
+          customer: String(r[1] || ""),
+          contact: String(r[2] || ""),
+          carText: String(r[3] || ""),
+          slotText: String(r[4] || ""),
+          contentText: String(r[5] || ""),
+          fullDate: String(r[6] || ""),
+          recordType: String(r[7] || "appt"),
+          uid: String(r[8] || "")
+        };
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", rows: rows }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", msg: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// 接收業務前端送出的邀約、外展照片或追蹤紀錄
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
@@ -1164,7 +1393,27 @@ function doPost(e) {
     }
     var data = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheetName = data.recordType === "field" ? "外展DM回報" : (data.recordType === "track" ? "上週未成交追蹤" : "週末邀約預估");
+
+    // 1. 寫入標準六欄式「邀約總表」(方便直接檢視與匯出 Excel)
+    if (data.recordType === "appt" || data.recordType === "field") {
+      var masterSheet = ss.getSheetByName("邀約總表");
+      if (!masterSheet) {
+        masterSheet = ss.insertSheet("邀約總表");
+        masterSheet.appendRow(["業務名稱", "邀約客戶名稱", "客戶聯絡方式", "邀約車型", "邀約時段", "邀約內容", "系統日期", "類型", "識別碼"]);
+      }
+      var mCust = data.recordType === "field" ? ("[外展/DM] " + (data.outreachType || "")) : (data.customer || "");
+      var mContact = data.recordType === "field" ? ("地點：" + (data.location || "")) : (data.contact || "");
+      var mCar = data.recordType === "field" ? ("發放 " + (data.qty || 0) + " 份") : ((data.carModels || "") + (data.testDrive === "是" ? "【需試乘】" : ""));
+      var mSlot = (data.dayName || "") + " " + (data.mmdd || data.date || "") + (data.timeSlot ? (" " + data.timeSlot) : "");
+      var mContent = data.recordType === "field"
+        ? (data.note || "外展/DM執行回報")
+        : ([data.confidence, data.needs, data.note].filter(Boolean).join("｜"));
+
+      masterSheet.appendRow([data.rep || "", mCust, mContact, mCar, mSlot, mContent, data.date || "", data.recordType, data.uid || ("id_" + new Date().getTime())]);
+    }
+
+    // 2. 分類明細工作表與外展照片存檔
+    var sheetName = data.recordType === "field" ? "外展DM明細" : (data.recordType === "track" ? "上週未成交追蹤" : "週末邀約明細");
     var sheet = ss.getSheetByName(sheetName);
     if (!sheet) {
       sheet = ss.insertSheet(sheetName);
@@ -1238,6 +1487,9 @@ function doPost(e) {
       trkUnclosed: [],
       trkTimeframe: '',
       trkLoss: [],
+      masterWeekScope: 'current', // 'current' | 'all'
+      masterRepFilter: 'ALL',
+      masterIncludeOutreach: false,
       confirmCb: null
     };
 
@@ -1273,7 +1525,7 @@ function doPost(e) {
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.className = 'toast';
-      }, 2500);
+      }, 2600);
     }
 
     function calcWeekendDates(offsetWeeks = 0) {
@@ -1307,7 +1559,13 @@ function doPost(e) {
       return 'evening';
     }
 
-    function sortByTimeSlot(a, b) {
+    function sortByStaffAndTime(a, b) {
+      const staffNames = (state.config.staff || []).map(s => s.name);
+      const idxA = staffNames.indexOf(a.rep);
+      const idxB = staffNames.indexOf(b.rep);
+      const orderA = idxA === -1 ? 999 : idxA;
+      const orderB = idxB === -1 ? 999 : idxB;
+      if (orderA !== orderB) return orderA - orderB;
       if (a.fullDate !== b.fullDate) return String(a.fullDate || '').localeCompare(String(b.fullDate || ''));
       return String(a.timeSlot || '').localeCompare(String(b.timeSlot || ''));
     }
@@ -1394,7 +1652,7 @@ function doPost(e) {
       }
     }
 
-    // ==================== 5. 雲端背景同步 ====================
+    // ==================== 5. 雲端背景寫入與雙向讀取 ====================
     async function syncToCloud(payload) {
       const url = String(state.config.gasUrl || '').trim();
       if (!url) return;
@@ -1410,7 +1668,260 @@ function doPost(e) {
       }
     }
 
-    // ==================== 6. 全站渲染引擎 ====================
+    async function pullFromCloud() {
+      const url = String(state.config.gasUrl || '').trim();
+      if (!url) {
+        showToast('請先於後台設定 Google Apps Script 網址', true);
+        return;
+      }
+      const btn = $('btnCloudPull');
+      if (btn) btn.textContent = '⏳ 同步中...';
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.status === 'ok' && Array.isArray(json.rows)) {
+          let addedCount = 0;
+          const existingIds = new Set([
+            ...state.appts.map(a => a.id),
+            ...state.fields.map(f => f.id)
+          ]);
+
+          json.rows.forEach((r, idx) => {
+            const uid = r.uid || ('cloud_' + idx + '_' + r.rep + '_' + r.customer + '_' + r.slotText);
+            if (existingIds.has(uid)) return;
+            existingIds.add(uid);
+
+            if (r.recordType === 'field') {
+              const parts = String(r.slotText || '').split(' ');
+              state.fields.push({
+                id: uid,
+                fullDate: r.fullDate || '',
+                dayName: parts[0] || '',
+                mmdd: parts[1] || r.fullDate || '',
+                rep: r.rep || '',
+                outreachType: String(r.customer || '').replace(/^\[外展\/DM\]\s*/, ''),
+                location: String(r.contact || '').replace(/^地點：/, ''),
+                qty: parseInt(String(r.carText || '').replace(/\D/g, ''), 10) || 0,
+                photos: [],
+                note: r.contentText || ''
+              });
+              addedCount++;
+            } else {
+              const parts = String(r.slotText || '').split(' ');
+              const hasTd = String(r.carText || '').includes('【需試乘】');
+              const cleanCars = String(r.carText || '').replace('【需試乘】', '').split('/').map(s => s.trim()).filter(Boolean);
+              state.appts.push({
+                id: uid,
+                fullDate: r.fullDate || '',
+                dayName: parts[0] || '',
+                mmdd: parts[1] || '',
+                timeSlot: parts[2] || r.slotText || '',
+                rep: r.rep || '',
+                customer: r.customer || '',
+                contact: r.contact || '',
+                carModels: cleanCars.length > 0 ? cleanCars : ['未指定'],
+                testDrive: hasTd,
+                needs: [],
+                confidence: '',
+                note: r.contentText || ''
+              });
+              addedCount++;
+            }
+          });
+
+          saveState();
+          renderTab3();
+          showToast(addedCount > 0 ? `✅ 已從雲端同步匯入 ${addedCount} 筆新回報！` : '✅ 雲端資料已是最新狀態');
+        } else {
+          showToast('⚠️ 雲端尚未開啟 doGet 讀取，請更新後台 GAS 範本', true);
+        }
+      } catch (err) {
+        console.error('Pull cloud error:', err);
+        showToast('❌ 無法讀取雲端資料，請確認 GAS 已更新並重新部署', true);
+      } finally {
+        if (btn) btn.textContent = '🔄 雲端同步讀取';
+      }
+    }
+
+    // ==================== 6. 標準六欄式總表資料建構與 Excel 匯出 ====================
+    function buildMasterRows() {
+      const days = ui.weekDates[ui.weekOffset];
+      const dateSet = days.map(d => d.fullDate);
+
+      let appts = state.appts.slice();
+      let fields = state.fields.slice();
+
+      if (ui.masterWeekScope === 'current') {
+        appts = appts.filter(a => dateSet.includes(a.fullDate));
+        fields = fields.filter(f => dateSet.includes(f.fullDate));
+      }
+
+      if (ui.masterRepFilter !== 'ALL') {
+        appts = appts.filter(a => a.rep === ui.masterRepFilter);
+        fields = fields.filter(f => f.rep === ui.masterRepFilter);
+      }
+
+      const combined = [];
+
+      appts.forEach(a => {
+        const carsStr = (a.carModels || []).join(' / ') + (a.testDrive ? '【需試乘】' : '');
+        const slotStr = `${a.dayName || ''} ${a.mmdd || a.fullDate || ''} ${a.timeSlot || ''}`.trim();
+        const contentParts = [];
+        if (a.confidence) contentParts.push(a.confidence);
+        if (a.needs && a.needs.length > 0) contentParts.push('需求：' + a.needs.join('、'));
+        if (a.note) contentParts.push('備註：' + a.note);
+
+        combined.push({
+          isOutreach: false,
+          rep: a.rep || '',
+          fullDate: a.fullDate || '',
+          timeSlot: a.timeSlot || '',
+          col1_rep: a.rep || '',
+          col2_customer: a.customer || '',
+          col3_contact: a.contact || '',
+          col4_car: carsStr,
+          col5_slot: slotStr,
+          col6_content: contentParts.join('｜') || '一般賞車邀約'
+        });
+      });
+
+      if (ui.masterIncludeOutreach) {
+        fields.forEach(f => {
+          const slotStr = `${f.dayName || ''} ${f.mmdd || f.fullDate || ''} (外展/DM)`.trim();
+          const photoCount = (f.photos || []).length;
+          const contentParts = [
+            `地點：${f.location || '未填'}`,
+            `發放：${f.qty || 0} 份`
+          ];
+          if (photoCount > 0) contentParts.push(`現場照 ${photoCount} 張`);
+          if (f.note) contentParts.push(`心得：${f.note}`);
+
+          combined.push({
+            isOutreach: true,
+            rep: f.rep || '',
+            fullDate: f.fullDate || '',
+            timeSlot: '99:99',
+            col1_rep: f.rep || '',
+            col2_customer: `[外展/DM] ${f.outreachType || ''}`,
+            col3_contact: `地點：${f.location || '無'}`,
+            col4_car: `DM/接觸 ${f.qty || 0} 份`,
+            col5_slot: slotStr,
+            col6_content: contentParts.join('｜')
+          });
+        });
+      }
+
+      combined.sort(sortByStaffAndTime);
+      return combined;
+    }
+
+    function exportExcelMasterTable() {
+      const rows = buildMasterRows();
+      if (rows.length === 0) {
+        showToast('目前篩選條件下無資料可匯出 Excel', true);
+        return;
+      }
+
+      const days = ui.weekDates[ui.weekOffset];
+      const titleText = ui.masterWeekScope === 'current'
+        ? `週末客戶邀約彙整總表 (${days[0].mmdd} ~ ${days[2].mmdd})`
+        : `週末客戶邀約彙整總表 (全部週次)`;
+
+      const tableRowsHtml = rows.map(r => `
+        <tr>
+          <td style="border:1px solid #94a3b8; padding:6px 8px; font-weight:bold;">${esc(r.col1_rep)}</td>
+          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col2_customer)}</td>
+          <td style="border:1px solid #94a3b8; padding:6px 8px; mso-number-format:'\\@';">${esc(r.col3_contact)}</td>
+          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col4_car)}</td>
+          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col5_slot)}</td>
+          <td style="border:1px solid #94a3b8; padding:6px 8px;">${esc(r.col6_content)}</td>
+        </tr>
+      `).join('');
+
+      const excelHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>週末邀約總表</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+        </head>
+        <body style="font-family:'Microsoft JhengHei', sans-serif;">
+          <table>
+            <tr>
+              <td colspan="6" style="font-size:15pt; font-weight:bold; padding:8px 4px;">${esc(titleText)}</td>
+            </tr>
+            <tr>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:90px;">業務名稱</th>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:130px;">邀約客戶名稱</th>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:150px;">客戶聯絡方式</th>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:150px;">邀約車型</th>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:140px;">邀約時段</th>
+              <th style="background:#0f172a; color:#ffffff; border:1px solid #334155; padding:8px; width:320px;">邀約內容</th>
+            </tr>
+            ${tableRowsHtml}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const fileTag = ui.masterWeekScope === 'current'
+        ? `${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}`
+        : new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `週末邀約總表_${fileTag}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📥 Excel 總表 (.xls) 已成功匯出下載！');
+    }
+
+    function exportCsvReport() {
+      const rows = buildMasterRows();
+      if (rows.length === 0) return showToast('目前篩選條件下無資料可匯出', true);
+
+      const headers = ['業務名稱', '邀約客戶名稱', '客戶聯絡方式', '邀約車型', '邀約時段', '邀約內容'];
+      const csvLines = rows.map(r => [
+        r.col1_rep,
+        r.col2_customer,
+        r.col3_contact,
+        r.col4_car,
+        r.col5_slot,
+        r.col6_content
+      ].map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...csvLines].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const days = ui.weekDates[ui.weekOffset];
+      link.href = url;
+      link.download = `週末邀約總表_${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📄 CSV 總表已匯出下載！');
+    }
+
+    // ==================== 7. 全站渲染引擎 ====================
     function applyDynamicLabels() {
       const L = state.config.labels || DEFAULT_LABELS;
       setText('hdrAppTitle', L.appTitle);
@@ -1493,7 +2004,7 @@ function doPost(e) {
         </div>
       `).join(''));
 
-      // 邀約時段 (08:30 - 21:00 每30分鐘，支援上/下/晚分組快選)
+      // 邀約時段
       const activeSlots = getActiveNames(state.config.options.timeSlots);
       if (!activeSlots.includes(ui.apptSlot)) {
         ui.apptSlot = activeSlots[0] || '09:00';
@@ -1680,9 +2191,92 @@ function doPost(e) {
 
       const weekAppts = state.appts
         .filter(a => dateSet.includes(a.fullDate))
-        .sort(sortByTimeSlot);
+        .sort(sortByStaffAndTime);
       const weekFields = state.fields.filter(f => dateSet.includes(f.fullDate));
 
+      // --- 1. 全員回覆進度看板 ---
+      const activeStaff = getActiveNames(state.config.staff);
+      let repliedStaffCount = 0;
+      const pillsHtml = activeStaff.map(name => {
+        const aCnt = weekAppts.filter(a => a.rep === name).length;
+        const fCnt = weekFields.filter(f => f.rep === name).length;
+        const hasReplied = (aCnt + fCnt) > 0;
+        if (hasReplied) repliedStaffCount++;
+
+        let statusTag = '';
+        if (aCnt > 0 && fCnt > 0) statusTag = `${aCnt}邀約+${fCnt}外展`;
+        else if (aCnt > 0) statusTag = `${aCnt}組邀約`;
+        else if (fCnt > 0) statusTag = `外展/DM(${fCnt})`;
+        else statusTag = '尚未回覆';
+
+        return `
+          <span class="rep-pill ${hasReplied ? 'replied' : 'waiting'}">
+            ${hasReplied ? '✅' : '⏳'} ${esc(name)} (${statusTag})
+          </span>
+        `;
+      }).join('');
+
+      setHtml('replyStaffPills', pillsHtml || `<span style="font-size:12px; color:var(--muted);">尚無啟用中的業務名單</span>`);
+
+      const bannerEl = $('replyProgressBanner');
+      if (bannerEl) {
+        if (activeStaff.length > 0 && repliedStaffCount >= activeStaff.length) {
+          bannerEl.className = 'reply-banner done';
+          bannerEl.innerHTML = `<span>🎉 全體業務已全數回覆完成！（${repliedStaffCount} / ${activeStaff.length} 人）</span><span>可立即匯出總表</span>`;
+        } else {
+          const remain = Math.max(0, activeStaff.length - repliedStaffCount);
+          bannerEl.className = 'reply-banner pending';
+          bannerEl.innerHTML = `<span>📊 目前已回覆：${repliedStaffCount} / ${activeStaff.length} 人</span><span>尚有 ${remain} 人未回報</span>`;
+        }
+      }
+
+      // --- 2. 標準六欄式彙整總表 ---
+      const selWeekEl = $('selMasterWeek');
+      if (selWeekEl) selWeekEl.value = ui.masterWeekScope;
+
+      const selRepEl = $('selMasterRep');
+      if (selRepEl) {
+        const allRepsInRecords = Array.from(new Set([
+          ...activeStaff,
+          ...state.appts.map(a => a.rep),
+          ...state.fields.map(f => f.rep)
+        ].filter(Boolean)));
+        selRepEl.innerHTML = `<option value="ALL">全部業務人員 (${allRepsInRecords.length}人)</option>` +
+          allRepsInRecords.map(r => `<option value="${esc(r)}" ${r === ui.masterRepFilter ? 'selected' : ''}>${esc(r)}</option>`).join('');
+      }
+
+      const chkOutreach = $('chkMasterIncludeOutreach');
+      const chkOutreachWrap = $('chkMasterOutreachWrap');
+      if (chkOutreach && chkOutreachWrap) {
+        chkOutreach.checked = ui.masterIncludeOutreach;
+        chkOutreachWrap.className = 'check-row' + (ui.masterIncludeOutreach ? ' checked' : '');
+      }
+
+      const masterRows = buildMasterRows();
+      setText('masterRowCount', masterRows.length);
+
+      if (masterRows.length === 0) {
+        setHtml('masterTableBody', `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:22px; color:var(--muted);">
+              目前篩選條件下尚無邀約資料（可切換「全部週次」或勾選納入外展/DM 紀錄）
+            </td>
+          </tr>
+        `);
+      } else {
+        setHtml('masterTableBody', masterRows.map(r => `
+          <tr class="${r.isOutreach ? 'row-outreach' : ''}">
+            <td>${esc(r.col1_rep)}</td>
+            <td><strong>${esc(r.col2_customer)}</strong></td>
+            <td>${esc(r.col3_contact)}</td>
+            <td><span class="tag ${r.isOutreach ? 'tag-green' : 'tag-dark'}" style="margin:0;">${esc(r.col4_car)}</span></td>
+            <td style="white-space:nowrap;">${esc(r.col5_slot)}</td>
+            <td>${esc(r.col6_content)}</td>
+          </tr>
+        `).join(''));
+      }
+
+      // --- 3. KPI 指標 ---
       const highCount = weekAppts.filter(a => String(a.confidence || '').includes('A')).length;
       const tdCount = weekAppts.filter(a => a.testDrive).length;
       const holdCount = state.tracks.filter(t => t.status === 'hold').length;
@@ -1693,7 +2287,7 @@ function doPost(e) {
       setText('kpiFieldCount', weekFields.length + ' 場');
       setText('kpiTrackSummary', `${holdCount} / ${lostCount}`);
 
-      // 三日分佈進度條
+      // --- 4. 三日分佈進度條 ---
       const total = weekAppts.length;
       setHtml('dashDayDist', days.map(d => {
         const sub = weekAppts.filter(a => a.fullDate === d.fullDate);
@@ -1722,7 +2316,7 @@ function doPost(e) {
           tdEntries.map(([c, n]) => `<span class="tag tag-green">${esc(c)} × ${n}組</span>`).join('')
       );
 
-      // 全店邀約明細
+      // --- 5. 全店邀約明細 ---
       setText('dashApptCount', weekAppts.length);
       setHtml('dashApptList', weekAppts.length === 0
         ? `<div style="text-align:center; padding:16px; color:var(--muted); font-size:12px;">本週尚無邀約紀錄</div>`
@@ -1731,7 +2325,7 @@ function doPost(e) {
             <div class="item-header">
               <div>
                 <span class="tag tag-blue">${esc(a.dayName)} ${esc(a.mmdd)} · ${esc(a.timeSlot)}</span>
-                <span class="tag tag-amber">${esc(a.confidence)}</span>
+                ${a.confidence ? `<span class="tag tag-amber">${esc(a.confidence)}</span>` : ''}
               </div>
               <button type="button" class="btn-danger-sm" data-action="del-appt" data-id="${esc(a.id)}">刪除</button>
             </div>
@@ -1749,7 +2343,7 @@ function doPost(e) {
         `).join('')
       );
 
-      // 全店外展明細
+      // --- 6. 全店外展明細 ---
       setText('dashFieldCount', weekFields.length);
       setHtml('dashFieldList', weekFields.length === 0
         ? `<div style="text-align:center; padding:16px; color:var(--muted); font-size:12px;">本週尚無外展 / DM 回報</div>`
@@ -1776,11 +2370,12 @@ function doPost(e) {
         `).join('')
       );
 
-      // 生成 LINE 群組戰報
+      // --- 7. 生成 LINE 群組戰報 ---
       const L = state.config.labels;
       const lines = [];
       lines.push(`📊【${L.appTitle}】`);
       lines.push(`📅 週期：${days[0].mmdd}(五) ~ ${days[2].mmdd}(日)`);
+      lines.push(`✅ 回覆進度：${repliedStaffCount} / ${activeStaff.length} 人`);
       lines.push(`📈 邀約總計：${weekAppts.length} 組（🔥A級 ${highCount} 組｜🚗試乘 ${tdCount} 組）`);
       lines.push(`📍 外展/DM：${weekFields.length} 場`);
       lines.push(`━━━━━━━━━━━━━━`);
@@ -1895,7 +2490,7 @@ function doPost(e) {
       if (ui.tab === 4) renderTab4();
     }
 
-    // ==================== 7. 照片壓縮處理 ====================
+    // ==================== 8. 照片壓縮處理 ====================
     function compressImageFile(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1924,7 +2519,7 @@ function doPost(e) {
       });
     }
 
-    // ==================== 8. 統一事件委派與業務邏輯 ====================
+    // ==================== 9. 統一事件委派與業務邏輯 ====================
     function getTargetAdminArray(listType) {
       if (listType === 'staff') return state.config.staff;
       if (listType === 'salutation') return state.config.salutations;
@@ -1940,10 +2535,8 @@ function doPost(e) {
     }
 
     function initEvents() {
-      // 全域點擊事件委派
       document.addEventListener('click', function(e) {
         try {
-          // 1. 後台子分頁切換
           const admTabBtn = e.target.closest('[data-admin-tab]');
           if (admTabBtn) {
             ui.adminTab = admTabBtn.getAttribute('data-admin-tab') || 'staff';
@@ -1951,7 +2544,6 @@ function doPost(e) {
             return;
           }
 
-          // 2. 通用動作按鈕
           const actEl = e.target.closest('[data-action]');
           if (!actEl) return;
           const act = actEl.getAttribute('data-action');
@@ -2175,7 +2767,19 @@ function doPost(e) {
               });
               break;
 
-            // 分頁 3：戰情總覽
+            // 分頁 3：戰情總覽與匯出
+            case 'pull-cloud-data':
+              pullFromCloud();
+              break;
+
+            case 'export-excel':
+              exportExcelMasterTable();
+              break;
+
+            case 'export-csv':
+              exportCsvReport();
+              break;
+
             case 'del-appt':
               openConfirm('刪除此筆邀約？', '確定要移除這筆客戶邀約嗎？', () => {
                 state.appts = state.appts.filter(a => a.id !== id);
@@ -2217,10 +2821,6 @@ function doPost(e) {
               }
               break;
             }
-
-            case 'export-csv':
-              exportCsvReport();
-              break;
 
             // 分頁 4：後台管理
             case 'add-staff': {
@@ -2343,8 +2943,10 @@ function doPost(e) {
               state.config.gasUrl = url;
               saveState();
               syncToCloud({
+                uid: 'ping_' + Date.now(),
                 recordType: 'appt',
                 date: new Date().toISOString().slice(0, 10),
+                mmdd: new Date().toISOString().slice(5, 10).replace('-', '/'),
                 dayName: '測試',
                 timeSlot: '系統連線測試',
                 rep: state.config.lastRep || '主管測試',
@@ -2356,7 +2958,7 @@ function doPost(e) {
                 confidence: '測試',
                 note: '來自後台一鍵連線測試'
               });
-              showToast('📡 已發送測試訊號，請至 Google 試算表查看！');
+              showToast('📡 已發送測試訊號，請至 Google 試算表「邀約總表」查看！');
               break;
             }
 
@@ -2409,7 +3011,7 @@ function doPost(e) {
         }
       });
 
-      // 輸入框變更事件 (注音組字友善：blur / change 才寫入)
+      // 輸入框與篩選下拉變更事件
       document.addEventListener('change', function(e) {
         const target = e.target;
         if (!target) return;
@@ -2422,6 +3024,15 @@ function doPost(e) {
           ui.apptIsMsgApp = target.checked;
           if (ui.apptIsMsgApp) $('inpCustPhone').value = '';
           renderTab1();
+        } else if (target.id === 'selMasterWeek') {
+          ui.masterWeekScope = target.value;
+          renderTab3();
+        } else if (target.id === 'selMasterRep') {
+          ui.masterRepFilter = target.value;
+          renderTab3();
+        } else if (target.id === 'chkMasterIncludeOutreach') {
+          ui.masterIncludeOutreach = target.checked;
+          renderTab3();
         } else if (target.id === 'selOptionCategory') {
           ui.adminOptionCat = target.value;
           renderTab4();
@@ -2464,7 +3075,7 @@ function doPost(e) {
       });
     }
 
-    // ==================== 9. 表單送出驗證與儲存 ====================
+    // ==================== 10. 表單送出驗證與儲存 ====================
     function handleSubmitAppt() {
       const rep = $('t1RepSelect').value;
       if (!rep) return showToast('請先選擇填報人員', true);
@@ -2481,12 +3092,13 @@ function doPost(e) {
         return showToast('請輸入客戶電話，或勾選「無電話（通訊軟體）」', true);
       }
 
-      const contactStr = ui.apptIsMsgApp ? '💬 通訊軟體聯繫' : phone;
+      const contactStr = ui.apptIsMsgApp ? '通訊軟體聯繫(無電話)' : phone;
       const dayObj = ui.weekDates[ui.weekOffset][ui.apptDayIdx];
       const note = $('inpApptNote').value.trim();
+      const uid = 'apt_' + Date.now();
 
       const record = {
-        id: 'apt_' + Date.now(),
+        id: uid,
         fullDate: dayObj.fullDate,
         mmdd: dayObj.mmdd,
         dayName: dayObj.dayName,
@@ -2505,21 +3117,22 @@ function doPost(e) {
       saveState();
 
       syncToCloud({
+        uid,
         recordType: 'appt',
         date: record.fullDate,
+        mmdd: record.mmdd,
         dayName: record.dayName,
         timeSlot: record.timeSlot,
         rep: record.rep,
         customer: record.customer,
         contact: record.contact,
-        carModels: record.carModels.join(', '),
+        carModels: record.carModels.join(' / '),
         testDrive: record.testDrive ? '是' : '否',
-        needs: record.needs.join(', '),
+        needs: record.needs.join('、'),
         confidence: record.confidence,
         note: record.note
       });
 
-      // 重置客戶欄位方便連續填報
       $('inpCustName').value = '';
       $('inpCustPhone').value = '';
       $('inpApptNote').value = '';
@@ -2542,9 +3155,10 @@ function doPost(e) {
       const qty = parseInt($('inpFieldQty').value, 10) || 0;
       const note = $('inpFieldNote').value.trim();
       const dayObj = ui.weekDates[ui.weekOffset][ui.fieldDayIdx];
+      const uid = 'fld_' + Date.now();
 
       const record = {
-        id: 'fld_' + Date.now(),
+        id: uid,
         fullDate: dayObj.fullDate,
         mmdd: dayObj.mmdd,
         dayName: dayObj.dayName,
@@ -2560,8 +3174,10 @@ function doPost(e) {
       saveState();
 
       syncToCloud({
+        uid,
         recordType: 'field',
         date: record.fullDate,
+        mmdd: record.mmdd,
         dayName: record.dayName,
         rep: record.rep,
         outreachType: record.outreachType,
@@ -2661,33 +3277,7 @@ function doPost(e) {
       $('modalHistory').classList.remove('hidden');
     }
 
-    function exportCsvReport() {
-      const days = ui.weekDates[ui.weekOffset];
-      const dateSet = days.map(d => d.fullDate);
-      const list = state.appts.filter(a => dateSet.includes(a.fullDate)).sort(sortByTimeSlot);
-      if (list.length === 0) return showToast('本週尚無邀約資料可匯出', true);
-
-      const headers = ['日期', '星期', '時段', '業務', '客戶稱謂', '聯繫方式', '目標車型', '試乘需求', '關鍵需求', '把握度', '備註'];
-      const rows = list.map(a => [
-        a.fullDate, a.dayName, a.timeSlot, a.rep, a.customer, a.contact,
-        (a.carModels || []).join('/'), a.testDrive ? '是' : '否',
-        (a.needs || []).join('/'), a.confidence, (a.note || '').replace(/"/g, '""')
-      ]);
-
-      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `週末邀約戰報_${days[0].mmdd.replace('/', '')}-${days[2].mmdd.replace('/', '')}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('📥 CSV 報表已下載！');
-    }
-
-    // ==================== 10. 應用程式啟動入口 ====================
+    // ==================== 11. 應用程式啟動入口 ====================
     function bootstrap() {
       try {
         ui.weekDates[0] = calcWeekendDates(0);
@@ -2714,7 +3304,6 @@ function doPost(e) {
         renderAll();
       } catch (err) {
         console.error('Bootstrap critical error:', err);
-        alert('系統初始化發生異常，請重新整理網頁。');
       }
     }
 
